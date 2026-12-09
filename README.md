@@ -1,101 +1,88 @@
 # NS4KGE Ontology
 
-Reusable ontology for representing scientific papers about knowledge graph embeddings and negative sampling.
+Modular ontology describing the experimental configurations reported in scientific articles,
+instantiated for negative sampling (NS) in knowledge graph embeddings (KGE).
+
+> **V3 (3.0.0) — work in progress on branch `v3`.** The V2 release used by the ISWC 2026 poster
+> is tag `v1.0.1` (DOI [10.5281/zenodo.20160705](https://doi.org/10.5281/zenodo.20160705)).
 
 ## Contents
-- `ontology/ns4kge_ontology.ttl` is the authoritative OWL/Turtle ontology.
-- `ontology/ns4kge_shapes.ttl` is generated SHACL from ontology domains, ranges, and cardinality restrictions.
-- `docs/competency_questions.md` lists the competency questions used by the paper.
-- `docs/ontology_design.md` is a detailed rationale for the modeling choices.
-- `docs/methodology.md` documents the iterative construction methodology and population pipeline.
-- `examples/minimal_instance.ttl` is a synthetic example instance; it is not derived from any published paper.
+- `ontology/ns4kge-core.ttl` — domain-independent core (articles, configurations, components, training settings, PROV-O provenance).
+- `ontology/ns4kge-kge.ttl` — KGE module (KGE models, NS methods, families, KG benchmarks).
+- `ontology/ns4kge-kge-vocab.ttl` — SKOS vocabularies of the KGE module (tasks, metrics, NS categories, KGE families) and reference benchmarks. Its `skos:altLabel`s are the normalisation table of the pipeline.
+- `ontology/ns4kge-gnn.ttl` — **illustrative** GNN module, not populated; shows the extension mechanism on a second domain.
+- `shapes/ns4kge-core-shapes.ttl`, `shapes/ns4kge-kge-shapes.ttl` — SHACL constraints (hand-written).
+- `examples/minimal_instance.ttl` — synthetic instance with provenance; not derived from any paper.
+- `scripts/check.py` — parses all modules and SHACL-validates instance files.
+- `docs/ontology_design.md` — design rationale and V2 → V3 changes.
+- `docs/competency_questions.md`, `docs/methodology.md`.
 
-## Version
-- Current artifact version: `v1.0.1`.
+## Modules and identifiers
 
-## Persistent Identifiers
-- Ontology IRI: `https://w3id.org/ns4kge/ontology`.
-- Ontology term namespace: `https://w3id.org/ns4kge/ontology#`.
-- Version IRI: `https://w3id.org/ns4kge/ontology/1.0.1`.
-- Class example: `https://w3id.org/ns4kge/ontology#Article`.
-- Property example: `https://w3id.org/ns4kge/ontology#hasConfiguration`.
+| Module | Ontology IRI | Namespace | Prefix |
+|---|---|---|---|
+| core | `https://w3id.org/ns4kge/core` | `https://w3id.org/ns4kge/core#` | `ns4kge` |
+| kge | `https://w3id.org/ns4kge/kge` | `https://w3id.org/ns4kge/kge#` | `ns4kge-kge` |
+| kge-vocab | `https://w3id.org/ns4kge/kge-vocab` | concepts under `https://w3id.org/ns4kge/id/` | — |
+| gnn (illustrative) | `https://w3id.org/ns4kge/gnn` | `https://w3id.org/ns4kge/gnn#` | `ns4kge-gnn` |
 
-## Resource Availability
-- Repository: `https://github.com/IlyesTebourski/ns4kge-ontology`.
-- Release: `v1.0.1`.
-- Release date: 2026-05-13.
-- License: CC BY 4.0.
-- Zenodo DOI: `https://doi.org/10.5281/zenodo.20160705`.
-- Dereferenceable ontology IRI: `https://w3id.org/ns4kge/ontology`.
-- Documentation (WIDOCO): `https://ilyestebourski.github.io/ns4kge-ontology/widoco/index-en.html`.
+Version IRIs: `<module IRI>/3.0.0`. KG instances and SKOS concepts: `https://w3id.org/ns4kge/id/<kind>/<slug>`.
 
-The repository contains only the ontology, generated SHACL shapes, documentation, and synthetic examples. It does not redistribute source article text.
+## Model in short
+- `Article` → `Configuration` (one reported result: components + `Dataset` + `Task` + `Metric` + `EvaluationSetting` + `result`), W3C n-ary relation pattern.
+- `Component` is the extension point: `ns4kge-kge:KGEModel`, `ns4kge-kge:NSMethod` are subclasses, `hasKGEModel`/`hasNSMethod` are sub-properties of `hasComponent`.
+- `ReportedTrainingSettings` stores parameters as reported in the article (all sub-properties of `trainingParameter`).
+- Flat SKOS classifications: `NSCategory`, `KGEFamily`; `isVariantOf` between components of the same type.
+- Provenance: `ExtractionRun`, `LLMAgent`, `ParsedDocument`, `ValidationActivity` (PROV-O).
+- Reused vocabularies: BIBO, Dublin Core, DCAT, VoID, SKOS, PROV-O, VANN.
 
-## Schema Diagram
+**Extension mechanism.** A domain module only subclasses `Component`, `ComponentFamily`,
+`Dataset` and sub-properties `hasComponent`, `proposesComponent`, `mentionsComponent`,
+`trainingParameter`. It never changes a core class.
 
-![NS4KGE ontology schema](docs/ns4kge-schema.svg)
+See [`docs/ontology_design.md`](docs/ontology_design.md) for the rationale.
 
-## Core Model
-- `Article` describes a scientific article.
-- `NSMethod` describes negative sampling methods proposed, mentioned, or evaluated in configurations.
-- `KGEModel` describes knowledge graph embedding models.
-- `Experimentation` connects an article to one `TrainingProtocol` and one or more `Configuration` instances.
-- `Configuration` captures `Task`, `Dataset`, `Metric`, optional `KGEModel`, optional `NSMethod`, and a numeric `result`.
+## Check
 
-## Modeling Choices
-- Articles are modeled as `ns4kge:Article` and subclass `bibo:AcademicArticle` to reuse an established bibliographic type.
-- Experimental evidence is separated from bibliographic metadata through `ns4kge:Experimentation`.
-- `ns4kge:Configuration` represents one reported result for a task, dataset, metric, KGE model, and optional negative sampling method.
-- Negative sampling categories and subcategories are attached to `ns4kge:NSMethod`, not directly to articles.
-- Benchmark datasets are modeled as `ns4kge:Dataset` and subclass `void:Dataset`.
-- OWL 2 property chains materialize common multi-hop paths for querying: `hasArticleConfiguration` (article → configuration) and `usesDataset` (article → dataset used in its configurations).
-- The ontology uses `dcterms` for artifact metadata, `vann` for preferred namespace metadata, BIBO for article alignment, and VoID for dataset alignment.
+```bash
+python scripts/check.py                       # modules + example
+python scripts/check.py ../ns4kge-kg/kg/ns4kge_populated.ttl
+```
 
-## Sustainability And Maintenance
-- Current release is `v1.0.1`.
-- Ontology term IRIs are intended to remain stable under `https://w3id.org/ns4kge/ontology#`.
-- Breaking ontology changes should use a new version IRI and release tag.
-- SHACL shapes are generated from ontology domains, ranges, and cardinality restrictions using the companion extraction pipeline.
+Runs without inference by default: the KG must materialise super-properties (`hasComponent` next to `hasKGEModel`), so a pipeline that forgets them fails. `--rdfs` adds a lenient run with RDFS inference. Requires `rdflib` and `pyshacl`.
+
+## Changelog
+- **3.0.0 (V3, ESWC 2027, in progress)** — modular core/kge/gnn, SKOS classifications, PROV-O provenance, training settings at article level, `Experimentation` and `EvaluationDimension` removed. Details: [`docs/ontology_design.md` §9](docs/ontology_design.md).
+- **1.0.1 (V2, ISWC 2026 poster)** — single ontology `https://w3id.org/ns4kge/ontology`, DOI 10.5281/zenodo.20160705.
+- **1.0.0 (V1)** — DOI 10.5281/zenodo.20058306.
+
+## Maintenance
+Maintained by Ilyes Tebourski (LISN, Université Paris-Saclay) during the PhD (until at least 2028).
+Breaking changes get a new version IRI and release tag; term IRIs of a released version stay stable.
 
 ## Limitations
-- The ontology focuses on negative sampling for knowledge graph embeddings and is not a general ontology of all machine-learning experiments.
-- SHACL shapes reflect the current modeling constraints and should not be interpreted as complete semantic validation of extracted scientific claims.
-- The populated knowledge graph is produced by a separate LLM-assisted extraction pipeline, so extraction errors and omissions are outside this ontology artifact.
-- Source article text is excluded for copyright reasons.
+- Describes *reported* configurations, not the internal semantics of methods, and contains no negative triples.
+- Training settings are not linked to individual configurations (articles rarely make that link explicit).
+- The GNN module is illustrative only.
 
-## Tooling
-Python tooling lives in the separate `ns4kge-extraction-pipeline` artifact. From that folder, regenerate shapes with:
-
-```bash
-uv run nofacts-gen-shapes --ontology ../ns4kge-ontology/ontology/ns4kge_ontology.ttl --out ../ns4kge-ontology/ontology/ns4kge_shapes.ttl
-```
-
-Validate a populated KG with:
-
-```bash
-uv run nofacts-validate --data ../ns4kge-kg/kg/ns4kge_populated.ttl --shapes ../ns4kge-ontology/ontology/ns4kge_shapes.ttl
-```
 ## Comparison
 
-Positioning of NS4KGE with respect to related resources.
 ✓ supported · △ partial/limited · ✗ not supported · N/A not applicable (e.g. schema-only).
 *Bib. KGs* groups Semantic Scholar, OpenAlex, and DBLP.
 
 | Feature | ORKG | CS-KG | Bib. KGs | ML-Schema | OntoDM | NS4KGE |
 |---|:--:|:--:|:--:|:--:|:--:|:--:|
-| Bibliographic metadata (papers, authors, venues) | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ |
+| Bibliographic metadata (papers, authors, venues) | ✓ | ✓ | ✓ | ✗ | ✗ | △ (via DOI / OpenAlex) |
 | Structured research contributions (tasks, methods, datasets) | ✓ | ✓ | ✗ | ✗ | ✗ | ✓ |
 | Machine learning / experiment modeling | △ | △ | ✗ | ✓ | ✓ | ✓ |
 | Literature-populated resource | ✓ | ✓ | ✓ | N/A | N/A | ✓ |
 | Automated population from scientific articles | △ | ✓ | ✓ | N/A | N/A | ✓ |
 | Reuse of standard vocabularies / interoperability | ✓ | ✓ | △ | ✓ | ✓ | ✓ |
-| Configuration-level experimental results (dataset–model–method–metric–score) | △ | ✗ | ✗ | ✓ | △ | ✓ |
+| Configuration-level experimental results | △ | ✗ | ✗ | ✓ | △ | ✓ |
+| Extraction provenance (model, prompt, run) | ✗ | △ | ✗ | N/A | N/A | ✓ |
 | KGE- and negative-sampling-specific concepts | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ |
 | Distinction between proposed methods and baselines | △ | ✗ | ✗ | ✗ | ✗ | ✓ |
 | Cross-paper comparison of experimental practices | △ | △ | ✗ | ✗ | ✗ | ✓ |
-| Designed for analyzing negative sampling in KGE literature | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ |
-
-NS4KGE is complementary to existing resources. Bibliographic knowledge graphs (Semantic Scholar, OpenAlex, DBLP) provide rich paper, author, and venue metadata but do not represent research contributions or experimental content. ORKG and CS-KG add structured research contributions (tasks, methods, datasets, metrics), and CS-KG, like NS4KGE, is populated automatically from a large corpus; however, neither models experimental configurations linking a sampling method, an embedding model, a dataset, a metric, and a reported score, nor distinguishes proposed methods from baselines. ML-Schema and OntoDM provide reusable vocabularies for describing machine learning and data mining experiments at the level of runs, evaluations, and measures, but are general-purpose schemas rather than populated literature resources, and are not designed for cross-paper comparison of reported practices. NS4KGE reuses standard Semantic Web vocabularies for interoperability while adding KGE- and negative-sampling-specific concepts, configuration-level results extracted from scientific articles, and support for cross-paper analysis of negative sampling practices.
 
 ## License
 Ontology files, documentation, and examples are licensed under CC BY 4.0.

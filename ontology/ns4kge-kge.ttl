@@ -1,0 +1,137 @@
+@prefix ns4kge:     <https://w3id.org/ns4kge/core#> .
+@prefix ns4kge-kge: <https://w3id.org/ns4kge/kge#> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:    <http://purl.org/dc/terms/> .
+@prefix vann:       <http://purl.org/vocab/vann/> .
+@prefix void:       <http://rdfs.org/ns/void#> .
+@prefix skos:       <http://www.w3.org/2004/02/skos/core#> .
+
+#################################################################
+#    Ontology metadata
+#################################################################
+
+<https://w3id.org/ns4kge/kge> a owl:Ontology ;
+    owl:imports <https://w3id.org/ns4kge/core> ;
+    dcterms:title "NS4KGE KGE Module"@en ;
+    dcterms:description """Module of NS4KGE for knowledge graph embedding (KGE) and negative
+sampling (NS). It only specialises the extension points of the core: KGE models and NS
+methods are components, KGE families and NS categories are component families, and KG
+benchmarks are datasets. It adds the training parameters specific to KGE."""@en ;
+    # TODO(release): replace names by ORCID IRIs.
+    dcterms:creator "Ilyes Tebourski" , "Pierre-Henri Paris" , "Nicoleta Preda" , "Fatiha Sais" ;
+    dcterms:created "2026-12-09"^^xsd:date ;
+    dcterms:modified "2026-12-09"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    vann:preferredNamespacePrefix "ns4kge-kge" ;
+    vann:preferredNamespaceUri "https://w3id.org/ns4kge/kge#" ;
+    owl:versionIRI <https://w3id.org/ns4kge/kge/3.0.0> ;
+    owl:versionInfo "3.0.0" ;
+    rdfs:seeAlso <https://github.com/IlyesTebourski/ns4kge-ontology> .
+
+#################################################################
+#    Classes
+#################################################################
+
+ns4kge-kge:KGEModel a owl:Class ;
+    rdfs:subClassOf ns4kge:Component ;
+    rdfs:label "KGE model"@en ;
+    rdfs:comment "Knowledge graph embedding model (e.g. TransE, ComplEx)."@en .
+
+ns4kge-kge:NSMethod a owl:Class ;
+    rdfs:subClassOf ns4kge:Component ;
+    owl:disjointWith ns4kge-kge:KGEModel ;
+    rdfs:label "Negative sampling method"@en ;
+    rdfs:comment "Strategy used to generate negative triples when training a KGE model."@en .
+
+ns4kge-kge:KGEFamily a owl:Class ;
+    rdfs:subClassOf ns4kge:ComponentFamily ;
+    rdfs:label "KGE family"@en ;
+    rdfs:comment "Family of KGE models, in a flat SKOS classification."@en .
+
+ns4kge-kge:NSCategory a owl:Class ;
+    rdfs:subClassOf ns4kge:ComponentFamily ;
+    owl:disjointWith ns4kge-kge:KGEFamily ;
+    rdfs:label "Negative sampling category"@en ;
+    rdfs:comment "Category of negative sampling methods, in a flat SKOS classification."@en .
+
+ns4kge-kge:KGDataset a owl:Class ;
+    rdfs:subClassOf ns4kge:Dataset , void:Dataset ;
+    rdfs:label "KG dataset"@en ;
+    rdfs:comment "Knowledge graph benchmark (e.g. FB15k-237). Unlike the generic core:Dataset, it is an RDF-like graph, hence also a void:Dataset."@en .
+
+#################################################################
+#    Object properties (specialise the core extension points)
+#################################################################
+
+ns4kge-kge:hasKGEModel a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns4kge:hasComponent ;
+    rdfs:label "has KGE model"@en ;
+    rdfs:comment "Links a configuration to the KGE model it evaluates (at most one, checked by SHACL)."@en ;
+    rdfs:domain ns4kge:Configuration ;
+    rdfs:range ns4kge-kge:KGEModel .
+
+ns4kge-kge:hasNSMethod a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns4kge:hasComponent ;
+    rdfs:label "has negative sampling method"@en ;
+    rdfs:comment "Links a configuration to the negative sampling method it evaluates (at most one, checked by SHACL)."@en ;
+    rdfs:domain ns4kge:Configuration ;
+    rdfs:range ns4kge-kge:NSMethod .
+
+ns4kge-kge:proposesKGEModel a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns4kge:proposesComponent ;
+    rdfs:label "proposes KGE model"@en ;
+    rdfs:comment "Links an article to a KGE model it introduces."@en ;
+    rdfs:domain ns4kge:Article ;
+    rdfs:range ns4kge-kge:KGEModel .
+
+ns4kge-kge:proposesNSMethod a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns4kge:proposesComponent ;
+    rdfs:label "proposes negative sampling method"@en ;
+    rdfs:comment "Links an article to a negative sampling method it introduces."@en ;
+    rdfs:domain ns4kge:Article ;
+    rdfs:range ns4kge-kge:NSMethod .
+
+ns4kge-kge:mentionsKGEModel a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns4kge:mentionsComponent ;
+    rdfs:label "mentions KGE model"@en ;
+    rdfs:comment "Links an article to a KGE model it cites or compares against."@en ;
+    rdfs:domain ns4kge:Article ;
+    rdfs:range ns4kge-kge:KGEModel .
+
+ns4kge-kge:mentionsNSMethod a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns4kge:mentionsComponent ;
+    rdfs:label "mentions negative sampling method"@en ;
+    rdfs:comment "Links an article to a negative sampling method it cites or compares against."@en ;
+    rdfs:domain ns4kge:Article ;
+    rdfs:range ns4kge-kge:NSMethod .
+
+#################################################################
+#    Training parameters (sub-properties of core:trainingParameter)
+#################################################################
+
+ns4kge-kge:nsRatio a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ns4kge:trainingParameter ;
+    rdfs:label "negative sampling ratio"@en ;
+    rdfs:comment "Number of negative triples generated per positive triple. Not a cache or candidate-pool size."@en ;
+    rdfs:domain ns4kge:ReportedTrainingSettings ;
+    rdfs:range xsd:decimal .
+
+ns4kge-kge:embeddingDimension a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ns4kge:trainingParameter ;
+    rdfs:label "embedding dimension"@en ;
+    rdfs:comment "Dimension of entity embeddings reported in the article."@en ;
+    rdfs:domain ns4kge:ReportedTrainingSettings ;
+    rdfs:range xsd:integer .
+
+#################################################################
+#    Concept schemes of the module
+#################################################################
+
+<https://w3id.org/ns4kge/id/scheme/kge-family> a skos:ConceptScheme ;
+    skos:prefLabel "KGE model families"@en .
+
+<https://w3id.org/ns4kge/id/scheme/ns-category> a skos:ConceptScheme ;
+    skos:prefLabel "Negative sampling categories"@en .

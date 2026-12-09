@@ -1,9 +1,9 @@
 cff-version: 1.2.0
+# TODO(release): add the Zenodo DOI of 3.0.0 and ORCIDs.
 message: "If you use this ontology in scientific work, please cite the associated NO-FaCTS paper and this artifact release."
 title: "NS4KGE Ontology"
-version: "1.0.0"
-doi: "10.5281/zenodo.20058306"
-date-released: 2026-05-06
+version: "3.0.0"
+date-released: 2026-12-17
 authors:
   - given-names: "Ilyes"
     family-names: "Tebourski"
@@ -15,8 +15,8 @@ authors:
     family-names: "Sais"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/IlyesTebourski/ns4kge-ontology"
-url: "https://w3id.org/ns4kge/ontology"
-abstract: "Reusable ontology for representing scientific articles about knowledge graph embeddings and negative sampling."
+url: "https://w3id.org/ns4kge/core"
+abstract: "Modular ontology (core, KGE, illustrative GNN) describing experimental configurations reported in scientific articles, with PROV-O provenance, instantiated for negative sampling in knowledge graph embeddings."
 keywords:
   - "knowledge graph embeddings"
   - "negative sampling"

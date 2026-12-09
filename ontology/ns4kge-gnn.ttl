@@ -1,0 +1,107 @@
+@prefix ns4kge:     <https://w3id.org/ns4kge/core#> .
+@prefix ns4kge-gnn: <https://w3id.org/ns4kge/gnn#> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:    <http://purl.org/dc/terms/> .
+@prefix vann:       <http://purl.org/vocab/vann/> .
+@prefix skos:       <http://www.w3.org/2004/02/skos/core#> .
+
+# ILLUSTRATIVE MODULE. It is not populated and not used by the pipeline. It only
+# shows that a second domain (graph classification with GNNs) plugs into the core
+# through the same extension points as the KGE module, without changing the core.
+
+<https://w3id.org/ns4kge/gnn> a owl:Ontology ;
+    owl:imports <https://w3id.org/ns4kge/core> ;
+    dcterms:title "NS4KGE GNN Module (illustrative)"@en ;
+    dcterms:description "Illustrative module showing how the NS4KGE core extends to graph neural network experiments. Not populated."@en ;
+    # TODO(release): replace names by ORCID IRIs.
+    dcterms:creator "Ilyes Tebourski" , "Pierre-Henri Paris" , "Nicoleta Preda" , "Fatiha Sais" ;
+    dcterms:created "2026-12-09"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    vann:preferredNamespacePrefix "ns4kge-gnn" ;
+    vann:preferredNamespaceUri "https://w3id.org/ns4kge/gnn#" ;
+    owl:versionIRI <https://w3id.org/ns4kge/gnn/3.0.0> ;
+    owl:versionInfo "3.0.0 (illustrative)" .
+
+ns4kge-gnn:GNNModel a owl:Class ;
+    rdfs:subClassOf ns4kge:Component ;
+    rdfs:label "GNN model"@en ;
+    rdfs:comment "Graph neural network architecture (e.g. GCN, GIN)."@en .
+
+ns4kge-gnn:PoolingMethod a owl:Class ;
+    rdfs:subClassOf ns4kge:Component ;
+    owl:disjointWith ns4kge-gnn:GNNModel ;
+    rdfs:label "Pooling method"@en ;
+    rdfs:comment "Graph pooling (readout) method (e.g. mean pooling, DiffPool)."@en .
+
+ns4kge-gnn:GNNFamily a owl:Class ;
+    rdfs:subClassOf ns4kge:ComponentFamily ;
+    rdfs:label "GNN family"@en ;
+    rdfs:comment "Family of GNN architectures (e.g. spectral, message passing)."@en .
+
+ns4kge-gnn:PoolingCategory a owl:Class ;
+    rdfs:subClassOf ns4kge:ComponentFamily ;
+    owl:disjointWith ns4kge-gnn:GNNFamily ;
+    rdfs:label "Pooling category"@en ;
+    rdfs:comment "Category of pooling methods (e.g. flat, hierarchical)."@en .
+
+ns4kge-gnn:hasGNNModel a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns4kge:hasComponent ;
+    rdfs:label "has GNN model"@en ;
+    rdfs:domain ns4kge:Configuration ;
+    rdfs:range ns4kge-gnn:GNNModel .
+
+ns4kge-gnn:hasPoolingMethod a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns4kge:hasComponent ;
+    rdfs:label "has pooling method"@en ;
+    rdfs:domain ns4kge:Configuration ;
+    rdfs:range ns4kge-gnn:PoolingMethod .
+
+ns4kge-gnn:proposesGNNModel a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns4kge:proposesComponent ;
+    rdfs:label "proposes GNN model"@en ;
+    rdfs:domain ns4kge:Article ;
+    rdfs:range ns4kge-gnn:GNNModel .
+
+ns4kge-gnn:proposesPoolingMethod a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns4kge:proposesComponent ;
+    rdfs:label "proposes pooling method"@en ;
+    rdfs:domain ns4kge:Article ;
+    rdfs:range ns4kge-gnn:PoolingMethod .
+
+ns4kge-gnn:mentionsGNNModel a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns4kge:mentionsComponent ;
+    rdfs:label "mentions GNN model"@en ;
+    rdfs:domain ns4kge:Article ;
+    rdfs:range ns4kge-gnn:GNNModel .
+
+ns4kge-gnn:mentionsPoolingMethod a owl:ObjectProperty ;
+    rdfs:subPropertyOf ns4kge:mentionsComponent ;
+    rdfs:label "mentions pooling method"@en ;
+    rdfs:domain ns4kge:Article ;
+    rdfs:range ns4kge-gnn:PoolingMethod .
+
+ns4kge-gnn:numLayers a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ns4kge:trainingParameter ;
+    rdfs:label "number of layers"@en ;
+    rdfs:domain ns4kge:ReportedTrainingSettings ;
+    rdfs:range xsd:integer .
+
+ns4kge-gnn:hiddenDimension a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ns4kge:trainingParameter ;
+    rdfs:label "hidden dimension"@en ;
+    rdfs:domain ns4kge:ReportedTrainingSettings ;
+    rdfs:range xsd:integer .
+
+ns4kge-gnn:dropout a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ns4kge:trainingParameter ;
+    rdfs:label "dropout"@en ;
+    rdfs:domain ns4kge:ReportedTrainingSettings ;
+    rdfs:range xsd:decimal .
+
+<https://w3id.org/ns4kge/id/scheme/gnn-family> a skos:ConceptScheme ;
+    skos:prefLabel "GNN families"@en .
+
+<https://w3id.org/ns4kge/id/scheme/pooling-category> a skos:ConceptScheme ;
+    skos:prefLabel "Pooling categories"@en .

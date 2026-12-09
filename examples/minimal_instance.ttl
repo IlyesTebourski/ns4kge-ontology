@@ -1,35 +1,119 @@
+# Minimal synthetic instance of NS4KGE V3 (core + kge modules).
+# It shows the expected output of the pipeline, including the materialised
+# super-properties (ns4kge:hasComponent next to ns4kge-kge:hasKGEModel...),
+# and the PROV-O trace of an extraction run and of a validation correction.
+# Validate: shapes/ns4kge-core-shapes.ttl + shapes/ns4kge-kge-shapes.ttl,
+# data = this file + ontology/ns4kge-kge-vocab.ttl (+ the TBox for class hierarchy).
+
 @base <https://w3id.org/ns4kge/id/> .
-@prefix ns4kge: <https://w3id.org/ns4kge/ontology#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ns4kge:     <https://w3id.org/ns4kge/core#> .
+@prefix ns4kge-kge: <https://w3id.org/ns4kge/kge#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:    <http://purl.org/dc/terms/> .
+@prefix bibo:       <http://purl.org/ontology/bibo/> .
+@prefix skos:       <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
 
-<article/minimal> rdf:type ns4kge:Article .
-<article/minimal> ns4kge:title "Minimal synthetic article"^^xsd:string .
-<article/minimal> ns4kge:date "2026"^^xsd:gYear .
-<article/minimal> ns4kge:proposesNSMethod <ns-method/minimal-negative-sampling> .
-<article/minimal> ns4kge:mentionsKGEModel <kge-model/transe> .
-<article/minimal> ns4kge:hasExperimentation <experimentation/minimal> .
+# ── Article ────────────────────────────────────────────────────────────────
+<article/a000> a ns4kge:Article ;
+    dcterms:title "Minimal synthetic article" ;
+    dcterms:issued "2026"^^xsd:gYear ;
+    bibo:doi "10.0000/ns4kge.example" ;
+    rdfs:seeAlso <https://openalex.org/W0000000000> ;
+    ns4kge:codeRepository <https://github.com/example/minimal-ns> ;
+    ns4kge-kge:proposesNSMethod <ns-method/minimal-negative-sampling> ;
+    ns4kge:proposesComponent    <ns-method/minimal-negative-sampling> ;
+    ns4kge-kge:mentionsKGEModel <kge-model/transe> ;
+    ns4kge:mentionsComponent    <kge-model/transe> ;
+    ns4kge:hasConfiguration <configuration/a000/1> , <configuration/a000/2> ;
+    ns4kge:hasTrainingSettings <training-settings/a000/run-tables-1> .
 
-<ns-method/minimal-negative-sampling> rdf:type ns4kge:NSMethod .
-<kge-model/transe> rdf:type ns4kge:KGEModel .
-<dataset/synthetic-kg> rdf:type ns4kge:Dataset .
-<task/link-prediction> rdf:type ns4kge:Task .
-<metric/mrr> rdf:type ns4kge:Metric .
-<optimizer/adam> rdf:type ns4kge:Optimizer .
+# ── Components ─────────────────────────────────────────────────────────────
+<ns-method/minimal-negative-sampling> a ns4kge-kge:NSMethod ;
+    rdfs:label "Minimal Negative Sampling" ;
+    ns4kge:hasFamily <ns-category/self-adversarial> .
 
-<experimentation/minimal> rdf:type ns4kge:Experimentation .
-<experimentation/minimal> ns4kge:hasTrainingProtocol <training-protocol/minimal> .
-<experimentation/minimal> ns4kge:hasConfiguration <configuration/minimal/1> .
+<ns-method/minimal-negative-sampling-without-cache> a ns4kge-kge:NSMethod ;
+    rdfs:label "Minimal Negative Sampling (w/o cache)" ;
+    ns4kge:isVariantOf <ns-method/minimal-negative-sampling> .
 
-<training-protocol/minimal> rdf:type ns4kge:TrainingProtocol .
-<training-protocol/minimal> ns4kge:hasOptimizer <optimizer/adam> .
-<training-protocol/minimal> ns4kge:learningRate "0.001"^^xsd:decimal .
-<training-protocol/minimal> ns4kge:nsRatio "1"^^xsd:decimal .
+<kge-model/transe> a ns4kge-kge:KGEModel ;
+    rdfs:label "TransE" ;
+    ns4kge:hasFamily <kge-family/geometric> .
 
-<configuration/minimal/1> rdf:type ns4kge:Configuration .
-<configuration/minimal/1> ns4kge:hasTask <task/link-prediction> .
-<configuration/minimal/1> ns4kge:hasDataset <dataset/synthetic-kg> .
-<configuration/minimal/1> ns4kge:hasMetric <metric/mrr> .
-<configuration/minimal/1> ns4kge:hasKGEModel <kge-model/transe> .
-<configuration/minimal/1> ns4kge:hasNSMethod <ns-method/minimal-negative-sampling> .
-<configuration/minimal/1> ns4kge:result "0.42"^^xsd:decimal .
+<optimizer/adam> a ns4kge:Optimizer ;
+    skos:prefLabel "Adam" ;
+    skos:inScheme <scheme/optimizer> .
+
+# ── Configurations ─────────────────────────────────────────────────────────
+# Raw extraction output.
+<configuration/a000/1> a ns4kge:Configuration ;
+    ns4kge-kge:hasKGEModel <kge-model/transe> ;
+    ns4kge-kge:hasNSMethod <ns-method/minimal-negative-sampling> ;
+    ns4kge:hasComponent <kge-model/transe> , <ns-method/minimal-negative-sampling> ;
+    ns4kge:hasDataset <dataset/fb15k-237> ;
+    ns4kge:hasTask <task/link-prediction> ;
+    ns4kge:hasMetric <metric/mrr> ;
+    ns4kge:hasEvaluationSetting <evaluation-setting/transductive> ;
+    ns4kge:result "0.342"^^xsd:decimal ;
+    ns4kge:sourceTable "Table 2" ;
+    prov:wasGeneratedBy <run/a000/tables-1> .
+
+# Corrected by validation; its raw version lives in the raw graph.
+<configuration/a000/2> a ns4kge:Configuration ;
+    ns4kge-kge:hasKGEModel <kge-model/transe> ;
+    ns4kge-kge:hasNSMethod <ns-method/minimal-negative-sampling-without-cache> ;
+    ns4kge:hasComponent <kge-model/transe> , <ns-method/minimal-negative-sampling-without-cache> ;
+    ns4kge:hasDataset <dataset/wn18rr> ;
+    ns4kge:hasTask <task/link-prediction> ;
+    ns4kge:hasMetric <metric/hits-10> ;
+    ns4kge:result "0.512"^^xsd:decimal ;
+    ns4kge:sourceTable "Table 3" ;
+    prov:wasGeneratedBy <validation/judge-1> ;
+    prov:wasRevisionOf <raw/configuration/a000/2> .
+
+# ── Training settings ──────────────────────────────────────────────────────
+<training-settings/a000/run-tables-1> a ns4kge:ReportedTrainingSettings ;
+    ns4kge:learningRate "0.001"^^xsd:decimal ;
+    ns4kge:epochs 500 ;
+    ns4kge:batchSize 1024 ;
+    ns4kge:hardware "NVIDIA V100" ;
+    ns4kge-kge:nsRatio "256"^^xsd:decimal ;
+    ns4kge-kge:embeddingDimension 200 , 500 ;
+    ns4kge:hasOptimizer <optimizer/adam> ;
+    prov:wasGeneratedBy <run/a000/body-1> .
+
+# ── Provenance ─────────────────────────────────────────────────────────────
+<parsed/a000> a ns4kge:ParsedDocument ;
+    ns4kge:parser "LlamaParse (agentic, 2026-12-08)" ;
+    prov:wasDerivedFrom <article/a000> .
+
+<agent/example-llm-2026-01-01> a ns4kge:LLMAgent ;
+    ns4kge:modelId "example-llm-2026-01-01" .
+
+<run/a000/body-1> a ns4kge:ExtractionRun ;
+    prov:startedAtTime "2026-12-12T10:00:00Z"^^xsd:dateTime ;
+    ns4kge:promptVersion "body_v3.0" ;
+    ns4kge:pipelineVersion "0000000" ;
+    ns4kge:inputStream "body" ;
+    ns4kge:temperature "0"^^xsd:decimal ;
+    ns4kge:maxTokens 20000 ;
+    prov:used <parsed/a000> ;
+    prov:wasAssociatedWith <agent/example-llm-2026-01-01> .
+
+<run/a000/tables-1> a ns4kge:ExtractionRun ;
+    prov:startedAtTime "2026-12-12T10:01:00Z"^^xsd:dateTime ;
+    ns4kge:promptVersion "tables_v3.0" ;
+    ns4kge:pipelineVersion "0000000" ;
+    ns4kge:inputStream "tables" ;
+    ns4kge:temperature "0"^^xsd:decimal ;
+    ns4kge:maxTokens 20000 ;
+    prov:used <parsed/a000> ;
+    prov:wasAssociatedWith <agent/example-llm-2026-01-01> .
+
+<validation/judge-1> a ns4kge:ValidationActivity ;
+    ns4kge:validationMethod "llm-judge" , "manual-adjudication" ;
+    prov:wasAssociatedWith <agent/example-llm-2026-01-01> , <person/annotator-1> .
+
+<person/annotator-1> a prov:Person .

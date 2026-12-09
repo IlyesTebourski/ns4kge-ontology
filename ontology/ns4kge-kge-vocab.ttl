@@ -1,0 +1,204 @@
+@prefix ns4kge:     <https://w3id.org/ns4kge/core#> .
+@prefix ns4kge-kge: <https://w3id.org/ns4kge/kge#> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:    <http://purl.org/dc/terms/> .
+@prefix skos:       <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix id:         <https://w3id.org/ns4kge/id/> .
+
+# Controlled vocabularies of the KGE module (SKOS) and reference benchmarks.
+# skos:altLabel values are the published normalisation table: the pipeline maps
+# any extracted label found here to the concept's IRI.
+
+<https://w3id.org/ns4kge/kge-vocab> a owl:Ontology ;
+    owl:imports <https://w3id.org/ns4kge/kge> ;
+    dcterms:title "NS4KGE KGE vocabularies"@en ;
+    dcterms:description "Tasks, metrics, NS categories, KGE families and reference KG benchmarks used by the NS4KGE KGE module."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionIRI <https://w3id.org/ns4kge/kge-vocab/3.0.0> ;
+    owl:versionInfo "3.0.0" .
+
+#################################################################
+#    Tasks
+#################################################################
+
+<https://w3id.org/ns4kge/id/task/link-prediction> a ns4kge:Task ;
+    skos:prefLabel "Link Prediction"@en ;
+    skos:altLabel "Knowledge Graph Completion"@en , "Entity Prediction"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/task> .
+
+<https://w3id.org/ns4kge/id/task/triple-classification> a ns4kge:Task ;
+    skos:prefLabel "Triple Classification"@en ;
+    skos:altLabel "Triplet Classification"@en , "Triplets Classification"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/task> .
+
+<https://w3id.org/ns4kge/id/task/relation-prediction> a ns4kge:Task ;
+    skos:prefLabel "Relation Prediction"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/task> .
+
+<https://w3id.org/ns4kge/id/task/entity-alignment> a ns4kge:Task ;
+    skos:prefLabel "Entity Alignment"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/task> .
+
+#################################################################
+#    Metrics
+#################################################################
+
+<https://w3id.org/ns4kge/id/metric/mrr> a ns4kge:Metric ;
+    skos:prefLabel "MRR"@en ;
+    skos:altLabel "Mean Reciprocal Rank"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/mr> a ns4kge:Metric ;
+    skos:prefLabel "MR"@en ;
+    skos:altLabel "Mean Rank"@en ;
+    skos:scopeNote "Unbounded, lower is better; stored as reported."@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/hits-1> a ns4kge:Metric ;
+    skos:prefLabel "Hits@1"@en ;
+    skos:altLabel "H@1"@en , "Hit@1"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/hits-3> a ns4kge:Metric ;
+    skos:prefLabel "Hits@3"@en ;
+    skos:altLabel "H@3"@en , "Hit@3"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/hits-10> a ns4kge:Metric ;
+    skos:prefLabel "Hits@10"@en ;
+    skos:altLabel "H@10"@en , "Hit@10"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/accuracy> a ns4kge:Metric ;
+    skos:prefLabel "Accuracy"@en ;
+    skos:altLabel "Acc"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/f1> a ns4kge:Metric ;
+    skos:prefLabel "F1"@en ;
+    skos:altLabel "F1-score"@en , "F1 score"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/auc> a ns4kge:Metric ;
+    skos:prefLabel "AUC"@en ;
+    skos:altLabel "AUC-ROC"@en , "AUROC"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/map> a ns4kge:Metric ;
+    skos:prefLabel "MAP"@en ;
+    skos:altLabel "Mean Average Precision"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+# Bounded metrics: results stored as proportions (percentages are divided by 100).
+<https://w3id.org/ns4kge/id/collection/bounded-metric> skos:member
+    <https://w3id.org/ns4kge/id/metric/mrr> ,
+    <https://w3id.org/ns4kge/id/metric/hits-1> ,
+    <https://w3id.org/ns4kge/id/metric/hits-3> ,
+    <https://w3id.org/ns4kge/id/metric/hits-10> ,
+    <https://w3id.org/ns4kge/id/metric/accuracy> ,
+    <https://w3id.org/ns4kge/id/metric/f1> ,
+    <https://w3id.org/ns4kge/id/metric/auc> ,
+    <https://w3id.org/ns4kge/id/metric/map> .
+
+#################################################################
+#    Negative sampling categories (flat, from the NS4KGE V2 taxonomy)
+#################################################################
+
+<https://w3id.org/ns4kge/id/ns-category/static> a ns4kge-kge:NSCategory ;
+    skos:prefLabel "Static NS"@en ;
+    skos:definition "Negatives drawn from a fixed distribution that does not change during training."@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/ns-category> ;
+    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/ns-category> .
+
+<https://w3id.org/ns4kge/id/ns-category/dynamic> a ns4kge-kge:NSCategory ;
+    skos:prefLabel "Dynamic NS"@en ;
+    skos:definition "Negatives selected with a distribution that evolves during training."@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/ns-category> ;
+    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/ns-category> .
+
+<https://w3id.org/ns4kge/id/ns-category/adversarial> a ns4kge-kge:NSCategory ;
+    skos:prefLabel "Adversarial NS"@en ;
+    skos:definition "Negatives produced by a separately trained generator (GAN-style)."@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/ns-category> ;
+    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/ns-category> .
+
+<https://w3id.org/ns4kge/id/ns-category/self-adversarial> a ns4kge-kge:NSCategory ;
+    skos:prefLabel "Self-Adversarial NS"@en ;
+    skos:altLabel "Self Adversarial NS"@en ;
+    skos:definition "Negatives weighted or selected using the scores of the model being trained, without a separate generator."@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/ns-category> ;
+    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/ns-category> .
+
+<https://w3id.org/ns4kge/id/ns-category/mix-up> a ns4kge-kge:NSCategory ;
+    skos:prefLabel "Mix-up NS"@en ;
+    skos:altLabel "Mixing NS"@en ;
+    skos:definition "Negatives synthesised by interpolating embeddings of existing negatives or positives."@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/ns-category> ;
+    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/ns-category> .
+
+<https://w3id.org/ns4kge/id/ns-category/text-based> a ns4kge-kge:NSCategory ;
+    skos:prefLabel "Text-based NS"@en ;
+    skos:definition "Negatives generated or selected using textual information or language models."@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/ns-category> ;
+    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/ns-category> .
+
+#################################################################
+#    KGE families (flat)
+#    PROPOSAL, to be validated: top level of Rossi et al., "Knowledge Graph
+#    Embedding for Link Prediction: A Comparative Analysis", ACM TKDD 2021,
+#    plus language-model-based models, which that survey does not cover.
+#################################################################
+
+<https://w3id.org/ns4kge/id/kge-family/tensor-decomposition> a ns4kge-kge:KGEFamily ;
+    skos:prefLabel "Tensor decomposition models"@en ;
+    skos:altLabel "Semantic matching models"@en , "Bilinear models"@en ;
+    skos:example "RESCAL, DistMult, ComplEx, TuckER" ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/kge-family> ;
+    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/kge-family> .
+
+<https://w3id.org/ns4kge/id/kge-family/geometric> a ns4kge-kge:KGEFamily ;
+    skos:prefLabel "Geometric models"@en ;
+    skos:altLabel "Translational models"@en , "Translational distance models"@en ;
+    skos:example "TransE, TransH, TransR, RotatE" ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/kge-family> ;
+    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/kge-family> .
+
+<https://w3id.org/ns4kge/id/kge-family/deep-learning> a ns4kge-kge:KGEFamily ;
+    skos:prefLabel "Deep learning models"@en ;
+    skos:altLabel "Neural network models"@en ;
+    skos:example "ConvE, ConvKB, CapsE, R-GCN, CompGCN" ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/kge-family> ;
+    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/kge-family> .
+
+<https://w3id.org/ns4kge/id/kge-family/language-model-based> a ns4kge-kge:KGEFamily ;
+    skos:prefLabel "Language-model-based models"@en ;
+    skos:altLabel "Text-based models"@en ;
+    skos:example "KG-BERT, SimKGC" ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/kge-family> ;
+    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/kge-family> .
+
+#################################################################
+#    Reference benchmarks and their derivations
+#################################################################
+
+<https://w3id.org/ns4kge/id/dataset/fb15k> a ns4kge-kge:KGDataset ;
+    rdfs:label "FB15k" .
+
+<https://w3id.org/ns4kge/id/dataset/fb15k-237> a ns4kge-kge:KGDataset ;
+    rdfs:label "FB15k-237" ;
+    rdfs:comment "FB15k with inverse-relation test leakage removed."@en ;
+    prov:wasDerivedFrom <https://w3id.org/ns4kge/id/dataset/fb15k> .
+
+<https://w3id.org/ns4kge/id/dataset/wn18> a ns4kge-kge:KGDataset ;
+    rdfs:label "WN18" .
+
+<https://w3id.org/ns4kge/id/dataset/wn18rr> a ns4kge-kge:KGDataset ;
+    rdfs:label "WN18RR" ;
+    rdfs:comment "WN18 with inverse-relation test leakage removed."@en ;
+    prov:wasDerivedFrom <https://w3id.org/ns4kge/id/dataset/wn18> .
+
+<https://w3id.org/ns4kge/id/dataset/yago3-10> a ns4kge-kge:KGDataset ;
+    rdfs:label "YAGO3-10" .
