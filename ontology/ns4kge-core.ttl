@@ -258,7 +258,7 @@ ns4kge:result a owl:DatatypeProperty ;
 
 ns4kge:sourceTable a owl:DatatypeProperty ;
     rdfs:label "source table"@en ;
-    rdfs:comment "Label of the table the configuration was extracted from, as written in the article (e.g. 'Table 3')."@en ;
+    rdfs:comment "Label of the table the configuration was extracted from (e.g. 'Table 3'). Several values are possible when several extraction runs agree on a configuration."@en ;
     rdfs:domain ns4kge:Configuration ;
     rdfs:range xsd:string .
 
