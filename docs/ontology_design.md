@@ -47,14 +47,17 @@ optional aggregated node, `prov:wasDerivedFrom`). Every parameter is a sub-prope
 
 **isVariantOf** links a variant or ablation to its main component (same type, checked by SHACL).
 
-**EvaluationSetting** (transductive / inductive): inductive and transductive scores are not comparable.
+Inductive evaluation is a task, not a separate dimension: `Inductive Link Prediction` and
+`Inductive Relation Prediction` are narrower than their transductive task (`skos:broader`), so
+their scores are never compared with transductive ones and both remain reachable from the
+general task. A separate `EvaluationSetting` was dropped: it only ever applied to these two tasks.
 
 ## 4. Classifications in SKOS
 
 V2 modelled NS categories and subcategories as classes, which reviewers questioned
 ("why not subClassOf?"). In V3, `NSCategory` and `KGEFamily` are flat SKOS concept schemes,
-the W3C standard for classifications. Task, Metric, Optimizer, LossFunction and
-EvaluationSetting are also `skos:Concept` subclasses: distinct OWL ranges plus controlled
+the W3C standard for classifications. Task, Metric, Optimizer and LossFunction
+are also `skos:Concept` subclasses: distinct OWL ranges plus controlled
 vocabularies (`prefLabel`, `altLabel`). The `altLabel`s of `ns4kge-kge-vocab.ttl` are the
 published normalisation table used by the pipeline.
 
@@ -105,4 +108,4 @@ at most one NS method per configuration, both optional. Results of bounded metri
 | `Dataset ⊑ void:Dataset`, `void:subset` | `Dataset ⊑ dcat:Dataset`, `KGDataset ⊑ void:Dataset`, `prov:wasDerivedFrom` |
 | Inverse properties, `hasArticleConfiguration` | Dropped (use SPARQL `^`); chains `usesDataset`, `evaluatesComponent` |
 | No provenance | PROV-O runs and validation revisions |
-| — | `EvaluationSetting`, `isVariantOf`, `codeRepository`, `sourceTable` |
+| — | `isVariantOf`, `codeRepository`, `sourceTable`; inductive tasks |

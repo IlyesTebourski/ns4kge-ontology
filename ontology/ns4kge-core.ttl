@@ -83,11 +83,6 @@ ns4kge:Metric a owl:Class ;
     rdfs:label "Metric"@en ;
     rdfs:comment "Evaluation metric of a reported result (e.g. MRR, Hits@10)."@en .
 
-ns4kge:EvaluationSetting a owl:Class ;
-    rdfs:subClassOf skos:Concept ;
-    rdfs:label "Evaluation setting"@en ;
-    rdfs:comment "Evaluation regime of a configuration (transductive or inductive). Results obtained under different settings are not comparable."@en .
-
 ns4kge:Optimizer a owl:Class ;
     rdfs:subClassOf skos:Concept ;
     rdfs:label "Optimizer"@en ;
@@ -131,7 +126,7 @@ ns4kge:ValidationActivity a owl:Class ;
                 ns4kge:ReportedTrainingSettings ns4kge:ParsedDocument skos:Concept ) ] .
 
 [ a owl:AllDisjointClasses ;
-  owl:members ( ns4kge:ComponentFamily ns4kge:Task ns4kge:Metric ns4kge:EvaluationSetting
+  owl:members ( ns4kge:ComponentFamily ns4kge:Task ns4kge:Metric
                 ns4kge:Optimizer ns4kge:LossFunction ) ] .
 
 [ a owl:AllDisjointClasses ;
@@ -211,12 +206,6 @@ ns4kge:hasMetric a owl:ObjectProperty ;
     rdfs:comment "Links a configuration to the metric of its result."@en ;
     rdfs:domain ns4kge:Configuration ;
     rdfs:range ns4kge:Metric .
-
-ns4kge:hasEvaluationSetting a owl:ObjectProperty ;
-    rdfs:label "has evaluation setting"@en ;
-    rdfs:comment "Links a configuration to its evaluation setting (transductive or inductive)."@en ;
-    rdfs:domain ns4kge:Configuration ;
-    rdfs:range ns4kge:EvaluationSetting .
 
 #################################################################
 #    Object properties: components and settings
@@ -370,20 +359,3 @@ ns4kge:validationMethod a owl:DatatypeProperty ;
 
 <https://w3id.org/ns4kge/id/scheme/loss-function> a skos:ConceptScheme ;
     skos:prefLabel "Loss functions"@en .
-
-<https://w3id.org/ns4kge/id/scheme/evaluation-setting> a skos:ConceptScheme ;
-    skos:prefLabel "Evaluation settings"@en ;
-    skos:hasTopConcept <https://w3id.org/ns4kge/id/evaluation-setting/transductive> ,
-                       <https://w3id.org/ns4kge/id/evaluation-setting/inductive> .
-
-<https://w3id.org/ns4kge/id/evaluation-setting/transductive> a ns4kge:EvaluationSetting ;
-    skos:prefLabel "transductive"@en ;
-    skos:definition "All entities of the test set are seen during training."@en ;
-    skos:inScheme <https://w3id.org/ns4kge/id/scheme/evaluation-setting> ;
-    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/evaluation-setting> .
-
-<https://w3id.org/ns4kge/id/evaluation-setting/inductive> a ns4kge:EvaluationSetting ;
-    skos:prefLabel "inductive"@en ;
-    skos:definition "The test set contains entities (or graphs) unseen during training."@en ;
-    skos:inScheme <https://w3id.org/ns4kge/id/scheme/evaluation-setting> ;
-    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/evaluation-setting> .

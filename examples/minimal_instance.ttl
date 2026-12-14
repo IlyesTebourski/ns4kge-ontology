@@ -55,7 +55,6 @@
     ns4kge:hasDataset <dataset/fb15k-237> ;
     ns4kge:hasTask <task/link-prediction> ;
     ns4kge:hasMetric <metric/mrr> ;
-    ns4kge:hasEvaluationSetting <evaluation-setting/transductive> ;
     ns4kge:result "0.342"^^xsd:decimal ;
     ns4kge:sourceTable "Table 2" ;
     prov:wasGeneratedBy <run/a000/tables-1> .

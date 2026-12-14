@@ -29,7 +29,7 @@ instantiated for negative sampling (NS) in knowledge graph embeddings (KGE).
 Version IRIs: `<module IRI>/3.0.0`. KG instances and SKOS concepts: `https://w3id.org/ns4kge/id/<kind>/<slug>`.
 
 ## Model in short
-- `Article` → `Configuration` (one reported result: components + `Dataset` + `Task` + `Metric` + `EvaluationSetting` + `result`), W3C n-ary relation pattern.
+- `Article` → `Configuration` (one reported result: components + `Dataset` + `Task` + `Metric` + `result`), W3C n-ary relation pattern.
 - `Component` is the extension point: `ns4kge-kge:KGEModel`, `ns4kge-kge:NSMethod` are subclasses, `hasKGEModel`/`hasNSMethod` are sub-properties of `hasComponent`.
 - `ReportedTrainingSettings` stores parameters as reported in the article (all sub-properties of `trainingParameter`).
 - Flat SKOS classifications: `NSCategory`, `KGEFamily`; `isVariantOf` between components of the same type.

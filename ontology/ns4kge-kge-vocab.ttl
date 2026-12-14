@@ -38,6 +38,21 @@
     skos:prefLabel "Relation Prediction"@en ;
     skos:inScheme <https://w3id.org/ns4kge/id/scheme/task> .
 
+# Inductive tasks: the test set contains entities (or graphs) unseen during training.
+# Their scores are not comparable with the transductive task; skos:broader keeps both
+# reachable from the general task.
+<https://w3id.org/ns4kge/id/task/inductive-link-prediction> a ns4kge:Task ;
+    skos:prefLabel "Inductive Link Prediction"@en ;
+    skos:definition "Link prediction where the test set contains entities unseen during training."@en ;
+    skos:broader <https://w3id.org/ns4kge/id/task/link-prediction> ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/task> .
+
+<https://w3id.org/ns4kge/id/task/inductive-relation-prediction> a ns4kge:Task ;
+    skos:prefLabel "Inductive Relation Prediction"@en ;
+    skos:definition "Relation prediction where the test set contains entities unseen during training."@en ;
+    skos:broader <https://w3id.org/ns4kge/id/task/relation-prediction> ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/task> .
+
 <https://w3id.org/ns4kge/id/task/entity-alignment> a ns4kge:Task ;
     skos:prefLabel "Entity Alignment"@en ;
     skos:inScheme <https://w3id.org/ns4kge/id/scheme/task> .
@@ -48,12 +63,12 @@
 
 <https://w3id.org/ns4kge/id/metric/mrr> a ns4kge:Metric ;
     skos:prefLabel "MRR"@en ;
-    skos:altLabel "Mean Reciprocal Rank"@en ;
+    skos:altLabel "Mean Reciprocal Rank"@en , "FMRR"@en , "Filtered MRR"@en ;
     skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
 
 <https://w3id.org/ns4kge/id/metric/mr> a ns4kge:Metric ;
     skos:prefLabel "MR"@en ;
-    skos:altLabel "Mean Rank"@en ;
+    skos:altLabel "Mean Rank"@en , "FMR"@en , "Filtered MR"@en ;
     skos:scopeNote "Unbounded, lower is better; stored as reported."@en ;
     skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
 
@@ -92,6 +107,74 @@
     skos:altLabel "Mean Average Precision"@en ;
     skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
 
+<https://w3id.org/ns4kge/id/metric/auc-pr> a ns4kge:Metric ;
+    skos:prefLabel "AUC-PR"@en ;
+    skos:altLabel "PR-AUC"@en , "AUPR"@en , "AUC PR"@en , "Area Under the Precision-Recall Curve"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/precision> a ns4kge:Metric ;
+    skos:prefLabel "Precision"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/recall> a ns4kge:Metric ;
+    skos:prefLabel "Recall"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/micro-f1> a ns4kge:Metric ;
+    skos:prefLabel "Micro-F1"@en ;
+    skos:altLabel "Micro F1"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/macro-f1> a ns4kge:Metric ;
+    skos:prefLabel "Macro-F1"@en ;
+    skos:altLabel "Macro F1"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/ap> a ns4kge:Metric ;
+    skos:prefLabel "AP"@en ;
+    skos:altLabel "Average Precision"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/map-100> a ns4kge:Metric ;
+    skos:prefLabel "MAP@100"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/ndcg-5> a ns4kge:Metric ;
+    skos:prefLabel "NDCG@5"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/mq> a ns4kge:Metric ;
+    skos:prefLabel "MQ"@en ;
+    skos:altLabel "Mean Quantile"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/specificity> a ns4kge:Metric ;
+    skos:prefLabel "Specificity"@en ;
+    skos:altLabel "Spe"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/sem-10> a ns4kge:Metric ;
+    skos:prefLabel "Sem@10"@en ;
+    skos:altLabel "S@10"@en ;
+    skos:scopeNote "Share of the top-10 predictions that respect the domain and range of the relation."@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/cr-1> a ns4kge:Metric ;
+    skos:prefLabel "CR@1"@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/med> a ns4kge:Metric ;
+    skos:prefLabel "MED"@en ;
+    skos:altLabel "Median Rank"@en , "MedR"@en ;
+    skos:scopeNote "Unbounded, lower is better; stored as reported."@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
+<https://w3id.org/ns4kge/id/metric/amr> a ns4kge:Metric ;
+    skos:prefLabel "AMR"@en ;
+    skos:altLabel "Adjusted Mean Rank"@en ;
+    skos:scopeNote "Mean rank divided by its expected value under random scoring; lower is better; stored as reported."@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/metric> .
+
 # Bounded metrics: results stored as proportions (percentages are divided by 100).
 <https://w3id.org/ns4kge/id/collection/bounded-metric> skos:member
     <https://w3id.org/ns4kge/id/metric/mrr> ,
@@ -101,7 +184,25 @@
     <https://w3id.org/ns4kge/id/metric/accuracy> ,
     <https://w3id.org/ns4kge/id/metric/f1> ,
     <https://w3id.org/ns4kge/id/metric/auc> ,
-    <https://w3id.org/ns4kge/id/metric/map> .
+    <https://w3id.org/ns4kge/id/metric/map> ,
+    <https://w3id.org/ns4kge/id/metric/auc-pr> ,
+    <https://w3id.org/ns4kge/id/metric/precision> ,
+    <https://w3id.org/ns4kge/id/metric/recall> ,
+    <https://w3id.org/ns4kge/id/metric/micro-f1> ,
+    <https://w3id.org/ns4kge/id/metric/macro-f1> ,
+    <https://w3id.org/ns4kge/id/metric/ap> ,
+    <https://w3id.org/ns4kge/id/metric/map-100> ,
+    <https://w3id.org/ns4kge/id/metric/ndcg-5> ,
+    <https://w3id.org/ns4kge/id/metric/mq> ,
+    <https://w3id.org/ns4kge/id/metric/specificity> ,
+    <https://w3id.org/ns4kge/id/metric/sem-10> ,
+    <https://w3id.org/ns4kge/id/metric/cr-1> .
+
+# Metrics for which a lower value is better (used to rank results).
+<https://w3id.org/ns4kge/id/collection/lower-is-better-metric> skos:member
+    <https://w3id.org/ns4kge/id/metric/mr> ,
+    <https://w3id.org/ns4kge/id/metric/med> ,
+    <https://w3id.org/ns4kge/id/metric/amr> .
 
 #################################################################
 #    Negative sampling categories (flat, from the NS4KGE V2 taxonomy)
@@ -145,6 +246,14 @@
     skos:inScheme <https://w3id.org/ns4kge/id/scheme/ns-category> ;
     skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/ns-category> .
 
+# Added by NS4KGE: training regimes that replace negative sampling.
+<https://w3id.org/ns4kge/id/ns-category/non-sampling> a ns4kge-kge:NSCategory ;
+    skos:prefLabel "Non-sampling"@en ;
+    skos:altLabel "Sampling-free training"@en ;
+    skos:definition "Training without sampled negatives: all corrupted triples are scored (1-N scoring, KvsAll) or the loss needs no negatives."@en ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/ns-category> ;
+    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/ns-category> .
+
 #################################################################
 #    KGE families (flat)
 #    PROPOSAL, to be validated: top level of Rossi et al., "Knowledge Graph
@@ -177,6 +286,16 @@
     skos:prefLabel "Language-model-based models"@en ;
     skos:altLabel "Text-based models"@en ;
     skos:example "KG-BERT, SimKGC" ;
+    skos:inScheme <https://w3id.org/ns4kge/id/scheme/kge-family> ;
+    skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/kge-family> .
+
+# Added by NS4KGE: rule-learning and path-based reasoning systems are compared with
+# embedding models in result tables but are not embedding models.
+<https://w3id.org/ns4kge/id/kge-family/rule-based> a ns4kge-kge:KGEFamily ;
+    skos:prefLabel "Rule- and path-based models"@en ;
+    skos:altLabel "Rule-based models"@en , "Path-based reasoning"@en ;
+    skos:definition "Link prediction by learned logical rules or by reasoning over relation paths (rule mining, differentiable rule learning, reinforcement-learning path search), compared with embedding models in result tables."@en ;
+    skos:example "AnyBURL, Neural LP, MINERVA" ;
     skos:inScheme <https://w3id.org/ns4kge/id/scheme/kge-family> ;
     skos:topConceptOf <https://w3id.org/ns4kge/id/scheme/kge-family> .
 

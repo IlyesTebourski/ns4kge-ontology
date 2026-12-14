@@ -44,7 +44,6 @@ ns4kge-sh:ConfigurationShape a sh:NodeShape ;
     sh:property [ sh:path ns4kge:hasDataset ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ns4kge:Dataset ] ;
     sh:property [ sh:path ns4kge:hasTask ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ns4kge:Task ] ;
     sh:property [ sh:path ns4kge:hasMetric ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ns4kge:Metric ] ;
-    sh:property [ sh:path ns4kge:hasEvaluationSetting ; sh:maxCount 1 ; sh:class ns4kge:EvaluationSetting ] ;
     sh:property [ sh:path ns4kge:result ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
     # Several values possible when runs agree on a configuration but label its table differently.
     sh:property [ sh:path ns4kge:sourceTable ; sh:datatype xsd:string ] ;
@@ -95,11 +94,6 @@ ns4kge-sh:MetricShape a sh:NodeShape ;
     sh:targetClass ns4kge:Metric ;
     sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
     sh:property [ sh:path skos:inScheme ; sh:hasValue <https://w3id.org/ns4kge/id/scheme/metric> ] .
-
-ns4kge-sh:EvaluationSettingShape a sh:NodeShape ;
-    sh:targetClass ns4kge:EvaluationSetting ;
-    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
-    sh:property [ sh:path skos:inScheme ; sh:hasValue <https://w3id.org/ns4kge/id/scheme/evaluation-setting> ] .
 
 ns4kge-sh:OptimizerShape a sh:NodeShape ;
     sh:targetClass ns4kge:Optimizer ;
