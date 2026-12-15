@@ -1,0 +1,26 @@
+# Query the NS4KGE KG with ML-Schema terms only.
+# Load the KG, the NS4KGE modules and ontology/ns4kge-mls-alignment.ttl in the same
+# store. The property paths follow rdfs:subClassOf and rdfs:subPropertyOf, so no
+# reasoner is needed; with an RDFS/OWL reasoner the paths can be dropped.
+#
+# Model evaluations (NS4KGE configurations) on a dataset, with their evaluation
+# measure, value and the algorithms (KGE models, NS methods) they evaluate.
+
+PREFIX mls:  <http://www.w3.org/ns/mls#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?evaluation ?datasetLabel ?measureLabel ?value ?algorithmLabel
+WHERE {
+  ?evaluation a/rdfs:subClassOf* mls:ModelEvaluation ;
+              ?spec ?measure ;
+              ?val ?value ;
+              ?p1 ?dataset ;
+              ?p2 ?algorithm .
+  ?spec rdfs:subPropertyOf* mls:specifiedBy .
+  ?val  rdfs:subPropertyOf* mls:hasValue .
+  ?measure   a/rdfs:subClassOf* mls:EvaluationMeasure ; <http://www.w3.org/2004/02/skos/core#prefLabel> ?measureLabel .
+  ?dataset   a/rdfs:subClassOf* mls:Dataset ; rdfs:label ?datasetLabel .
+  ?algorithm a/rdfs:subClassOf* mls:Algorithm ; rdfs:label ?algorithmLabel .
+  FILTER(STR(?datasetLabel) = "FB15k-237")
+}
+LIMIT 20

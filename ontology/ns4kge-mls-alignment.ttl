@@ -1,0 +1,68 @@
+@prefix ns4kge:     <https://w3id.org/ns4kge/core#> .
+@prefix ns4kge-kge: <https://w3id.org/ns4kge/kge#> .
+@prefix mls:        <http://www.w3.org/ns/mls#> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:    <http://purl.org/dc/terms/> .
+@prefix vann:       <http://purl.org/vocab/vann/> .
+
+#################################################################
+#    Alignment of NS4KGE with ML-Schema (W3C ML Schema CG)
+#################################################################
+#
+# Optional module: import it to query the NS4KGE KG with ML-Schema terms
+# (with an OWL or RDFS reasoner). Nothing of it is materialised in the KG.
+#
+# Only correspondences that hold for every instance are asserted.
+# Left out on purpose:
+#   - ns4kge:Task: an mls:Task is defined on data (one task per dataset, as in
+#     OpenML), an ns4kge:Task is a task type (link prediction) shared by datasets.
+#   - ns4kge:ReportedTrainingSettings: one set of values reported per article,
+#     whereas an mls:HyperParameterSetting is one value of one hyperparameter of a run.
+#   - mls:Run, mls:Implementation, mls:Model: articles report results, not
+#     executions; NS4KGE does not represent the runs behind a reported score.
+#   - ns4kge:Component: the generic extension point of the core; only the KGE
+#     model and NS method classes of the KGE module are aligned to mls:Algorithm.
+
+<https://w3id.org/ns4kge/mls-alignment> a owl:Ontology ;
+    owl:imports <https://w3id.org/ns4kge/kge> , <http://www.w3.org/ns/mls> ;
+    dcterms:title "NS4KGE alignment with ML-Schema"@en ;
+    dcterms:description """Subclass and subproperty axioms from NS4KGE (core and KGE module)
+to ML-Schema. A configuration is an mls:ModelEvaluation: the value of an evaluation
+measure (its metric) obtained by a model, as reported in an article."""@en ;
+    # TODO(release): replace names by ORCID IRIs.
+    dcterms:creator "Ilyes Tebourski" , "Pierre-Henri Paris" , "Nicoleta Preda" , "Fatiha Sais" ;
+    dcterms:created "2026-12-15"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionIRI <https://w3id.org/ns4kge/mls-alignment/3.0.0> ;
+    owl:versionInfo "3.0.0" ;
+    rdfs:seeAlso <https://github.com/IlyesTebourski/ns4kge-ontology> ,
+                 <https://ml-schema.github.io/documentation/ML%20Schema.html> .
+
+#################################################################
+#    Classes
+#################################################################
+
+ns4kge:Dataset rdfs:subClassOf mls:Dataset .
+
+ns4kge:Metric rdfs:subClassOf mls:EvaluationMeasure .
+
+ns4kge:Optimizer rdfs:subClassOf mls:Algorithm .
+
+ns4kge-kge:KGEModel rdfs:subClassOf mls:Algorithm .
+
+ns4kge-kge:NSMethod rdfs:subClassOf mls:Algorithm .
+
+ns4kge:Configuration rdfs:subClassOf mls:ModelEvaluation .
+
+#################################################################
+#    Properties
+#################################################################
+
+# mls:ModelEvaluation requires some mls:specifiedBy an mls:EvaluationMeasure and
+# some mls:hasValue: a configuration has exactly one metric and one result.
+
+ns4kge:hasMetric rdfs:subPropertyOf mls:specifiedBy .
+
+ns4kge:result rdfs:subPropertyOf mls:hasValue .

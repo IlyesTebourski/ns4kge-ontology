@@ -18,7 +18,7 @@ from pyshacl import validate
 from rdflib import Graph
 
 ROOT = Path(__file__).resolve().parent.parent
-MODULES = ["ns4kge-core.ttl", "ns4kge-kge.ttl", "ns4kge-kge-vocab.ttl", "ns4kge-gnn.ttl"]
+MODULES = ["ns4kge-core.ttl", "ns4kge-kge.ttl", "ns4kge-kge-vocab.ttl", "ns4kge-gnn.ttl", "ns4kge-mls-alignment.ttl"]
 DATA_MODULES = MODULES[:3]  # gnn is illustrative, not part of the KG
 SHAPES = ["ns4kge-core-shapes.ttl", "ns4kge-kge-shapes.ttl"]
 

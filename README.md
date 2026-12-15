@@ -11,6 +11,7 @@ instantiated for negative sampling (NS) in knowledge graph embeddings (KGE).
 - `ontology/ns4kge-kge.ttl` — KGE module (KGE models, NS methods, families, KG benchmarks).
 - `ontology/ns4kge-kge-vocab.ttl` — SKOS vocabularies of the KGE module (tasks, metrics, NS categories, KGE families) and reference benchmarks. Its `skos:altLabel`s are the normalisation table of the pipeline.
 - `ontology/ns4kge-gnn.ttl` — **illustrative** GNN module, not populated; shows the extension mechanism on a second domain.
+- `ontology/ns4kge-mls-alignment.ttl` — optional alignment with [ML-Schema](https://ml-schema.github.io/documentation/ML%20Schema.html): datasets, metrics, optimizers, KGE models, NS methods and configurations are subclasses of `mls:Dataset`, `mls:EvaluationMeasure`, `mls:Algorithm` and `mls:ModelEvaluation`; `hasMetric` and `result` are subproperties of `mls:specifiedBy` and `mls:hasValue`. Tasks, training settings and runs are not aligned (reasons in the file). Consistency of the modules, the alignment, ML-Schema and the KG checked with HermiT; `examples/mls_query.rq` queries the KG with ML-Schema terms.
 - `shapes/ns4kge-core-shapes.ttl`, `shapes/ns4kge-kge-shapes.ttl` — SHACL constraints (hand-written).
 - `examples/minimal_instance.ttl` — synthetic instance with provenance; not derived from any paper.
 - `scripts/check.py` — parses all modules and SHACL-validates instance files.
