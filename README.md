@@ -3,14 +3,14 @@
 Modular ontology describing the experimental configurations reported in scientific articles,
 instantiated for negative sampling (NS) in knowledge graph embeddings (KGE).
 
-> **V3 (3.0.0) — work in progress on branch `v3`.** The V2 release used by the ISWC 2026 poster
-> is tag `v1.0.1` (DOI [10.5281/zenodo.20160705](https://doi.org/10.5281/zenodo.20160705)).
+Version **3.0.0** (ESWC 2027). DOI: *to be assigned by Zenodo on release*. License: CC BY 4.0.
+The V2 release used by the ISWC 2026 poster is tag `v1.0.1` (DOI [10.5281/zenodo.20160705](https://doi.org/10.5281/zenodo.20160705)).
 
 ## Contents
 - `ontology/ns4kge-core.ttl` — domain-independent core (articles, configurations, components, training settings, PROV-O provenance).
 - `ontology/ns4kge-kge.ttl` — KGE module (KGE models, NS methods, families, KG benchmarks).
 - `ontology/ns4kge-kge-vocab.ttl` — SKOS vocabularies of the KGE module (tasks, metrics, NS categories, KGE families) and reference benchmarks. Its `skos:altLabel`s are the normalisation table of the pipeline.
-- `ontology/ns4kge-gnn.ttl` — **illustrative** GNN module, not populated; shows the extension mechanism on a second domain.
+- `ontology/ns4kge-gnn.ttl` — GNN module (GNN models, pooling methods, number of layers, hidden dimension, dropout); shows the extension mechanism on a second domain. Not populated in the released KG.
 - `ontology/ns4kge-mls-alignment.ttl` — optional alignment with [ML-Schema](https://ml-schema.github.io/documentation/ML%20Schema.html): datasets, metrics, optimizers, KGE models, NS methods and configurations are subclasses of `mls:Dataset`, `mls:EvaluationMeasure`, `mls:Algorithm` and `mls:ModelEvaluation`; `hasMetric` and `result` are subproperties of `mls:specifiedBy` and `mls:hasValue`. Tasks, training settings and runs are not aligned (reasons in the file). Consistency of the modules, the alignment, ML-Schema and the KG checked with HermiT; `examples/mls_query.rq` queries the KG with ML-Schema terms.
 - `shapes/ns4kge-core-shapes.ttl`, `shapes/ns4kge-kge-shapes.ttl` — SHACL constraints (hand-written).
 - `examples/minimal_instance.ttl` — synthetic instance with provenance; not derived from any paper.
@@ -25,7 +25,8 @@ instantiated for negative sampling (NS) in knowledge graph embeddings (KGE).
 | core | `https://w3id.org/ns4kge/core` | `https://w3id.org/ns4kge/core#` | `ns4kge` |
 | kge | `https://w3id.org/ns4kge/kge` | `https://w3id.org/ns4kge/kge#` | `ns4kge-kge` |
 | kge-vocab | `https://w3id.org/ns4kge/kge-vocab` | concepts under `https://w3id.org/ns4kge/id/` | — |
-| gnn (illustrative) | `https://w3id.org/ns4kge/gnn` | `https://w3id.org/ns4kge/gnn#` | `ns4kge-gnn` |
+| gnn | `https://w3id.org/ns4kge/gnn` | `https://w3id.org/ns4kge/gnn#` | `ns4kge-gnn` |
+| mls-alignment (optional) | `https://w3id.org/ns4kge/mls-alignment` | — | — |
 
 Version IRIs: `<module IRI>/3.0.0`. KG instances and SKOS concepts: `https://w3id.org/ns4kge/id/<kind>/<slug>`.
 
@@ -46,14 +47,14 @@ See [`docs/ontology_design.md`](docs/ontology_design.md) for the rationale.
 ## Check
 
 ```bash
-python scripts/check.py                       # modules + example
-python scripts/check.py ../ns4kge-kg/kg/ns4kge_populated.ttl
+python scripts/check.py                              # modules + example
+python scripts/check.py ../ns4kge-kg/kg/ns4kge_kg_v3.ttl   # the released KG
 ```
 
 Runs without inference by default: the KG must materialise super-properties (`hasComponent` next to `hasKGEModel`), so a pipeline that forgets them fails. `--rdfs` adds a lenient run with RDFS inference. Requires `rdflib` and `pyshacl`.
 
 ## Changelog
-- **3.0.0 (V3, ESWC 2027, in progress)** — modular core/kge/gnn, SKOS classifications, PROV-O provenance, training settings at article level, `Experimentation` and `EvaluationDimension` removed. Details: [`docs/ontology_design.md` §9](docs/ontology_design.md).
+- **3.0.0 (V3, ESWC 2027)** — modular core/kge/gnn, SKOS classifications, PROV-O provenance, training settings at article level, `Experimentation` and `EvaluationDimension` removed. Details: [`docs/ontology_design.md` §9](docs/ontology_design.md).
 - **1.0.1 (V2, ISWC 2026 poster)** — single ontology `https://w3id.org/ns4kge/ontology`, DOI 10.5281/zenodo.20160705.
 - **1.0.0 (V1)** — DOI 10.5281/zenodo.20058306.
 
@@ -64,26 +65,22 @@ Breaking changes get a new version IRI and release tag; term IRIs of a released 
 ## Limitations
 - Describes *reported* configurations, not the internal semantics of methods, and contains no negative triples.
 - Training settings are not linked to individual configurations (articles rarely make that link explicit).
-- The GNN module is illustrative only.
+- The GNN module has no SHACL shapes yet and is not populated in the released KG.
 
 ## Comparison
 
-✓ supported · △ partial/limited · ✗ not supported · N/A not applicable (e.g. schema-only).
-*Bib. KGs* groups Semantic Scholar, OpenAlex, and DBLP.
+Same table as in the paper. ✓ supported · △ partial · ✗ no · N/A not applicable (schema only).
+*PwC*: Papers with Code; *Bib.*: Semantic Scholar, OpenAlex, DBLP.
 
-| Feature | ORKG | CS-KG | Bib. KGs | ML-Schema | OntoDM | NS4KGE |
+| | ORKG | CS-KG | PwC | Bib. | ML-Schema | NS4KGE |
 |---|:--:|:--:|:--:|:--:|:--:|:--:|
-| Bibliographic metadata (papers, authors, venues) | ✓ | ✓ | ✓ | ✗ | ✗ | △ (via DOI / OpenAlex) |
-| Structured research contributions (tasks, methods, datasets) | ✓ | ✓ | ✗ | ✗ | ✗ | ✓ |
-| Machine learning / experiment modeling | △ | △ | ✗ | ✓ | ✓ | ✓ |
-| Literature-populated resource | ✓ | ✓ | ✓ | N/A | N/A | ✓ |
-| Automated population from scientific articles | △ | ✓ | ✓ | N/A | N/A | ✓ |
-| Reuse of standard vocabularies / interoperability | ✓ | ✓ | △ | ✓ | ✓ | ✓ |
-| Configuration-level experimental results | △ | ✗ | ✗ | ✓ | △ | ✓ |
-| Extraction provenance (model, prompt, run) | ✗ | △ | ✗ | N/A | N/A | ✓ |
-| KGE- and negative-sampling-specific concepts | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ |
-| Distinction between proposed methods and baselines | △ | ✗ | ✗ | ✗ | ✗ | ✓ |
-| Cross-paper comparison of experimental practices | △ | △ | ✗ | ✗ | ✗ | ✓ |
+| Bibliographic metadata | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ |
+| Structured experimental information | ✓ | △ | ✓ | ✗ | N/A | ✓ |
+| Automated population | △ | ✓ | △ | ✓ | N/A | ✓ |
+| Configuration-level results | △ | ✗ | ✓ | ✗ | ✓ | ✓ |
+| Cross-paper comparison | ✓ | △ | ✓ | ✗ | N/A | ✓ |
+| Separate model and NS method | △ | ✗ | ✗ | ✗ | ✗ | ✓ |
+| Training settings | △ | ✗ | ✗ | ✗ | ✓ | ✓ |
 
 ## License
 Ontology files, documentation, and examples are licensed under CC BY 4.0.

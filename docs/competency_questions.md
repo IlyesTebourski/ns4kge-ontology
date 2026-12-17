@@ -1,31 +1,33 @@
 # Competency Questions
 
-## Use Case 1 — Structured exploration of the literature
+The twelve competency questions (CQs) of NS4KGE V3, grouped by use case as in the paper (Table 2).
+Each CQ is a SPARQL query in the pipeline repository: `queries/cq01.rq` … `queries/cq12.rq`
+([ns4kge-extraction-pipeline](https://github.com/IlyesTebourski/ns4kge-extraction-pipeline)),
+run with `uv run nofacts-query --data ../ns4kge-kg/kg/ns4kge_kg_v3.ttl`.
 
-*Goal: Identify recurrent experimental practices.*
+## UC1 — Experimental coverage
 
-- **CQ1:** Which datasets are most frequently used to evaluate negative sampling methods?
-- **CQ2:** Which KGE models are most commonly associated with particular NS strategies?
-- **CQ3:** Which evaluation metrics are typically reported?
-- **CQ4:** Which combinations of dataset, KGE model, and NS method appear most frequently?
+*Which components and datasets recur in the literature, and which are evaluated together.*
 
----
+- **CQ1:** Which datasets are most often used to evaluate NS methods?
+- **CQ2:** Which KGE models are most often combined with each NS method?
+- **CQ3:** Which evaluation metrics are reported, and in how many articles?
+- **CQ4:** Which KGE models and NS methods are evaluated in the same articles?
+- **CQ5:** Which configurations are the most frequent for link prediction?
 
-## Use Case 2 — Evaluation coverage
+## UC2 — Evaluation gaps
 
-*Goal: Assess completeness and comparability of experimental descriptions.*
+*Which components are evaluated on few or unsound benchmarks.*
 
-- **CQ5:** Which experimental parameters are consistently reported across papers, and which are most frequently missing?
-- **CQ6:** Which NS methods have not been evaluated across diverse datasets or KGE models?
-- **CQ7:** Which articles do not fully describe their experimental configuration (optimizer, learning rate, loss function, hardware, NS ratio)?
+- **CQ6:** Which NS methods have been evaluated on a given dataset?
+- **CQ7:** Which NS methods proposed in the corpus have been evaluated on the fewest datasets and KGE models?
+- **CQ8:** Which methods and models proposed in the corpus were evaluated only on benchmarks with known test leakage?
 
----
+## UC3 — Comparability and reporting
 
-## Use Case 3 — Exploration of experimental configurations
+*How completely articles report their training settings, and whether settings explain diverging scores.*
 
-*Goal: Retrieve configurations to inform future experiment design.*
-
-- **CQ8:** Which NS methods have been evaluated on a given dataset?
-- **CQ9:** Which configurations are most frequently used for link-prediction tasks?
-- **CQ10:** Which similar experimental configurations yield strongly diverging results across articles?
-- **CQ11:** Which reported performance differences can be associated with changes in training configuration?
+- **CQ9:** For each training parameter, in how many articles is it reported or missing?
+- **CQ10:** Which articles do not report some training parameters?
+- **CQ11:** Which identical configurations (task, dataset, KGE model, NS method, metric) are reported by several articles with diverging results?
+- **CQ12:** For the same configuration, do articles reporting different optimizers or loss functions report different results?
