@@ -10,11 +10,11 @@ The V2 release used by the ISWC 2026 poster is tag `v1.0.1` (DOI [10.5281/zenodo
 - `ontology/ns4kge-core.ttl` — domain-independent core (articles, configurations, components, training settings, PROV-O provenance).
 - `ontology/ns4kge-kge.ttl` — KGE module (KGE models, NS methods, families, KG benchmarks).
 - `ontology/ns4kge-kge-vocab.ttl` — SKOS vocabularies of the KGE module (tasks, metrics, NS categories, KGE families) and reference benchmarks. Its `skos:altLabel`s are the normalisation table of the pipeline.
-- `ontology/ns4kge-gnn.ttl` — GNN module (GNN models, pooling methods, number of layers, hidden dimension, dropout); shows the extension mechanism on a second domain. Not populated in the released KG.
+- `ontology/ns4kge-gnn.ttl` — GNN module (GNN models, pooling methods, number of layers, hidden dimension, dropout); shows the extension mechanism on a second domain. Not used in the released KG; used by the GNN study of the KG repository (`gnn/`, ten graph classification articles).
 - `ontology/ns4kge-mls-alignment.ttl` — optional alignment with [ML-Schema](https://ml-schema.github.io/documentation/ML%20Schema.html): datasets, metrics, optimizers, KGE models, NS methods and configurations are subclasses of `mls:Dataset`, `mls:EvaluationMeasure`, `mls:Algorithm` and `mls:ModelEvaluation`; `hasMetric` and `result` are subproperties of `mls:specifiedBy` and `mls:hasValue`. Tasks, training settings and runs are not aligned (reasons in the file). Consistency of the modules, the alignment, ML-Schema and the KG checked with HermiT; `examples/mls_query.rq` queries the KG with ML-Schema terms.
-- `shapes/ns4kge-core-shapes.ttl`, `shapes/ns4kge-kge-shapes.ttl` — SHACL constraints (hand-written).
+- `shapes/ns4kge-core-shapes.ttl`, `shapes/ns4kge-kge-shapes.ttl`, `shapes/ns4kge-gnn-shapes.ttl` — SHACL constraints (hand-written).
 - `examples/minimal_instance.ttl` — synthetic instance with provenance; not derived from any paper.
-- `scripts/check.py` — parses all modules and SHACL-validates instance files.
+- `scripts/check.py` — parses all modules and SHACL-validates instance files (`--gnn` for GNN data, with the core and GNN shapes).
 - `docs/ontology_design.md` — design rationale and V2 → V3 changes.
 - `docs/competency_questions.md`, `docs/methodology.md`.
 
@@ -65,7 +65,7 @@ Breaking changes get a new version IRI and release tag; term IRIs of a released 
 ## Limitations
 - Describes *reported* configurations, not the internal semantics of methods, and contains no negative triples.
 - Training settings are not linked to individual configurations (articles rarely make that link explicit).
-- The GNN module has no SHACL shapes yet and is not populated in the released KG.
+- The GNN module is tested on ten articles only and is not part of the released KG.
 
 ## Comparison
 
