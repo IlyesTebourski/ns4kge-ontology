@@ -1,0 +1,254 @@
+<https://w3id.org/ns4kge/gnn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://w3id.org/ns4kge/gnn> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/ns4kge/gnn/3.0.0> .
+<https://w3id.org/ns4kge/gnn> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/ns4kge/core> .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/dc/terms/bibliographicCitation> "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE GNN Module, version 3.0.0 (2026). https://w3id.org/ns4kge/gnn" .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/dc/terms/created> "2026-12-09"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/dc/terms/creator> "Fatiha Sais" .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/dc/terms/creator> "Ilyes Tebourski" .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/dc/terms/creator> "Nicoleta Preda" .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/dc/terms/creator> "Pierre-Henri Paris" .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/dc/terms/description> "Module showing how the NS4KGE core extends to graph neural network experiments. Tested on ten graph classification articles; not part of the released KG."@en .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/dc/terms/issued> "2026-12-17"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/dc/terms/publisher> "Université Paris-Saclay, LISN, CNRS" .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/dc/terms/source> <https://github.com/IlyesTebourski/ns4kge-ontology> .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/dc/terms/title> "NS4KGE GNN Module (illustrative)"@en .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/ontology/bibo/status> <http://purl.org/ontology/bibo/status/published> .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/vocab/vann/preferredNamespacePrefix> "ns4kge-gnn" .
+<https://w3id.org/ns4kge/gnn> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/ns4kge/gnn#" .
+<https://w3id.org/ns4kge/gnn> <http://www.w3.org/2002/07/owl#versionInfo> "3.0.0 (illustrative)" .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/issued
+<http://purl.org/dc/terms/issued> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/publisher
+<http://purl.org/dc/terms/publisher> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/source
+<http://purl.org/dc/terms/source> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/ontology/bibo/status
+<http://purl.org/ontology/bibo/status> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#prefLabel
+<http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Datatypes
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2001/XMLSchema#date
+<http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/core#hasComponent
+<https://w3id.org/ns4kge/core#hasComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+# 
+# https://w3id.org/ns4kge/core#mentionsComponent
+<https://w3id.org/ns4kge/core#mentionsComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+# 
+# https://w3id.org/ns4kge/core#proposesComponent
+<https://w3id.org/ns4kge/core#proposesComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+# 
+# https://w3id.org/ns4kge/gnn#hasGNNModel
+<https://w3id.org/ns4kge/gnn#hasGNNModel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/gnn#hasGNNModel> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#hasComponent> .
+<https://w3id.org/ns4kge/gnn#hasGNNModel> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Configuration> .
+<https://w3id.org/ns4kge/core#Configuration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/gnn#hasGNNModel> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/gnn#GNNModel> .
+<https://w3id.org/ns4kge/gnn#hasGNNModel> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a configuration to the GNN model it evaluates."@en .
+<https://w3id.org/ns4kge/gnn#hasGNNModel> <http://www.w3.org/2000/01/rdf-schema#label> "has GNN model"@en .
+# 
+# https://w3id.org/ns4kge/gnn#hasPoolingMethod
+<https://w3id.org/ns4kge/gnn#hasPoolingMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/gnn#hasPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#hasComponent> .
+<https://w3id.org/ns4kge/gnn#hasPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Configuration> .
+<https://w3id.org/ns4kge/gnn#hasPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/gnn#PoolingMethod> .
+<https://w3id.org/ns4kge/gnn#hasPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a configuration to the pooling (readout) method it evaluates."@en .
+<https://w3id.org/ns4kge/gnn#hasPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#label> "has pooling method"@en .
+# 
+# https://w3id.org/ns4kge/gnn#mentionsGNNModel
+<https://w3id.org/ns4kge/gnn#mentionsGNNModel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/gnn#mentionsGNNModel> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#mentionsComponent> .
+<https://w3id.org/ns4kge/gnn#mentionsGNNModel> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/core#Article> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/gnn#mentionsGNNModel> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/gnn#GNNModel> .
+<https://w3id.org/ns4kge/gnn#mentionsGNNModel> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a GNN model that it mentions without proposing it."@en .
+<https://w3id.org/ns4kge/gnn#mentionsGNNModel> <http://www.w3.org/2000/01/rdf-schema#label> "mentions GNN model"@en .
+# 
+# https://w3id.org/ns4kge/gnn#mentionsPoolingMethod
+<https://w3id.org/ns4kge/gnn#mentionsPoolingMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/gnn#mentionsPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#mentionsComponent> .
+<https://w3id.org/ns4kge/gnn#mentionsPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/gnn#mentionsPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/gnn#PoolingMethod> .
+<https://w3id.org/ns4kge/gnn#mentionsPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a pooling method that it mentions without proposing it."@en .
+<https://w3id.org/ns4kge/gnn#mentionsPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#label> "mentions pooling method"@en .
+# 
+# https://w3id.org/ns4kge/gnn#proposesGNNModel
+<https://w3id.org/ns4kge/gnn#proposesGNNModel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/gnn#proposesGNNModel> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#proposesComponent> .
+<https://w3id.org/ns4kge/gnn#proposesGNNModel> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/gnn#proposesGNNModel> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/gnn#GNNModel> .
+<https://w3id.org/ns4kge/gnn#proposesGNNModel> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a GNN model that it proposes."@en .
+<https://w3id.org/ns4kge/gnn#proposesGNNModel> <http://www.w3.org/2000/01/rdf-schema#label> "proposes GNN model"@en .
+# 
+# https://w3id.org/ns4kge/gnn#proposesPoolingMethod
+<https://w3id.org/ns4kge/gnn#proposesPoolingMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/gnn#proposesPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#proposesComponent> .
+<https://w3id.org/ns4kge/gnn#proposesPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/gnn#proposesPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/gnn#PoolingMethod> .
+<https://w3id.org/ns4kge/gnn#proposesPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a pooling method that it proposes."@en .
+<https://w3id.org/ns4kge/gnn#proposesPoolingMethod> <http://www.w3.org/2000/01/rdf-schema#label> "proposes pooling method"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/core#trainingParameter
+<https://w3id.org/ns4kge/core#trainingParameter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+# 
+# https://w3id.org/ns4kge/gnn#dropout
+<https://w3id.org/ns4kge/gnn#dropout> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/gnn#dropout> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#trainingParameter> .
+<https://w3id.org/ns4kge/gnn#dropout> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/core#ReportedTrainingSettings> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/gnn#dropout> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<https://w3id.org/ns4kge/gnn#dropout> <http://www.w3.org/2000/01/rdf-schema#comment> "Dropout rate reported in the training settings of an article, in [0, 1)."@en .
+<https://w3id.org/ns4kge/gnn#dropout> <http://www.w3.org/2000/01/rdf-schema#label> "dropout"@en .
+# 
+# https://w3id.org/ns4kge/gnn#hiddenDimension
+<https://w3id.org/ns4kge/gnn#hiddenDimension> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/gnn#hiddenDimension> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#trainingParameter> .
+<https://w3id.org/ns4kge/gnn#hiddenDimension> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/gnn#hiddenDimension> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/ns4kge/gnn#hiddenDimension> <http://www.w3.org/2000/01/rdf-schema#comment> "Dimension of the hidden node representations reported in the training settings of an article."@en .
+<https://w3id.org/ns4kge/gnn#hiddenDimension> <http://www.w3.org/2000/01/rdf-schema#label> "hidden dimension"@en .
+# 
+# https://w3id.org/ns4kge/gnn#numLayers
+<https://w3id.org/ns4kge/gnn#numLayers> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/gnn#numLayers> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#trainingParameter> .
+<https://w3id.org/ns4kge/gnn#numLayers> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/gnn#numLayers> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/ns4kge/gnn#numLayers> <http://www.w3.org/2000/01/rdf-schema#comment> "Number of GNN layers reported in the training settings of an article."@en .
+<https://w3id.org/ns4kge/gnn#numLayers> <http://www.w3.org/2000/01/rdf-schema#label> "number of layers"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2004/02/skos/core#ConceptScheme
+<http://www.w3.org/2004/02/skos/core#ConceptScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/ns4kge/core#Article
+# 
+# https://w3id.org/ns4kge/core#Component
+<https://w3id.org/ns4kge/core#Component> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/ns4kge/core#ComponentFamily
+<https://w3id.org/ns4kge/core#ComponentFamily> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/ns4kge/core#Configuration
+# 
+# https://w3id.org/ns4kge/core#ReportedTrainingSettings
+# 
+# https://w3id.org/ns4kge/gnn#GNNFamily
+<https://w3id.org/ns4kge/gnn#GNNFamily> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/gnn#GNNFamily> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ns4kge/core#ComponentFamily> .
+<https://w3id.org/ns4kge/gnn#GNNFamily> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/ns4kge/gnn#PoolingCategory> .
+<https://w3id.org/ns4kge/gnn#GNNFamily> <http://www.w3.org/2000/01/rdf-schema#comment> "Family of GNN architectures (e.g. spectral, message passing)."@en .
+<https://w3id.org/ns4kge/gnn#GNNFamily> <http://www.w3.org/2000/01/rdf-schema#label> "GNN family"@en .
+# 
+# https://w3id.org/ns4kge/gnn#GNNModel
+<https://w3id.org/ns4kge/gnn#GNNModel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/gnn#GNNModel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ns4kge/core#Component> .
+<https://w3id.org/ns4kge/gnn#GNNModel> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/ns4kge/gnn#PoolingMethod> .
+<https://w3id.org/ns4kge/gnn#GNNModel> <http://www.w3.org/2000/01/rdf-schema#comment> "Graph neural network architecture (e.g. GCN, GIN)."@en .
+<https://w3id.org/ns4kge/gnn#GNNModel> <http://www.w3.org/2000/01/rdf-schema#label> "GNN model"@en .
+# 
+# https://w3id.org/ns4kge/gnn#PoolingCategory
+<https://w3id.org/ns4kge/gnn#PoolingCategory> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/gnn#PoolingCategory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ns4kge/core#ComponentFamily> .
+<https://w3id.org/ns4kge/gnn#PoolingCategory> <http://www.w3.org/2000/01/rdf-schema#comment> "Category of pooling methods (e.g. flat, hierarchical)."@en .
+<https://w3id.org/ns4kge/gnn#PoolingCategory> <http://www.w3.org/2000/01/rdf-schema#label> "Pooling category"@en .
+# 
+# https://w3id.org/ns4kge/gnn#PoolingMethod
+<https://w3id.org/ns4kge/gnn#PoolingMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/gnn#PoolingMethod> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ns4kge/core#Component> .
+<https://w3id.org/ns4kge/gnn#PoolingMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "Graph pooling (readout) method (e.g. mean pooling, DiffPool)."@en .
+<https://w3id.org/ns4kge/gnn#PoolingMethod> <http://www.w3.org/2000/01/rdf-schema#label> "Pooling method"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Individuals
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/id/scheme/gnn-family
+<https://w3id.org/ns4kge/id/scheme/gnn-family> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/scheme/gnn-family> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+<https://w3id.org/ns4kge/id/scheme/gnn-family> <http://www.w3.org/2004/02/skos/core#prefLabel> "GNN families"@en .
+# 
+# https://w3id.org/ns4kge/id/scheme/pooling-category
+<https://w3id.org/ns4kge/id/scheme/pooling-category> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/scheme/pooling-category> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+<https://w3id.org/ns4kge/id/scheme/pooling-category> <http://www.w3.org/2004/02/skos/core#prefLabel> "Pooling categories"@en .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>NS4KGE GNN Module (illustrative)</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ns4kge/gnn#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ns4kge/gnn#","name":"NS4KGE GNN Module (illustrative)", "headline":"Document describing the ontology https://w3id.org/ns4kge/gnn#", "datePublished":"2026-12-17", "version":"3.0.0 (illustrative)", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Fatiha Sais"},{"@type":"Person","name":"Ilyes Tebourski"},{"@type":"Person","name":"Nicoleta Preda"},{"@type":"Person","name":"Pierre-Henri Paris"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.14.0/+esm';mermaid.initialize({startOnLoad:false});window.mermaid=mermaid;</script> 
+    <script> 
+function scrollToHash() {
+  var h = location.hash;
+  if (!h || h.length < 2) return;
+  var id;
+  try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView();
+}
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+  if (typeof window.mermaid !== 'undefined') { window.mermaid.run({ querySelector: 'pre code.language-mermaid' }); }
+  loadTOC();
+  scrollToHash();
+  if (document.readyState === 'complete') { setTimeout(scrollToHash, 300); }
+  else { window.addEventListener('load', function(){ setTimeout(scrollToHash, 300); }); }
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>NS4KGE GNN Module (illustrative)</h1>
+<h2>Release: 2026-12-09</h2>
+
+
+<dl>
+<dt>This version:</dt>
+<dd><a href="https://w3id.org/ns4kge/gnn/3.0.0">https://w3id.org/ns4kge/gnn/3.0.0</a></dd>
+<dt>Latest version:</dt>
+<dd><a href="https://w3id.org/ns4kge/gnn#">https://w3id.org/ns4kge/gnn#</a></dd>
+<dt>Revision:</dt>
+<dd>3.0.0 (illustrative)</dd>
+<dt>Issued on:</dt>
+<dd>2026-12-17</dd>
+<dt>Authors:</dt>
+<dd>Fatiha Sais</dd><dd>Ilyes Tebourski</dd><dd>Nicoleta Preda</dd><dd>Pierre-Henri Paris</dd>
+
+<dt>Publisher:</dt>
+<dd>Université Paris-Saclay, LISN, CNRS</dd>
+<dt>Source:</dt>
+<dd><a href="https://github.com/IlyesTebourski/ns4kge-ontology">https://github.com/IlyesTebourski/ns4kge-ontology</a></dd>
+
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE GNN Module, version 3.0.0 (2026). https://w3id.org/ns4kge/gnn</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>published</span>
+</div>
+</div><div id="toc"></div>  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">NS4KGE GNN Module (illustrative): Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#GNNFamily" title="https://w3id.org/ns4kge/gnn#GNNFamily">GNN family</a>
+   </li>
+   <li>
+      <a href="#GNNModel" title="https://w3id.org/ns4kge/gnn#GNNModel">GNN model</a>
+   </li>
+   <li>
+      <a href="#PoolingCategory" title="https://w3id.org/ns4kge/gnn#PoolingCategory">Pooling category</a>
+   </li>
+   <li>
+      <a href="#PoolingMethod" title="https://w3id.org/ns4kge/gnn#PoolingMethod">Pooling method</a>
+   </li>
+</ul>
+<h4>Object Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#hasGNNModel" title="https://w3id.org/ns4kge/gnn#hasGNNModel">has GNN model</a>
+   </li>
+   <li>
+      <a href="#hasPoolingMethod" title="https://w3id.org/ns4kge/gnn#hasPoolingMethod">has pooling method</a>
+   </li>
+   <li>
+      <a href="#mentionsGNNModel" title="https://w3id.org/ns4kge/gnn#mentionsGNNModel">mentions GNN model</a>
+   </li>
+   <li>
+      <a href="#mentionsPoolingMethod"
+         title="https://w3id.org/ns4kge/gnn#mentionsPoolingMethod">mentions pooling method</a>
+   </li>
+   <li>
+      <a href="#proposesGNNModel" title="https://w3id.org/ns4kge/gnn#proposesGNNModel">proposes GNN model</a>
+   </li>
+   <li>
+      <a href="#proposesPoolingMethod"
+         title="https://w3id.org/ns4kge/gnn#proposesPoolingMethod">proposes pooling method</a>
+   </li>
+</ul>
+<h4>Data Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#dropout" title="https://w3id.org/ns4kge/gnn#dropout">dropout</a>
+   </li>
+   <li>
+      <a href="#hiddenDimension" title="https://w3id.org/ns4kge/gnn#hiddenDimension">hidden dimension</a>
+   </li>
+   <li>
+      <a href="#numLayers" title="https://w3id.org/ns4kge/gnn#numLayers">number of layers</a>
+   </li>
+</ul>
+<h4>Named Individuals</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/scheme/gnn-family" title="https://w3id.org/ns4kge/id/scheme/gnn-family">GNN families</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/scheme/pooling-category"
+         title="https://w3id.org/ns4kge/id/scheme/pooling-category">Pooling categories</a>
+   </li>
+</ul>
+<iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">NS4KGE GNN Module (illustrative): Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">Module showing how the NS4KGE core extends to graph neural network experiments. Tested on ten graph classification articles; not part of the released KG.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for NS4KGE GNN Module (illustrative) classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by NS4KGE GNN Module (illustrative).
+<div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#GNNFamily" title="https://w3id.org/ns4kge/gnn#GNNFamily">GNN family</a></li>
+  <li><a href="#GNNModel" title="https://w3id.org/ns4kge/gnn#GNNModel">GNN model</a></li>
+  <li><a href="#PoolingCategory" title="https://w3id.org/ns4kge/gnn#PoolingCategory">Pooling category</a></li>
+  <li><a href="#PoolingMethod" title="https://w3id.org/ns4kge/gnn#PoolingMethod">Pooling method</a></li>
+ </ul>
+ <div class="entity" id="GNNFamily">
+  <h3>GNN family<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#GNNFamily</p>
+  <div class="comment">
+   <span class="markdown">Family of GNN architectures (e.g. spectral, message passing).</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#ComponentFamily" target="_blank" title="https://w3id.org/ns4kge/core#ComponentFamily">Component Family</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#PoolingCategory" title="https://w3id.org/ns4kge/gnn#PoolingCategory">Pooling category</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="GNNModel">
+  <h3>GNN model<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#GNNModel</p>
+  <div class="comment">
+   <span class="markdown">Graph neural network architecture (e.g. GCN, GIN).</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Component" target="_blank" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasGNNModel" title="https://w3id.org/ns4kge/gnn#hasGNNModel">has GNN model</a> <sup class="type-op" title="object property">op</sup>, <a href="#mentionsGNNModel" title="https://w3id.org/ns4kge/gnn#mentionsGNNModel">mentions GNN model</a> <sup class="type-op" title="object property">op</sup>, <a href="#proposesGNNModel" title="https://w3id.org/ns4kge/gnn#proposesGNNModel">proposes GNN model</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#PoolingMethod" title="https://w3id.org/ns4kge/gnn#PoolingMethod">Pooling method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PoolingCategory">
+  <h3>Pooling category<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#PoolingCategory</p>
+  <div class="comment">
+   <span class="markdown">Category of pooling methods (e.g. flat, hierarchical).</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#ComponentFamily" target="_blank" title="https://w3id.org/ns4kge/core#ComponentFamily">Component Family</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#GNNFamily" title="https://w3id.org/ns4kge/gnn#GNNFamily">GNN family</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PoolingMethod">
+  <h3>Pooling method<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#PoolingMethod</p>
+  <div class="comment">
+   <span class="markdown">Graph pooling (readout) method (e.g. mean pooling, DiffPool).</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Component" target="_blank" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasPoolingMethod" title="https://w3id.org/ns4kge/gnn#hasPoolingMethod">has pooling method</a> <sup class="type-op" title="object property">op</sup>, <a href="#mentionsPoolingMethod" title="https://w3id.org/ns4kge/gnn#mentionsPoolingMethod">mentions pooling method</a> <sup class="type-op" title="object property">op</sup>, <a href="#proposesPoolingMethod" title="https://w3id.org/ns4kge/gnn#proposesPoolingMethod">proposes pooling method</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#GNNModel" title="https://w3id.org/ns4kge/gnn#GNNModel">GNN model</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#hasGNNModel" title="https://w3id.org/ns4kge/gnn#hasGNNModel">has GNN model</a></li>
+  <li><a href="#hasPoolingMethod" title="https://w3id.org/ns4kge/gnn#hasPoolingMethod">has pooling method</a></li>
+  <li><a href="#mentionsGNNModel" title="https://w3id.org/ns4kge/gnn#mentionsGNNModel">mentions GNN model</a></li>
+  <li><a href="#mentionsPoolingMethod" title="https://w3id.org/ns4kge/gnn#mentionsPoolingMethod">mentions pooling method</a></li>
+  <li><a href="#proposesGNNModel" title="https://w3id.org/ns4kge/gnn#proposesGNNModel">proposes GNN model</a></li>
+  <li><a href="#proposesPoolingMethod" title="https://w3id.org/ns4kge/gnn#proposesPoolingMethod">proposes pooling method</a></li>
+ </ul>
+ <div class="entity" id="hasGNNModel">
+  <h3>has GNN model<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#hasGNNModel</p>
+  <div class="comment">
+   <span class="markdown">Links a configuration to the GNN model it evaluates.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#hasComponent" target="_blank" title="https://w3id.org/ns4kge/core#hasComponent">has Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#Configuration" target="_blank" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#GNNModel" title="https://w3id.org/ns4kge/gnn#GNNModel">GNN model</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasPoolingMethod">
+  <h3>has pooling method<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#hasPoolingMethod</p>
+  <div class="comment">
+   <span class="markdown">Links a configuration to the pooling (readout) method it evaluates.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#hasComponent" target="_blank" title="https://w3id.org/ns4kge/core#hasComponent">has Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#Configuration" target="_blank" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#PoolingMethod" title="https://w3id.org/ns4kge/gnn#PoolingMethod">Pooling method</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="mentionsGNNModel">
+  <h3>mentions GNN model<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#mentionsGNNModel</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a GNN model that it mentions without proposing it.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#mentionsComponent" target="_blank" title="https://w3id.org/ns4kge/core#mentionsComponent">mentions Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#Article" target="_blank" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#GNNModel" title="https://w3id.org/ns4kge/gnn#GNNModel">GNN model</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="mentionsPoolingMethod">
+  <h3>mentions pooling method<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#mentionsPoolingMethod</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a pooling method that it mentions without proposing it.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#mentionsComponent" target="_blank" title="https://w3id.org/ns4kge/core#mentionsComponent">mentions Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#Article" target="_blank" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#PoolingMethod" title="https://w3id.org/ns4kge/gnn#PoolingMethod">Pooling method</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="proposesGNNModel">
+  <h3>proposes GNN model<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#proposesGNNModel</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a GNN model that it proposes.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#proposesComponent" target="_blank" title="https://w3id.org/ns4kge/core#proposesComponent">proposes Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#Article" target="_blank" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#GNNModel" title="https://w3id.org/ns4kge/gnn#GNNModel">GNN model</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="proposesPoolingMethod">
+  <h3>proposes pooling method<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#proposesPoolingMethod</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a pooling method that it proposes.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#proposesComponent" target="_blank" title="https://w3id.org/ns4kge/core#proposesComponent">proposes Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#Article" target="_blank" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#PoolingMethod" title="https://w3id.org/ns4kge/gnn#PoolingMethod">Pooling method</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#dropout" title="https://w3id.org/ns4kge/gnn#dropout">dropout</a></li>
+  <li><a href="#hiddenDimension" title="https://w3id.org/ns4kge/gnn#hiddenDimension">hidden dimension</a></li>
+  <li><a href="#numLayers" title="https://w3id.org/ns4kge/gnn#numLayers">number of layers</a></li>
+ </ul>
+ <div class="entity" id="dropout">
+  <h3>dropout<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#dropout</p>
+  <div class="comment">
+   <span class="markdown">Dropout rate reported in the training settings of an article, in [0, 1).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#trainingParameter" target="_blank" title="https://w3id.org/ns4kge/core#trainingParameter">training Parameter</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#ReportedTrainingSettings" target="_blank" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported Training Settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hiddenDimension">
+  <h3>hidden dimension<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#hiddenDimension</p>
+  <div class="comment">
+   <span class="markdown">Dimension of the hidden node representations reported in the training settings of an article.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#trainingParameter" target="_blank" title="https://w3id.org/ns4kge/core#trainingParameter">training Parameter</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#ReportedTrainingSettings" target="_blank" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported Training Settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="numLayers">
+  <h3>number of layers<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/gnn#numLayers</p>
+  <div class="comment">
+   <span class="markdown">Number of GNN layers reported in the training settings of an article.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#trainingParameter" target="_blank" title="https://w3id.org/ns4kge/core#trainingParameter">training Parameter</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#ReportedTrainingSettings" target="_blank" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported Training Settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+  <li><a href="#https://w3id.org/ns4kge/id/scheme/gnn-family" title="https://w3id.org/ns4kge/id/scheme/gnn-family">GNN families</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/scheme/pooling-category" title="https://w3id.org/ns4kge/id/scheme/pooling-category">Pooling categories</a></li>
+ </ul>
+ <div class="entity" id="https://w3id.org/ns4kge/id/scheme/gnn-family">
+  <h3>GNN families<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/scheme/gnn-family</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#ConceptScheme">Concept Scheme</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"GNN families"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/scheme/pooling-category">
+  <h3>Pooling categories<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/scheme/pooling-category</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#ConceptScheme">Concept Scheme</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Pooling categories"@en</span>
+   </dd>
+  </dl>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+</div>
+</div>
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>

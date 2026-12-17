@@ -1,0 +1,1449 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 1.1.0), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "en", "undefined" ],
+    "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://www.w3.org/2000/01/rdf-schema", "https://w3id.org/ns4kge/core", "http://www.w3.org/2001/XMLSchema", "https://w3id.org/ns4kge/kge" ],
+    "prefixList" : {
+      "owl" : "http://www.w3.org/2002/07/owl#",
+      "rdf" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "dcterms" : "http://purl.org/dc/terms/",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "ns4kge" : "https://w3id.org/ns4kge/core#",
+      "ns4kge-kge" : "https://w3id.org/ns4kge/kge#",
+      "xml" : "http://www.w3.org/XML/1998/namespace",
+      "id" : "https://w3id.org/ns4kge/id/",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "title" : {
+      "en" : "NS4KGE KGE vocabularies"
+    },
+    "iri" : "https://w3id.org/ns4kge/kge-vocab",
+    "version" : "3.0.0",
+    "description" : {
+      "en" : "Tasks, metrics, NS categories, KGE families and reference KG benchmarks used by the NS4KGE KGE module."
+    },
+    "other" : {
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "3.0.0",
+        "type" : "label"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "NS4KGE KGE vocabularies",
+        "type" : "label"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "0",
+    "type" : "owl:Class"
+  }, {
+    "id" : "1",
+    "type" : "owl:Class"
+  }, {
+    "id" : "2",
+    "type" : "owl:Class"
+  }, {
+    "id" : "3",
+    "type" : "owl:Class"
+  }, {
+    "id" : "4",
+    "type" : "owl:Class"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "https://w3id.org/ns4kge/kge#KGEFamily",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "KGEFamily"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/ns4kge/id/kge-family/deep-learning",
+      "baseIri" : "https://w3id.org/ns4kge/id/kge-family",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/kge-family",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Deep learning models",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Neural network models",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/kge-family",
+          "type" : "iri"
+        } ],
+        "example" : [ {
+          "identifier" : "example",
+          "language" : "undefined",
+          "value" : "ConvE, ConvKB, CapsE, R-GCN, CompGCN",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "deep-learning"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/kge-family/tensor-decomposition",
+      "baseIri" : "https://w3id.org/ns4kge/id/kge-family",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/kge-family",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Tensor decomposition models",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Semantic matching models",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Bilinear models",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/kge-family",
+          "type" : "iri"
+        } ],
+        "example" : [ {
+          "identifier" : "example",
+          "language" : "undefined",
+          "value" : "RESCAL, DistMult, ComplEx, TuckER",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "tensor-decomposition"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/kge-family/rule-based",
+      "baseIri" : "https://w3id.org/ns4kge/id/kge-family",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/kge-family",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Rule- and path-based models",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Path-based reasoning",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Rule-based models",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Link prediction by learned logical rules or by reasoning over relation paths (rule mining, differentiable rule learning, reinforcement-learning path search), compared with embedding models in result tables.",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/kge-family",
+          "type" : "iri"
+        } ],
+        "example" : [ {
+          "identifier" : "example",
+          "language" : "undefined",
+          "value" : "AnyBURL, Neural LP, MINERVA",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "rule-based"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/kge-family/geometric",
+      "baseIri" : "https://w3id.org/ns4kge/id/kge-family",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/kge-family",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Geometric models",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Translational models",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Translational distance models",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/kge-family",
+          "type" : "iri"
+        } ],
+        "example" : [ {
+          "identifier" : "example",
+          "language" : "undefined",
+          "value" : "TransE, TransH, TransR, RotatE",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "geometric"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/kge-family/language-model-based",
+      "baseIri" : "https://w3id.org/ns4kge/id/kge-family",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/kge-family",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Language-model-based models",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Text-based models",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/kge-family",
+          "type" : "iri"
+        } ],
+        "example" : [ {
+          "identifier" : "example",
+          "language" : "undefined",
+          "value" : "KG-BERT, SimKGC",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "language-model-based"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "0"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#KGDataset",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "KGDataset"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/ns4kge/id/dataset/fb15k",
+      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "labels" : {
+        "IRI-based" : "fb15k",
+        "undefined" : "FB15k"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/dataset/fb15k-237",
+      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "annotations" : {
+        "wasDerivedFrom" : [ {
+          "identifier" : "wasDerivedFrom",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/dataset/fb15k",
+          "type" : "iri"
+        } ]
+      },
+      "comment" : {
+        "en" : "FB15k with inverse-relation test leakage removed."
+      },
+      "labels" : {
+        "IRI-based" : "fb15k-237",
+        "undefined" : "FB15k-237"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/dataset/wn18",
+      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "labels" : {
+        "IRI-based" : "wn18",
+        "undefined" : "WN18"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/dataset/wn18rr",
+      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "annotations" : {
+        "wasDerivedFrom" : [ {
+          "identifier" : "wasDerivedFrom",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/dataset/wn18",
+          "type" : "iri"
+        } ]
+      },
+      "comment" : {
+        "en" : "WN18 with inverse-relation test leakage removed."
+      },
+      "labels" : {
+        "IRI-based" : "wn18rr",
+        "undefined" : "WN18RR"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/dataset/yago3-10",
+      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "labels" : {
+        "IRI-based" : "yago3-10",
+        "undefined" : "YAGO3-10"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "1"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Task",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Task"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/ns4kge/id/task/entity-alignment",
+      "baseIri" : "https://w3id.org/ns4kge/id/task",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/task",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Entity Alignment",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "entity-alignment"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/task/inductive-relation-prediction",
+      "baseIri" : "https://w3id.org/ns4kge/id/task",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/task",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Inductive Relation Prediction",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Relation prediction where the test set contains entities unseen during training.",
+          "type" : "label"
+        } ],
+        "broader" : [ {
+          "identifier" : "broader",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/task/relation-prediction",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "inductive-relation-prediction"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/task/triple-classification",
+      "baseIri" : "https://w3id.org/ns4kge/id/task",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/task",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Triple Classification",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Triplet Classification",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Triplets Classification",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "triple-classification"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/task/link-prediction",
+      "baseIri" : "https://w3id.org/ns4kge/id/task",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/task",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Link Prediction",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Entity Prediction",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Knowledge Graph Completion",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "link-prediction"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/task/relation-prediction",
+      "baseIri" : "https://w3id.org/ns4kge/id/task",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/task",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Relation Prediction",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "relation-prediction"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/task/inductive-link-prediction",
+      "baseIri" : "https://w3id.org/ns4kge/id/task",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/task",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Inductive Link Prediction",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Link prediction where the test set contains entities unseen during training.",
+          "type" : "label"
+        } ],
+        "broader" : [ {
+          "identifier" : "broader",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/task/link-prediction",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "inductive-link-prediction"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "2"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Metric",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Metric"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/ns4kge/id/metric/mr",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "MR",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Filtered MR",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Mean Rank",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "FMR",
+          "type" : "label"
+        } ],
+        "scopeNote" : [ {
+          "identifier" : "scopeNote",
+          "language" : "en",
+          "value" : "Unbounded, lower is better; stored as reported.",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "mr"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/precision",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Precision",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "precision"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/macro-f1",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Macro-F1",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Macro F1",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "macro-f1"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/cr-1",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "CR@1",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "cr-1"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/mq",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "MQ",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Mean Quantile",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "mq"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/accuracy",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Accuracy",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Acc",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "accuracy"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/hits-10",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Hits@10",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "H@10",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Hit@10",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "hits-10"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/amr",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "AMR",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Adjusted Mean Rank",
+          "type" : "label"
+        } ],
+        "scopeNote" : [ {
+          "identifier" : "scopeNote",
+          "language" : "en",
+          "value" : "Mean rank divided by its expected value under random scoring; lower is better; stored as reported.",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "amr"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/recall",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Recall",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "recall"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/auc",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "AUC",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "AUROC",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "AUC-ROC",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "auc"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/f1",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "F1",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "F1-score",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "F1 score",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "f1"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/micro-f1",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Micro-F1",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Micro F1",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "micro-f1"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/med",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "MED",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "MedR",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Median Rank",
+          "type" : "label"
+        } ],
+        "scopeNote" : [ {
+          "identifier" : "scopeNote",
+          "language" : "en",
+          "value" : "Unbounded, lower is better; stored as reported.",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "med"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/ap",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "AP",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Average Precision",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "ap"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/mrr",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "MRR",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "FMRR",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Filtered MRR",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Mean Reciprocal Rank",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "mrr"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/sem-10",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Sem@10",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "S@10",
+          "type" : "label"
+        } ],
+        "scopeNote" : [ {
+          "identifier" : "scopeNote",
+          "language" : "en",
+          "value" : "Share of the top-10 predictions that respect the domain and range of the relation.",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "sem-10"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/map-100",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "MAP@100",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "map-100"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/ndcg-5",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "NDCG@5",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "ndcg-5"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/hits-1",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Hits@1",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "H@1",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Hit@1",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "hits-1"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/auc-pr",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "AUC-PR",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "AUPR",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "PR-AUC",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Area Under the Precision-Recall Curve",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "AUC PR",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "auc-pr"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/hits-3",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Hits@3",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Hit@3",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "H@3",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "hits-3"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/map",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "MAP",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Mean Average Precision",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "map"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/specificity",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Specificity",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Spe",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "specificity"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "3"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#NSCategory",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "NSCategory"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/adversarial",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Adversarial NS",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Negatives produced by a separately trained generator (GAN-style).",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "adversarial"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/static",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Static NS",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Negatives drawn from a fixed distribution that does not change during training.",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "static"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/non-sampling",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Non-sampling",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Sampling-free training",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Training without sampled negatives: all corrupted triples are scored (1-N scoring, KvsAll) or the loss needs no negatives.",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "non-sampling"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/mix-up",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Mix-up NS",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Mixing NS",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Negatives synthesised by interpolating embeddings of existing negatives or positives.",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "mix-up"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/text-based",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Text-based NS",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Negatives generated or selected using textual information or language models.",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "text-based"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/self-adversarial",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Self-Adversarial NS",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Self Adversarial NS",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Negatives weighted or selected using the scores of the model being trained, without a separate generator.",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "self-adversarial"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/dynamic",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Dynamic NS",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Negatives selected with a distribution that evolves during training.",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "dynamic"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "4"
+  } ]
+}

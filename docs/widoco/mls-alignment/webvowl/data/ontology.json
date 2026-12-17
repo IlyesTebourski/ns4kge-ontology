@@ -1,0 +1,1398 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 1.1.0), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "en", "undefined" ],
+    "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://www.w3.org/2002/07/owl", "http://www.w3.org/ns/mls", "http://www.w3.org/2000/01/rdf-schema", "https://w3id.org/ns4kge/core", "http://www.w3.org/2001/XMLSchema", "https://w3id.org/ns4kge/kge" ],
+    "prefixList" : {
+      "bibo" : "http://purl.org/ontology/bibo/",
+      "owl" : "http://www.w3.org/2002/07/owl#",
+      "rdf" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "vann" : "http://purl.org/vocab/vann/",
+      "mls" : "http://www.w3.org/ns/mls#",
+      "dcterms" : "http://purl.org/dc/terms/",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "ns4kge" : "https://w3id.org/ns4kge/core#",
+      "ns4kge-kge" : "https://w3id.org/ns4kge/kge#",
+      "" : "http://www.w3.org/ns/mls#",
+      "xml" : "http://www.w3.org/XML/1998/namespace",
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "title" : {
+      "en" : "NS4KGE alignment with ML-Schema"
+    },
+    "iri" : "https://w3id.org/ns4kge/mls-alignment",
+    "version" : "3.0.0",
+    "author" : [ "Pierre-Henri Paris", "Ilyes Tebourski", "Nicoleta Preda", "Fatiha Sais" ],
+    "description" : {
+      "en" : "Subclass and subproperty axioms from NS4KGE (core and KGE module)\nto ML-Schema. A configuration is an mls:ModelEvaluation: the value of an evaluation\nmeasure (its metric) obtained by a model, as reported in an article."
+    },
+    "other" : {
+      "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Fatiha Sais",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Ilyes Tebourski",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Pierre-Henri Paris",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Nicoleta Preda",
+        "type" : "label"
+      } ],
+      "created" : [ {
+        "identifier" : "created",
+        "language" : "undefined",
+        "value" : "2026-12-15",
+        "type" : "label"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "3.0.0",
+        "type" : "label"
+      } ],
+      "source" : [ {
+        "identifier" : "source",
+        "language" : "undefined",
+        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
+        "type" : "iri"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "NS4KGE alignment with ML-Schema",
+        "type" : "label"
+      } ],
+      "seeAlso" : [ {
+        "identifier" : "seeAlso",
+        "language" : "undefined",
+        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
+        "type" : "iri"
+      }, {
+        "identifier" : "seeAlso",
+        "language" : "undefined",
+        "value" : "https://ml-schema.github.io/documentation/ML%20Schema.html",
+        "type" : "iri"
+      } ],
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
+      } ],
+      "preferredNamespacePrefix" : [ {
+        "identifier" : "preferredNamespacePrefix",
+        "language" : "undefined",
+        "value" : "ns4kge-mls",
+        "type" : "label"
+      } ],
+      "publisher" : [ {
+        "identifier" : "publisher",
+        "language" : "undefined",
+        "value" : "Université Paris-Saclay, LISN, CNRS",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "https://w3id.org/ns4kge/mls-alignment#",
+        "type" : "label"
+      } ],
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
+        "language" : "undefined",
+        "value" : "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE alignment with ML-Schema, version 3.0.0 (2026). https://w3id.org/ns4kge/mls-alignment",
+        "type" : "label"
+      } ],
+      "issued" : [ {
+        "identifier" : "issued",
+        "language" : "undefined",
+        "value" : "2026-12-17",
+        "type" : "label"
+      } ],
+      "status" : [ {
+        "identifier" : "status",
+        "language" : "undefined",
+        "value" : "http://purl.org/ontology/bibo/status/published",
+        "type" : "iri"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "3",
+    "type" : "owl:Class"
+  }, {
+    "id" : "6",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "2",
+    "type" : "owl:Class"
+  }, {
+    "id" : "21",
+    "type" : "owl:Class"
+  }, {
+    "id" : "26",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "32",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "34",
+    "type" : "owl:Class"
+  }, {
+    "id" : "37",
+    "type" : "owl:Class"
+  }, {
+    "id" : "22",
+    "type" : "owl:Class"
+  }, {
+    "id" : "19",
+    "type" : "owl:Class"
+  }, {
+    "id" : "57",
+    "type" : "owl:Class"
+  }, {
+    "id" : "4",
+    "type" : "owl:Class"
+  }, {
+    "id" : "9",
+    "type" : "owl:Class"
+  }, {
+    "id" : "70",
+    "type" : "owl:Class"
+  }, {
+    "id" : "24",
+    "type" : "owl:Class"
+  }, {
+    "id" : "20",
+    "type" : "owl:Class"
+  }, {
+    "id" : "46",
+    "type" : "owl:Class"
+  }, {
+    "id" : "35",
+    "type" : "owl:Class"
+  }, {
+    "id" : "1",
+    "type" : "owl:Class"
+  }, {
+    "id" : "79",
+    "type" : "owl:Class"
+  }, {
+    "id" : "48",
+    "type" : "owl:Class"
+  }, {
+    "id" : "56",
+    "type" : "owl:Class"
+  }, {
+    "id" : "25",
+    "type" : "owl:Class"
+  }, {
+    "id" : "29",
+    "type" : "owl:Class"
+  }, {
+    "id" : "49",
+    "type" : "owl:Class"
+  }, {
+    "id" : "39",
+    "type" : "owl:Class"
+  }, {
+    "id" : "41",
+    "type" : "owl:Class"
+  }, {
+    "id" : "61",
+    "type" : "owl:Class"
+  }, {
+    "id" : "66",
+    "type" : "owl:Class"
+  }, {
+    "id" : "72",
+    "type" : "owl:Class"
+  }, {
+    "id" : "28",
+    "type" : "owl:Class"
+  }, {
+    "id" : "91",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "11",
+    "type" : "owl:Class"
+  }, {
+    "id" : "31",
+    "type" : "owl:Class"
+  }, {
+    "id" : "53",
+    "type" : "owl:Class"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "http://www.w3.org/ns/mls#Task",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "Task is a formal description of a process that needs to be completed (e.g. based on inputs and outputs). A Task is any piece of work that needs to be addressed in the data mining process. In ML Schema, it is defined based on data."
+    },
+    "label" : {
+      "IRI-based" : "Task"
+    },
+    "comment" : {
+      "undefined" : "Task is a formal description of a process that needs to be completed (e.g. based on inputs and outputs). A Task is any piece of work that needs to be addressed in the data mining process. In ML Schema, it is defined based on data."
+    },
+    "attributes" : [ "external" ],
+    "id" : "3",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "6",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#Process",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Process",
+      "en" : "Process"
+    },
+    "subClasses" : [ "11", "9", "1" ],
+    "attributes" : [ "external" ],
+    "id" : "2"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#NSMethod",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "NSMethod"
+    },
+    "attributes" : [ "external" ],
+    "id" : "21",
+    "superClasses" : [ "22" ]
+  }, {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "id" : "26",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "baseIri" : "http://www.w3.org/2000/01/rdf-schema",
+    "id" : "32",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#FeatureCharacteristic",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "FeatureCharacteristic"
+    },
+    "attributes" : [ "external" ],
+    "id" : "34",
+    "superClasses" : [ "35" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#HyperParameterSetting",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "HyperParameterSetting is an entity which connects a hyperparameter and its value that is being set before an implementation execution."
+    },
+    "label" : {
+      "IRI-based" : "HyperParameterSetting"
+    },
+    "comment" : {
+      "undefined" : "HyperParameterSetting is an entity which connects a hyperparameter and its value that is being set before an implementation execution."
+    },
+    "attributes" : [ "external" ],
+    "id" : "37",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#Algorithm",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "The algorithm regardless software implementation."
+    },
+    "label" : {
+      "IRI-based" : "Algorithm"
+    },
+    "subClasses" : [ "48", "49", "21" ],
+    "comment" : {
+      "undefined" : "The algorithm regardless software implementation."
+    },
+    "attributes" : [ "external" ],
+    "id" : "22",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#Software",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "Software is implemented computer programs, procedures, scripts or rules with associated documentation, possibly constituting an organized environment, stored in read/write memory for the purpose of being executed within a computer system."
+    },
+    "label" : {
+      "IRI-based" : "Software"
+    },
+    "comment" : {
+      "undefined" : "Software is implemented computer programs, procedures, scripts or rules with associated documentation, possibly constituting an organized environment, stored in read/write memory for the purpose of being executed within a computer system."
+    },
+    "attributes" : [ "external" ],
+    "id" : "19",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#EvaluationProcedure",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "EvaluationProcedure is a technique to evaluate machine learning models. Examples are cross-validation and leave-one-out."
+    },
+    "label" : {
+      "IRI-based" : "EvaluationProcedure"
+    },
+    "comment" : {
+      "undefined" : "EvaluationProcedure is a technique to evaluate machine learning models. Examples are cross-validation and leave-one-out."
+    },
+    "attributes" : [ "external" ],
+    "id" : "57",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#InformationEntity",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "InformationEntity"
+    },
+    "subClasses" : [ "29", "57", "20", "28", "37", "3", "46", "31", "19", "66", "39", "22" ],
+    "attributes" : [ "external" ],
+    "id" : "4"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#Study",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "Study is a collection of runs that belong together to do some kind of analysis on its results. This analysis can be general or very specific (e.g. a hypothesis test). Can be linked to files, data, that belong to it."
+    },
+    "label" : {
+      "IRI-based" : "Study"
+    },
+    "comment" : {
+      "undefined" : "Study is a collection of runs that belong together to do some kind of analysis on its results. This analysis can be general or very specific (e.g. a hypothesis test). Can be linked to files, data, that belong to it."
+    },
+    "attributes" : [ "external" ],
+    "id" : "9",
+    "superClasses" : [ "2" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Configuration",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Configuration"
+    },
+    "attributes" : [ "external" ],
+    "id" : "70",
+    "superClasses" : [ "28" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Dataset",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Dataset"
+    },
+    "attributes" : [ "external" ],
+    "id" : "24",
+    "superClasses" : [ "25" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#Implementation",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "Implementation is an executable implementation of a machine learning algorithm, a script, or a workflow. It is versioned, and sometimes belongs to a library (e.g. WEKA)."
+    },
+    "label" : {
+      "IRI-based" : "Implementation"
+    },
+    "comment" : {
+      "undefined" : "Implementation is an executable implementation of a machine learning algorithm, a script, or a workflow. It is versioned, and sometimes belongs to a library (e.g. WEKA)."
+    },
+    "attributes" : [ "external" ],
+    "id" : "20",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#Model",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "Model is a generalization of a set of training data able to predict values for unseen instances. It is an output from an execution of a data mining algorithm implementation. Models have a dual nature. They can be treated as data structures and as such represented, stored and manipulated. On the other hand, they act as functions and are executed, taking as input data examples and giving as output the result of applying the function to a data example. Models can also be divided into global or local ones. A global model has global coverage of a data set, i.e., it generalizes the whole data set. A local model, such as a pattern set, is a set of local hypotheses, i.e. each applies to a limited region of the data set."
+    },
+    "label" : {
+      "IRI-based" : "Model"
+    },
+    "comment" : {
+      "undefined" : "Model is a generalization of a set of training data able to predict values for unseen instances. It is an output from an execution of a data mining algorithm implementation. Models have a dual nature. They can be treated as data structures and as such represented, stored and manipulated. On the other hand, they act as functions and are executed, taking as input data examples and giving as output the result of applying the function to a data example. Models can also be divided into global or local ones. A global model has global coverage of a data set, i.e., it generalizes the whole data set. A local model, such as a pattern set, is a set of local hypotheses, i.e. each applies to a limited region of the data set."
+    },
+    "attributes" : [ "external" ],
+    "id" : "46",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#DataCharacteristic",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "DataCharacteristic is a distinguishing quality or property that distinguish one data from another.\nSuch characteristics are often statistical ones (e.g., the number of instances\nor the number of features of a data set). They may be also informationtheoretic measures (e.g., class entropy of a categorical data set) or geometric measures of data complexity (e.g., the highest discriminatory power of any single feature in the data set)."
+    },
+    "label" : {
+      "IRI-based" : "DataCharacteristic"
+    },
+    "subClasses" : [ "72", "34" ],
+    "comment" : {
+      "undefined" : "DataCharacteristic is a distinguishing quality or property that distinguish one data from another.\nSuch characteristics are often statistical ones (e.g., the number of instances\nor the number of features of a data set). They may be also informationtheoretic measures (e.g., class entropy of a categorical data set) or geometric measures of data complexity (e.g., the highest discriminatory power of any single feature in the data set)."
+    },
+    "attributes" : [ "external" ],
+    "id" : "35",
+    "superClasses" : [ "53" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#Run",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "Run is an execution of an implementation on a machine (computer). It is limited in time (has a start and end point), can be successful or failed."
+    },
+    "label" : {
+      "IRI-based" : "Run"
+    },
+    "comment" : {
+      "undefined" : "Run is an execution of an implementation on a machine (computer). It is limited in time (has a start and end point), can be successful or failed."
+    },
+    "attributes" : [ "external" ],
+    "id" : "1",
+    "superClasses" : [ "2" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Metric",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Metric"
+    },
+    "attributes" : [ "external" ],
+    "id" : "79",
+    "superClasses" : [ "29" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#KGEModel",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "KGEModel"
+    },
+    "attributes" : [ "external" ],
+    "id" : "48",
+    "superClasses" : [ "22" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#ModelCharacteristic",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "ModelCharacteristic is a distinguishing quality or property that distinguish one model from another. An example model characetristic may be interpretabilty or a complexity of the model."
+    },
+    "label" : {
+      "IRI-based" : "ModelCharacteristic"
+    },
+    "comment" : {
+      "undefined" : "ModelCharacteristic is a distinguishing quality or property that distinguish one model from another. An example model characetristic may be interpretabilty or a complexity of the model."
+    },
+    "attributes" : [ "external" ],
+    "id" : "56",
+    "superClasses" : [ "53" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#Dataset",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Dataset"
+    },
+    "subClasses" : [ "24" ],
+    "attributes" : [ "external" ],
+    "id" : "25",
+    "superClasses" : [ "31" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#EvaluationMeasure",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "EvaluationMeasure is a measure to assess the performance of the model generated by the process that realizes the task. Examples are predictive accuracy or f-measure."
+    },
+    "label" : {
+      "IRI-based" : "EvaluationMeasure"
+    },
+    "subClasses" : [ "79" ],
+    "comment" : {
+      "undefined" : "EvaluationMeasure is a measure to assess the performance of the model generated by the process that realizes the task. Examples are predictive accuracy or f-measure."
+    },
+    "attributes" : [ "external" ],
+    "id" : "29",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Optimizer",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Optimizer"
+    },
+    "attributes" : [ "external" ],
+    "id" : "49",
+    "superClasses" : [ "22" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#HyperParameter",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "Hyperparameter is a prior parameter of an implementation, i.e., a parameter which is set before its execution (e.g. C, the complexity parameter, in weka.SMO)."
+    },
+    "label" : {
+      "IRI-based" : "HyperParameter"
+    },
+    "comment" : {
+      "undefined" : "Hyperparameter is a prior parameter of an implementation, i.e., a parameter which is set before its execution (e.g. C, the complexity parameter, in weka.SMO)."
+    },
+    "attributes" : [ "external" ],
+    "id" : "39",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#ImplementationCharacteristic",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "ImplementationCharacteristic is a distinguishing quality or property that distinguish one implementation from another."
+    },
+    "label" : {
+      "IRI-based" : "ImplementationCharacteristic"
+    },
+    "comment" : {
+      "undefined" : "ImplementationCharacteristic is a distinguishing quality or property that distinguish one implementation from another."
+    },
+    "attributes" : [ "external" ],
+    "id" : "41",
+    "superClasses" : [ "53" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#Feature",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Feature"
+    },
+    "attributes" : [ "external" ],
+    "id" : "61",
+    "superClasses" : [ "31" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#EvaluationSpecification",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "EvaluationSpecification is a specification of an evaluation measure and an evaluation procedure to assess the performance of the process that realizes the task."
+    },
+    "label" : {
+      "IRI-based" : "EvaluationSpecification"
+    },
+    "comment" : {
+      "undefined" : "EvaluationProcedure is a technique to evaluate machine learning models. Examples are cross-validation and leave-one-out."
+    },
+    "attributes" : [ "external" ],
+    "id" : "66",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#DatasetCharacteristic",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "DatasetCharacteristic"
+    },
+    "attributes" : [ "external" ],
+    "id" : "72",
+    "superClasses" : [ "35" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#ModelEvaluation",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "ModelEvaluation is a setting of a value of the performance measure  specified by the evaluation specification. It connects a measure specification with its value."
+    },
+    "label" : {
+      "IRI-based" : "ModelEvaluation"
+    },
+    "subClasses" : [ "70" ],
+    "comment" : {
+      "undefined" : "ModelEvaluation is a setting of a value of the performance measure  specified by the evaluation specification. It connects a measure specification with its value."
+    },
+    "attributes" : [ "external" ],
+    "id" : "28",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "baseIri" : "http://www.w3.org/2000/01/rdf-schema",
+    "id" : "91",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#Experiment",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "Experiment is a collection of runs."
+    },
+    "label" : {
+      "IRI-based" : "Experiment"
+    },
+    "comment" : {
+      "undefined" : "Experiment is a collection of runs."
+    },
+    "attributes" : [ "external" ],
+    "id" : "11",
+    "superClasses" : [ "2" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#Data",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "description" : {
+      "undefined" : "Data is a data item composed of data examples and it may be of a various level of granularity and complexity. \nWith regard to granularity, it can be a whole dataset (for instance, one main table and possibly other tables), or only a single table, or only a feature (e.g., a column of a table), or only an instance (e.g., row of a table), or a single feature-value pair. \nWith regard to complexity, data examples are characterized by their datatype, which may be arbitrarily complex (e.g., instead of a table it can be an arbitrary graph)."
+    },
+    "label" : {
+      "IRI-based" : "Data"
+    },
+    "subClasses" : [ "25", "61" ],
+    "comment" : {
+      "undefined" : "Data is a data item composed of data examples and it may be of a various level of granularity and complexity. \nWith regard to granularity, it can be a whole dataset (for instance, one main table and possibly other tables), or only a single table, or only a feature (e.g., a column of a table), or only an instance (e.g., row of a table), or a single feature-value pair. \nWith regard to complexity, data examples are characterized by their datatype, which may be arbitrarily complex (e.g., instead of a table it can be an arbitrary graph)."
+    },
+    "attributes" : [ "external" ],
+    "id" : "31",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#Quality",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Quality"
+    },
+    "subClasses" : [ "41", "56", "35" ],
+    "attributes" : [ "external" ],
+    "id" : "53"
+  } ],
+  "property" : [ {
+    "id" : "0",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "5",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "8",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "10",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "12",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "18",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "23",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "27",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "30",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "33",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "36",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "38",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "40",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "42",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "43",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "44",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "45",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "47",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "50",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "51",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "52",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "54",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "55",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "58",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "59",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "60",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "62",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "63",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "64",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "65",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "67",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "68",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "69",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "71",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "73",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "74",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "75",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "76",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "77",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "78",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "80",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "81",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "82",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "83",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "84",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "85",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "86",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "87",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "88",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "89",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "90",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "92",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "93",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "94",
+    "type" : "owl:someValuesFrom"
+  } ],
+  "propertyAttribute" : [ {
+    "range" : "2",
+    "domain" : "1",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "0"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasMetric",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "6",
+    "label" : {
+      "IRI-based" : "hasMetric"
+    },
+    "superproperty" : [ "7" ],
+    "domain" : "6",
+    "attributes" : [ "external", "object" ],
+    "id" : "5"
+  }, {
+    "range" : "2",
+    "domain" : "9",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "8"
+  }, {
+    "range" : "2",
+    "domain" : "11",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "10"
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#topObjectProperty",
+    "baseIri" : "http://www.w3.org/2002/07/owl",
+    "range" : "6",
+    "label" : {
+      "IRI-based" : "topObjectProperty"
+    },
+    "domain" : "6",
+    "subproperty" : [ "13", "14", "15", "16", "17" ],
+    "attributes" : [ "external", "object" ],
+    "id" : "12"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasPart",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "20",
+    "description" : {
+      "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
+    },
+    "label" : {
+      "IRI-based" : "hasPart",
+      "en" : "hasPart"
+    },
+    "domain" : "19",
+    "comment" : {
+      "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "18"
+  }, {
+    "range" : "25",
+    "domain" : "24",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "23"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#specifiedBy",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "29",
+    "description" : {
+      "undefined" : "A relation between an entity and the information content entity that specifies it."
+    },
+    "label" : {
+      "IRI-based" : "specifiedBy"
+    },
+    "domain" : "28",
+    "subproperty" : [ "5" ],
+    "comment" : {
+      "undefined" : "A relation between an entity and the information content entity that specifies it."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "27"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#definedOn",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "31",
+    "description" : {
+      "undefined" : "A relation between a task and either the data or an evaluation specification pertinent to this task."
+    },
+    "label" : {
+      "IRI-based" : "definedOn",
+      "en" : "definedOn"
+    },
+    "superproperty" : [ "12" ],
+    "domain" : "3",
+    "comment" : {
+      "undefined" : "A relation between a task and either the data or an evaluation specification pertinent to this task."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "30"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasValue",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "32",
+    "label" : {
+      "IRI-based" : "hasValue"
+    },
+    "domain" : "28",
+    "attributes" : [ "external", "someValues", "datatype" ],
+    "id" : "33"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#implements",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "22",
+    "description" : {
+      "undefined" : "A relation between an information entity and a specification that it conforms to."
+    },
+    "label" : {
+      "IRI-based" : "implements",
+      "en" : "implements"
+    },
+    "domain" : "20",
+    "comment" : {
+      "undefined" : "A relation between an information entity and a specification that it conforms to."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "36"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasHyperParameter",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "39",
+    "description" : {
+      "undefined" : "A relation between an implementation of a machine learning algorithm and its hyperparameter."
+    },
+    "label" : {
+      "IRI-based" : "hasHyperParameter",
+      "en" : "hasHyperParameter"
+    },
+    "superproperty" : [ "12" ],
+    "domain" : "20",
+    "comment" : {
+      "undefined" : "A relation between an implementation of a machine learning algorithm and its hyperparameter."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "38"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasQuality",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "41",
+    "description" : {
+      "undefined" : "A relation between entities and their various characteristics."
+    },
+    "label" : {
+      "IRI-based" : "hasQuality"
+    },
+    "domain" : "20",
+    "comment" : {
+      "undefined" : "A relation between entities and their various characteristics."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "40"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#realizes",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "22",
+    "description" : {
+      "undefined" : "A relation between a run and an algorithm, where the run realizes specifications formulated by the algorithm."
+    },
+    "label" : {
+      "IRI-based" : "realizes"
+    },
+    "superproperty" : [ "12" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "A relation between a run and an algorithm, where the run realizes specifications formulated by the algorithm."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "42"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasInput",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "31",
+    "description" : {
+      "undefined" : "A relation between a run and data that is taken as input to the run."
+    },
+    "label" : {
+      "IRI-based" : "hasInput",
+      "en" : "hasInput"
+    },
+    "superproperty" : [ "12" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "A relation between a run and data that is taken as input to the run."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "43"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#executes",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "20",
+    "description" : {
+      "undefined" : "A relation between a run and an implemantation that is being executed during the run."
+    },
+    "label" : {
+      "IRI-based" : "executes"
+    },
+    "superproperty" : [ "12" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "A relation between a run and an implemantation that is being executed during the run."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "44"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasOutput",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "46",
+    "description" : {
+      "undefined" : "A relation between a run and either a model or model evaluation that is produced on it’s output."
+    },
+    "label" : {
+      "IRI-based" : "hasOutput"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "A relation between a run and either a model or model evaluation that is produced on it’s output."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "45"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasOutput",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "28",
+    "description" : {
+      "undefined" : "A relation between a run and either a model or model evaluation that is produced on it’s output."
+    },
+    "label" : {
+      "IRI-based" : "hasOutput"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "A relation between a run and either a model or model evaluation that is produced on it’s output."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "47"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#achieves",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "3",
+    "description" : {
+      "undefined" : "A relation between a run and a task, where the run achieves specifications formulated by the task."
+    },
+    "label" : {
+      "IRI-based" : "achieves"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "A relation between a run and a task, where the run achieves specifications formulated by the task."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "50"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasInput",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "37",
+    "description" : {
+      "undefined" : "A relation between a run and data that is taken as input to the run."
+    },
+    "label" : {
+      "IRI-based" : "hasInput",
+      "en" : "hasInput"
+    },
+    "superproperty" : [ "12" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "A relation between a run and data that is taken as input to the run."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "51"
+  }, {
+    "range" : "53",
+    "domain" : "41",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "52"
+  }, {
+    "range" : "53",
+    "domain" : "35",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "54"
+  }, {
+    "range" : "53",
+    "domain" : "56",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "55"
+  }, {
+    "range" : "4",
+    "domain" : "22",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "58"
+  }, {
+    "range" : "4",
+    "domain" : "39",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "59"
+  }, {
+    "range" : "31",
+    "domain" : "61",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "60"
+  }, {
+    "range" : "31",
+    "domain" : "25",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "62"
+  }, {
+    "range" : "4",
+    "domain" : "31",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "63"
+  }, {
+    "range" : "4",
+    "domain" : "46",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "64"
+  }, {
+    "range" : "4",
+    "domain" : "66",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "65"
+  }, {
+    "range" : "4",
+    "domain" : "19",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "67"
+  }, {
+    "range" : "4",
+    "domain" : "3",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "68"
+  }, {
+    "range" : "4",
+    "domain" : "37",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "69"
+  }, {
+    "range" : "4",
+    "domain" : "28",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "71"
+  }, {
+    "range" : "4",
+    "domain" : "29",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "73"
+  }, {
+    "range" : "28",
+    "domain" : "70",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "74"
+  }, {
+    "range" : "4",
+    "domain" : "20",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "75"
+  }, {
+    "range" : "4",
+    "domain" : "57",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "76"
+  }, {
+    "range" : "22",
+    "domain" : "48",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "77"
+  }, {
+    "range" : "29",
+    "domain" : "79",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "78"
+  }, {
+    "range" : "22",
+    "domain" : "21",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "80"
+  }, {
+    "range" : "22",
+    "domain" : "49",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "81"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#result",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "26",
+    "label" : {
+      "IRI-based" : "result"
+    },
+    "domain" : "6",
+    "attributes" : [ "external", "datatype" ],
+    "id" : "82"
+  }, {
+    "range" : "35",
+    "domain" : "34",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "83"
+  }, {
+    "range" : "35",
+    "domain" : "72",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "84"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#defines",
+    "inverse" : "13",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "3",
+    "label" : {
+      "IRI-based" : "defines"
+    },
+    "domain" : "66",
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "85"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasPart",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "29",
+    "description" : {
+      "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
+    },
+    "label" : {
+      "IRI-based" : "hasPart",
+      "en" : "hasPart"
+    },
+    "domain" : "66",
+    "comment" : {
+      "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "86"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasPart",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "1",
+    "description" : {
+      "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
+    },
+    "label" : {
+      "IRI-based" : "hasPart",
+      "en" : "hasPart"
+    },
+    "domain" : "11",
+    "comment" : {
+      "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "87"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasPart",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "11",
+    "description" : {
+      "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
+    },
+    "label" : {
+      "IRI-based" : "hasPart",
+      "en" : "hasPart"
+    },
+    "domain" : "9",
+    "comment" : {
+      "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "88"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#specifiedBy",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "39",
+    "description" : {
+      "undefined" : "A relation between an entity and the information content entity that specifies it."
+    },
+    "label" : {
+      "IRI-based" : "specifiedBy"
+    },
+    "domain" : "37",
+    "subproperty" : [ "5" ],
+    "comment" : {
+      "undefined" : "A relation between an entity and the information content entity that specifies it."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "89"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasValue",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "91",
+    "label" : {
+      "IRI-based" : "hasValue"
+    },
+    "domain" : "37",
+    "attributes" : [ "external", "someValues", "datatype" ],
+    "id" : "90"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasQuality",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "35",
+    "description" : {
+      "undefined" : "A relation between entities and their various characteristics."
+    },
+    "label" : {
+      "IRI-based" : "hasQuality"
+    },
+    "domain" : "31",
+    "comment" : {
+      "undefined" : "A relation between entities and their various characteristics."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "92"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasQuality",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "56",
+    "description" : {
+      "undefined" : "A relation between entities and their various characteristics."
+    },
+    "label" : {
+      "IRI-based" : "hasQuality"
+    },
+    "domain" : "46",
+    "comment" : {
+      "undefined" : "A relation between entities and their various characteristics."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "93"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasPart",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "57",
+    "description" : {
+      "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
+    },
+    "label" : {
+      "IRI-based" : "hasPart",
+      "en" : "hasPart"
+    },
+    "domain" : "66",
+    "comment" : {
+      "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
+    },
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "94"
+  } ]
+}

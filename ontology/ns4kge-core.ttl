@@ -31,6 +31,11 @@ mentionsComponent and trainingParameter."""@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     vann:preferredNamespacePrefix "ns4kge" ;
     vann:preferredNamespaceUri "https://w3id.org/ns4kge/core#" ;
+    dcterms:issued "2026-12-17"^^xsd:date ;
+    dcterms:publisher "Université Paris-Saclay, LISN, CNRS" ;
+    dcterms:source <https://github.com/IlyesTebourski/ns4kge-ontology> ;
+    bibo:status <http://purl.org/ontology/bibo/status/published> ;
+    dcterms:bibliographicCitation "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE Core Ontology, version 3.0.0 (2026). https://w3id.org/ns4kge/core" ;
     owl:versionIRI <https://w3id.org/ns4kge/core/3.0.0> ;
     owl:versionInfo "3.0.0" ;
     owl:priorVersion <https://w3id.org/ns4kge/ontology/1.0.0> ;
@@ -254,7 +259,8 @@ ns4kge:sourceTable a owl:DatatypeProperty ;
 ns4kge:trainingParameter a owl:DatatypeProperty ;
     rdfs:label "training parameter"@en ;
     rdfs:comment "Hook property: every training parameter, in the core and in domain modules, is a sub-property of it, so that all extracted parameters can be queried generically."@en ;
-    rdfs:domain ns4kge:ReportedTrainingSettings .
+    rdfs:domain ns4kge:ReportedTrainingSettings ;
+    rdfs:range rdfs:Literal .
 
 ns4kge:learningRate a owl:DatatypeProperty ;
     rdfs:subPropertyOf ns4kge:trainingParameter ;
@@ -359,3 +365,13 @@ ns4kge:validationMethod a owl:DatatypeProperty ;
 
 <https://w3id.org/ns4kge/id/scheme/loss-function> a skos:ConceptScheme ;
     skos:prefLabel "Loss functions"@en .
+
+# Declarations of the external classes reused above (OWL 2 DL typing).
+dcat:Dataset a owl:Class .
+bibo:AcademicArticle a owl:Class .
+prov:SoftwareAgent a owl:Class .
+prov:Entity a owl:Class .
+prov:Activity a owl:Class .
+skos:Concept a owl:Class .
+skos:ConceptScheme a owl:Class .
+skos:Collection a owl:Class .

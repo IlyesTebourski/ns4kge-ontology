@@ -1,0 +1,1576 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 1.1.0), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "en", "undefined" ],
+    "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://www.w3.org/2000/01/rdf-schema", "http://www.w3.org/ns/prov", "https://w3id.org/ns4kge/core", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/ns/dcat", "http://purl.org/ontology/bibo", "http://www.w3.org/2004/02/skos/core" ],
+    "prefixList" : {
+      "bibo" : "http://purl.org/ontology/bibo/",
+      "owl" : "http://www.w3.org/2002/07/owl#",
+      "rdf" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "vann" : "http://purl.org/vocab/vann/",
+      "dcat" : "http://www.w3.org/ns/dcat#",
+      "dcterms" : "http://purl.org/dc/terms/",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "ns4kge" : "https://w3id.org/ns4kge/core#",
+      "xml" : "http://www.w3.org/XML/1998/namespace",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "title" : {
+      "en" : "NS4KGE Core Ontology"
+    },
+    "iri" : "https://w3id.org/ns4kge/core",
+    "version" : "3.0.0",
+    "author" : [ "Pierre-Henri Paris", "Ilyes Tebourski", "Nicoleta Preda", "Fatiha Sais" ],
+    "description" : {
+      "en" : "Domain-independent core of NS4KGE. It describes the experimental\nconfigurations reported in machine-learning articles: an article reports configurations,\neach configuration combines typed components (models, methods...) with a dataset, a task,\na metric, an evaluation setting and a numeric result. Training settings reported in the\narticle and the provenance of every extracted statement (PROV-O) are also covered.\nDomain modules (e.g. KGE) only specialise the extension points of this core:\nComponent, ComponentFamily, Dataset, hasComponent, proposesComponent,\nmentionsComponent and trainingParameter."
+    },
+    "other" : {
+      "priorVersion" : [ {
+        "identifier" : "priorVersion",
+        "language" : "undefined",
+        "value" : "https://w3id.org/ns4kge/ontology/1.0.0",
+        "type" : "iri"
+      } ],
+      "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Nicoleta Preda",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Pierre-Henri Paris",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Ilyes Tebourski",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Fatiha Sais",
+        "type" : "label"
+      } ],
+      "created" : [ {
+        "identifier" : "created",
+        "language" : "undefined",
+        "value" : "2026-05-06",
+        "type" : "label"
+      } ],
+      "source" : [ {
+        "identifier" : "source",
+        "language" : "undefined",
+        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
+        "type" : "iri"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "3.0.0",
+        "type" : "label"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "NS4KGE Core Ontology",
+        "type" : "label"
+      } ],
+      "seeAlso" : [ {
+        "identifier" : "seeAlso",
+        "language" : "undefined",
+        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
+        "type" : "iri"
+      } ],
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
+      } ],
+      "preferredNamespacePrefix" : [ {
+        "identifier" : "preferredNamespacePrefix",
+        "language" : "undefined",
+        "value" : "ns4kge",
+        "type" : "label"
+      } ],
+      "modified" : [ {
+        "identifier" : "modified",
+        "language" : "undefined",
+        "value" : "2026-12-09",
+        "type" : "label"
+      } ],
+      "publisher" : [ {
+        "identifier" : "publisher",
+        "language" : "undefined",
+        "value" : "Université Paris-Saclay, LISN, CNRS",
+        "type" : "label"
+      } ],
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
+        "language" : "undefined",
+        "value" : "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE Core Ontology, version 3.0.0 (2026). https://w3id.org/ns4kge/core",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "https://w3id.org/ns4kge/core#",
+        "type" : "label"
+      } ],
+      "issued" : [ {
+        "identifier" : "issued",
+        "language" : "undefined",
+        "value" : "2026-12-17",
+        "type" : "label"
+      } ],
+      "status" : [ {
+        "identifier" : "status",
+        "language" : "undefined",
+        "value" : "http://purl.org/ontology/bibo/status/published",
+        "type" : "iri"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "0",
+    "type" : "owl:Class"
+  }, {
+    "id" : "8",
+    "type" : "owl:Class"
+  }, {
+    "id" : "13",
+    "type" : "owl:Class"
+  }, {
+    "id" : "1",
+    "type" : "owl:Class"
+  }, {
+    "id" : "36",
+    "type" : "owl:Class"
+  }, {
+    "id" : "29",
+    "type" : "owl:Class"
+  }, {
+    "id" : "6",
+    "type" : "owl:Class"
+  }, {
+    "id" : "50",
+    "type" : "owl:Class"
+  }, {
+    "id" : "9",
+    "type" : "owl:Class"
+  }, {
+    "id" : "62",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "63",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "59",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "66",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "7",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "52",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "38",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "67",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "68",
+    "type" : "owl:Class"
+  }, {
+    "id" : "11",
+    "type" : "owl:Class"
+  }, {
+    "id" : "16",
+    "type" : "owl:Class"
+  }, {
+    "id" : "30",
+    "type" : "owl:Class"
+  }, {
+    "id" : "40",
+    "type" : "owl:Class"
+  }, {
+    "id" : "19",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "74",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "75",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "76",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "77",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "12",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "70",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "41",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "14",
+    "type" : "owl:Class"
+  }, {
+    "id" : "20",
+    "type" : "owl:Class"
+  }, {
+    "id" : "83",
+    "type" : "owl:Class"
+  }, {
+    "id" : "3",
+    "type" : "owl:Class"
+  }, {
+    "id" : "23",
+    "type" : "owl:Class"
+  }, {
+    "id" : "4",
+    "type" : "owl:Class"
+  }, {
+    "id" : "15",
+    "type" : "owl:Class"
+  }, {
+    "id" : "71",
+    "type" : "owl:Class"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "https://w3id.org/ns4kge/core#ReportedTrainingSettings",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ReportedTrainingSettings",
+      "en" : "Reported training settings"
+    },
+    "comment" : {
+      "en" : "Training parameters reported in an article, as found by one extraction run. They are attached to the article, not to individual configurations, because articles rarely state which values apply to which result. Values are stored as reported, possibly several per parameter."
+    },
+    "id" : "0",
+    "superClasses" : [ "1" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#Activity",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Activity"
+    },
+    "subClasses" : [ "9", "6" ],
+    "attributes" : [ "external" ],
+    "id" : "8"
+  }, {
+    "iri" : "http://www.w3.org/2004/02/skos/core#Concept",
+    "baseIri" : "http://www.w3.org/2004/02/skos/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Concept"
+    },
+    "subClasses" : [ "4", "14", "15", "3", "16" ],
+    "attributes" : [ "external" ],
+    "id" : "13"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#Entity",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Entity"
+    },
+    "subClasses" : [ "0", "11", "20" ],
+    "attributes" : [ "external" ],
+    "id" : "1"
+  }, {
+    "iri" : "http://purl.org/ontology/bibo/AcademicArticle",
+    "baseIri" : "http://purl.org/ontology/bibo",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "AcademicArticle"
+    },
+    "subClasses" : [ "29" ],
+    "attributes" : [ "external" ],
+    "id" : "36"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Article",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Article",
+      "en" : "Article"
+    },
+    "comment" : {
+      "en" : "Scientific article whose reported experiments are described in the knowledge graph. Bibliographic metadata is kept minimal (title, year, DOI); authors, venues and citations are reached through the DOI and the OpenAlex link."
+    },
+    "id" : "29",
+    "superClasses" : [ "36" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#ExtractionRun",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ExtractionRun",
+      "en" : "Extraction run"
+    },
+    "comment" : {
+      "en" : "One call of the extraction pipeline on one parsed article, for one input stream (body text or tables) and one LLM. Carries the call parameters needed to reproduce it."
+    },
+    "id" : "6",
+    "superClasses" : [ "8" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#SoftwareAgent",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "SoftwareAgent"
+    },
+    "subClasses" : [ "40" ],
+    "attributes" : [ "external" ],
+    "id" : "50"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#ValidationActivity",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ValidationActivity",
+      "en" : "Validation activity"
+    },
+    "comment" : {
+      "en" : "Validation step that corrected or invalidated extracted statements (deterministic checks, LLM judge or manual adjudication). A corrected configuration is generated by a validation activity and points to its raw version with prov:wasRevisionOf."
+    },
+    "id" : "9",
+    "superClasses" : [ "8" ]
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "62",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "63",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "59",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "baseIri" : "http://www.w3.org/2000/01/rdf-schema",
+    "id" : "66",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "7",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "52",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#integer",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "38",
+    "label" : {
+      "IRI-based" : "integer"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "67",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2004/02/skos/core#Collection",
+    "baseIri" : "http://www.w3.org/2004/02/skos/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Collection"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/ns4kge/id/collection/bounded-metric",
+      "baseIri" : "https://w3id.org/ns4kge/id/collection",
+      "annotations" : {
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Bounded metrics",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Metrics whose values lie in [0,1] (or [0,100] when reported as percentages). Results of these metrics are stored as proportions; results of other metrics (e.g. MR) are stored as reported. Domain vocabularies add the members.",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "bounded-metric"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "68"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Configuration",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Configuration",
+      "en" : "Configuration"
+    },
+    "comment" : {
+      "en" : "One reported experimental result: a set of components evaluated on a dataset, for a task, with a metric, under an evaluation setting, together with the numeric result. Follows the W3C n-ary relation pattern (one row of a results table = one configuration)."
+    },
+    "id" : "11",
+    "superClasses" : [ "1" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#ComponentFamily",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ComponentFamily",
+      "en" : "Component family"
+    },
+    "comment" : {
+      "en" : "Flat classification of components (e.g. a family of models, a category of methods), modelled as SKOS concepts. Domain modules define its subclasses and their concept schemes."
+    },
+    "id" : "16",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Dataset",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Dataset",
+      "en" : "Dataset"
+    },
+    "comment" : {
+      "en" : "Benchmark dataset on which a configuration is evaluated. Derived benchmarks (e.g. a filtered version) point to their source with prov:wasDerivedFrom."
+    },
+    "id" : "30",
+    "superClasses" : [ "71" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#LLMAgent",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "LLMAgent",
+      "en" : "LLM agent"
+    },
+    "comment" : {
+      "en" : "Large language model used for extraction or as a judge, identified by its exact model identifier."
+    },
+    "id" : "40",
+    "superClasses" : [ "50" ]
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#integer",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "19",
+    "label" : {
+      "IRI-based" : "integer"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "74",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "75",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "76",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#integer",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "77",
+    "label" : {
+      "IRI-based" : "integer"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "12",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "70",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "41",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Metric",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Metric",
+      "en" : "Metric"
+    },
+    "comment" : {
+      "en" : "Evaluation metric of a reported result (e.g. MRR, Hits@10)."
+    },
+    "id" : "14",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#ParsedDocument",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ParsedDocument",
+      "en" : "Parsed document"
+    },
+    "comment" : {
+      "en" : "Markdown version of an article produced by a PDF parser; the input of extraction runs."
+    },
+    "id" : "20",
+    "superClasses" : [ "1" ]
+  }, {
+    "iri" : "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+    "baseIri" : "http://www.w3.org/2004/02/skos/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ConceptScheme"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/ns4kge/id/scheme/loss-function",
+      "baseIri" : "https://w3id.org/ns4kge/id/scheme",
+      "annotations" : {
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Loss functions",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "loss-function"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/scheme/task",
+      "baseIri" : "https://w3id.org/ns4kge/id/scheme",
+      "annotations" : {
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Tasks",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "task"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/scheme/metric",
+      "baseIri" : "https://w3id.org/ns4kge/id/scheme",
+      "annotations" : {
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Metrics",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "metric"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/scheme/optimizer",
+      "baseIri" : "https://w3id.org/ns4kge/id/scheme",
+      "annotations" : {
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Optimizers",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "optimizer"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "83"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Optimizer",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Optimizer",
+      "en" : "Optimizer"
+    },
+    "comment" : {
+      "en" : "Optimization algorithm reported in the training settings."
+    },
+    "id" : "3",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Component",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Component",
+      "en" : "Component"
+    },
+    "comment" : {
+      "en" : "Abstract building block of an experimental configuration (e.g. a model or a method). Domain modules define its subclasses; the class of a component gives its role in a configuration."
+    },
+    "id" : "23"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Task",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Task",
+      "en" : "Task"
+    },
+    "comment" : {
+      "en" : "Evaluation task of a configuration (e.g. link prediction)."
+    },
+    "id" : "4",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#LossFunction",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "LossFunction",
+      "en" : "Loss function"
+    },
+    "comment" : {
+      "en" : "Loss function reported in the training settings."
+    },
+    "id" : "15",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/dcat#Dataset",
+    "baseIri" : "http://www.w3.org/ns/dcat",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Dataset"
+    },
+    "subClasses" : [ "30" ],
+    "attributes" : [ "external" ],
+    "id" : "71"
+  } ],
+  "property" : [ {
+    "id" : "2",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "5",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "10",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "17",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "18",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "21",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "22",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "24",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "25",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "26",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "27",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "28",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "31",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "32",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "33",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "34",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "35",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "37",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "39",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "42",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "43",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "44",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "45",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "46",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "47",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "48",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "49",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "51",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "53",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "54",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "55",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "56",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "57",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "58",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "60",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "61",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "64",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "65",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "69",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "72",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "73",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "78",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "79",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "80",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "81",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "82",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "84",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "85",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "86",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "87",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "88",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "89",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "90",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "91",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "92",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "93",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "94",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "95",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "96",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "97",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "98",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "99",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "100",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "101",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "102",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "103",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "104",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "105",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "106",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "107",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "108",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "109",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "110",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "111",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "112",
+    "type" : "owl:disjointWith"
+  } ],
+  "propertyAttribute" : [ {
+    "range" : "4",
+    "domain" : "3",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "2"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#inputStream",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "7",
+    "label" : {
+      "IRI-based" : "inputStream",
+      "en" : "input stream"
+    },
+    "domain" : "6",
+    "comment" : {
+      "en" : "Part of the parsed article given to the extraction run: 'body' (text without tables) or 'tables'. Configurations come from the tables stream, mentions and training settings from the body stream."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "5"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#sourceTable",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "12",
+    "label" : {
+      "IRI-based" : "sourceTable",
+      "en" : "source table"
+    },
+    "domain" : "11",
+    "comment" : {
+      "en" : "Label of the table the configuration was extracted from (e.g. 'Table 3'). Several values are possible when several extraction runs agree on a configuration."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "10"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasMetric",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "14",
+    "label" : {
+      "IRI-based" : "hasMetric",
+      "en" : "has metric"
+    },
+    "domain" : "11",
+    "comment" : {
+      "en" : "Links a configuration to the metric of its result."
+    },
+    "attributes" : [ "object" ],
+    "id" : "17"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#maxTokens",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "19",
+    "label" : {
+      "IRI-based" : "maxTokens",
+      "en" : "max tokens"
+    },
+    "domain" : "6",
+    "comment" : {
+      "en" : "Maximum number of output tokens of the LLM call."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "18"
+  }, {
+    "range" : "4",
+    "domain" : "14",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "21"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasFamily",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "16",
+    "label" : {
+      "IRI-based" : "hasFamily",
+      "en" : "has family"
+    },
+    "domain" : "23",
+    "comment" : {
+      "en" : "Links a component to its family or category in a flat SKOS classification."
+    },
+    "attributes" : [ "object" ],
+    "id" : "22"
+  }, {
+    "range" : "3",
+    "domain" : "14",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "24"
+  }, {
+    "range" : "15",
+    "domain" : "14",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "25"
+  }, {
+    "range" : "4",
+    "domain" : "16",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "26"
+  }, {
+    "range" : "4",
+    "domain" : "15",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "27"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#usesDataset",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "30",
+    "label" : {
+      "IRI-based" : "usesDataset",
+      "en" : "uses dataset"
+    },
+    "domain" : "29",
+    "comment" : {
+      "en" : "Links an article to a dataset used in one of its configurations. Inferred by the property chain hasConfiguration o hasDataset."
+    },
+    "attributes" : [ "object" ],
+    "id" : "28"
+  }, {
+    "range" : "3",
+    "domain" : "15",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "31"
+  }, {
+    "range" : "16",
+    "domain" : "15",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "32"
+  }, {
+    "range" : "20",
+    "domain" : "0",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "33"
+  }, {
+    "range" : "16",
+    "domain" : "3",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "34"
+  }, {
+    "range" : "16",
+    "domain" : "14",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "35"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#epochs",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "38",
+    "label" : {
+      "IRI-based" : "epochs",
+      "en" : "epochs"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Number of training epochs reported in the article."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "37"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#modelId",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "41",
+    "label" : {
+      "IRI-based" : "modelId",
+      "en" : "model identifier"
+    },
+    "domain" : "40",
+    "comment" : {
+      "en" : "Exact model identifier returned by the LLM provider (dated snapshot, not an alias)."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "39"
+  }, {
+    "range" : "20",
+    "domain" : "30",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "42"
+  }, {
+    "range" : "11",
+    "domain" : "0",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "43"
+  }, {
+    "range" : "0",
+    "domain" : "30",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "44"
+  }, {
+    "range" : "23",
+    "domain" : "0",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "45"
+  }, {
+    "range" : "23",
+    "domain" : "20",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "46"
+  }, {
+    "range" : "20",
+    "domain" : "11",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "47"
+  }, {
+    "range" : "11",
+    "domain" : "30",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "48"
+  }, {
+    "range" : "29",
+    "domain" : "0",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "49"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#learningRate",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "52",
+    "label" : {
+      "IRI-based" : "learningRate",
+      "en" : "learning rate"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Learning rate reported in the article."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "51"
+  }, {
+    "range" : "23",
+    "domain" : "30",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "53"
+  }, {
+    "range" : "23",
+    "domain" : "11",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "54"
+  }, {
+    "range" : "13",
+    "domain" : "4",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "55"
+  }, {
+    "range" : "13",
+    "domain" : "15",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "56"
+  }, {
+    "range" : "13",
+    "domain" : "14",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "57"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#validationMethod",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "59",
+    "label" : {
+      "IRI-based" : "validationMethod",
+      "en" : "validation method"
+    },
+    "domain" : "9",
+    "comment" : {
+      "en" : "Method of a validation activity: 'deterministic', 'llm-judge' or 'manual-adjudication'."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "58"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasLossFunction",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "15",
+    "label" : {
+      "IRI-based" : "hasLossFunction",
+      "en" : "has loss function"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Links reported training settings to a loss function."
+    },
+    "attributes" : [ "object" ],
+    "id" : "60"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasDataset",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "30",
+    "label" : {
+      "IRI-based" : "hasDataset",
+      "en" : "has dataset"
+    },
+    "domain" : "11",
+    "comment" : {
+      "en" : "Links a configuration to the dataset it is evaluated on."
+    },
+    "attributes" : [ "object" ],
+    "id" : "61"
+  }, {
+    "range" : "8",
+    "domain" : "6",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "64"
+  }, {
+    "range" : "8",
+    "domain" : "9",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "65"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#temperature",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "70",
+    "label" : {
+      "IRI-based" : "temperature",
+      "en" : "temperature"
+    },
+    "domain" : "6",
+    "comment" : {
+      "en" : "Sampling temperature of the LLM call."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "69"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#isVariantOf",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "23",
+    "label" : {
+      "IRI-based" : "isVariantOf",
+      "en" : "is variant of"
+    },
+    "domain" : "23",
+    "comment" : {
+      "en" : "Links a component to the main component it is a variant, ablation or extension of. Both components must have the same type (checked by SHACL)."
+    },
+    "attributes" : [ "object", "irreflexive" ],
+    "id" : "72"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasTrainingSettings",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "0",
+    "label" : {
+      "IRI-based" : "hasTrainingSettings",
+      "en" : "has training settings"
+    },
+    "domain" : "29",
+    "comment" : {
+      "en" : "Links an article to the training settings reported in it (one per extraction run, plus an optional aggregated version)."
+    },
+    "attributes" : [ "object" ],
+    "id" : "73"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#evaluatesComponent",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "23",
+    "label" : {
+      "IRI-based" : "evaluatesComponent",
+      "en" : "evaluates component"
+    },
+    "domain" : "29",
+    "comment" : {
+      "en" : "Links an article to a component that appears in one of its configurations. Inferred by the property chain hasConfiguration o hasComponent; distinguishes components actually evaluated from components only mentioned."
+    },
+    "attributes" : [ "object" ],
+    "id" : "78"
+  }, {
+    "range" : "6",
+    "domain" : "9",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "79"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#batchSize",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "77",
+    "label" : {
+      "IRI-based" : "batchSize",
+      "en" : "batch size"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Training batch size reported in the article."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "80"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#codeRepository",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "62",
+    "label" : {
+      "IRI-based" : "codeRepository",
+      "en" : "code repository"
+    },
+    "domain" : "29",
+    "comment" : {
+      "en" : "Links an article to the official repository of its code (e.g. a GitHub IRI), as stated by the authors. Repositories of baselines or libraries are excluded."
+    },
+    "attributes" : [ "object" ],
+    "id" : "81"
+  }, {
+    "range" : "71",
+    "domain" : "30",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "82"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#result",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "63",
+    "label" : {
+      "IRI-based" : "result",
+      "en" : "result"
+    },
+    "domain" : "11",
+    "comment" : {
+      "en" : "Numeric result of a configuration. Bounded metrics (MRR, Hits@k, accuracy...) are stored as proportions in [0,1]; unbounded metrics (MR) as reported."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "84"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#promptVersion",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "74",
+    "label" : {
+      "IRI-based" : "promptVersion",
+      "en" : "prompt version"
+    },
+    "domain" : "6",
+    "comment" : {
+      "en" : "Version tag of the prompt used by an extraction run."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "85"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasOptimizer",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "3",
+    "label" : {
+      "IRI-based" : "hasOptimizer",
+      "en" : "has optimizer"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Links reported training settings to an optimizer."
+    },
+    "attributes" : [ "object" ],
+    "id" : "86"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#mentionsComponent",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "23",
+    "label" : {
+      "IRI-based" : "mentionsComponent",
+      "en" : "mentions component"
+    },
+    "domain" : "29",
+    "comment" : {
+      "en" : "Links an article to a component it cites or compares against without proposing it. Extension point: domain modules define typed sub-properties."
+    },
+    "attributes" : [ "object" ],
+    "id" : "87"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasTask",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "4",
+    "label" : {
+      "IRI-based" : "hasTask",
+      "en" : "has task"
+    },
+    "domain" : "11",
+    "comment" : {
+      "en" : "Links a configuration to its evaluation task."
+    },
+    "attributes" : [ "object" ],
+    "id" : "88"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#parser",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "76",
+    "label" : {
+      "IRI-based" : "parser",
+      "en" : "parser"
+    },
+    "domain" : "20",
+    "comment" : {
+      "en" : "Name and version of the PDF parser that produced the document."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "89"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasConfiguration",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "11",
+    "label" : {
+      "IRI-based" : "hasConfiguration",
+      "en" : "has configuration"
+    },
+    "domain" : "29",
+    "comment" : {
+      "en" : "Links an article to a configuration it reports."
+    },
+    "attributes" : [ "object" ],
+    "id" : "90"
+  }, {
+    "range" : "36",
+    "domain" : "29",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "91"
+  }, {
+    "range" : "1",
+    "domain" : "20",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "92"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasComponent",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "23",
+    "label" : {
+      "IRI-based" : "hasComponent",
+      "en" : "has component"
+    },
+    "domain" : "11",
+    "comment" : {
+      "en" : "Links a configuration to a component it evaluates. Extension point: domain modules define typed sub-properties (e.g. hasKGEModel)."
+    },
+    "attributes" : [ "object" ],
+    "id" : "93"
+  }, {
+    "range" : "50",
+    "domain" : "40",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "94"
+  }, {
+    "range" : "13",
+    "domain" : "16",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "95"
+  }, {
+    "range" : "13",
+    "domain" : "3",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "96"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#proposesComponent",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "23",
+    "label" : {
+      "IRI-based" : "proposesComponent",
+      "en" : "proposes component"
+    },
+    "domain" : "29",
+    "comment" : {
+      "en" : "Links an article to a component it introduces as a contribution. Extension point: domain modules define typed sub-properties."
+    },
+    "attributes" : [ "object" ],
+    "id" : "97"
+  }, {
+    "range" : "1",
+    "domain" : "11",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "98"
+  }, {
+    "range" : "1",
+    "domain" : "0",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "99"
+  }, {
+    "range" : "13",
+    "domain" : "11",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "100"
+  }, {
+    "range" : "13",
+    "domain" : "30",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "101"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#pipelineVersion",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "75",
+    "label" : {
+      "IRI-based" : "pipelineVersion",
+      "en" : "pipeline version"
+    },
+    "domain" : "6",
+    "comment" : {
+      "en" : "Commit hash of the extraction pipeline used by an extraction run."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "102"
+  }, {
+    "range" : "20",
+    "domain" : "13",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "103"
+  }, {
+    "range" : "13",
+    "domain" : "0",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "104"
+  }, {
+    "range" : "23",
+    "domain" : "29",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "105"
+  }, {
+    "range" : "29",
+    "domain" : "11",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "106"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hardware",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "67",
+    "label" : {
+      "IRI-based" : "hardware",
+      "en" : "hardware"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Hardware reported for the experiments, as a free-text description (e.g. 'NVIDIA V100')."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "107"
+  }, {
+    "range" : "29",
+    "domain" : "30",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "108"
+  }, {
+    "range" : "20",
+    "domain" : "29",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "109"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#trainingParameter",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "66",
+    "label" : {
+      "IRI-based" : "trainingParameter",
+      "en" : "training parameter"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Hook property: every training parameter, in the core and in domain modules, is a sub-property of it, so that all extracted parameters can be queried generically."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "110"
+  }, {
+    "range" : "13",
+    "domain" : "29",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "111"
+  }, {
+    "range" : "23",
+    "domain" : "13",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "112"
+  } ]
+}

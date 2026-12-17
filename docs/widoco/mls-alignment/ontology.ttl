@@ -1,0 +1,122 @@
+@prefix : <https://w3id.org/ns4kge/mls-alignment#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://w3id.org/ns4kge/mls-alignment#> .
+
+<https://w3id.org/ns4kge/mls-alignment> rdf:type owl:Ontology ;
+                                         owl:versionIRI <https://w3id.org/ns4kge/mls-alignment/3.0.0> ;
+                                         owl:imports <http://www.w3.org/ns/mls> ,
+                                                     <https://w3id.org/ns4kge/kge> ;
+                                         <http://purl.org/dc/terms/bibliographicCitation> "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE alignment with ML-Schema, version 3.0.0 (2026). https://w3id.org/ns4kge/mls-alignment" ;
+                                         <http://purl.org/dc/terms/created> "2026-12-15"^^xsd:date ;
+                                         <http://purl.org/dc/terms/creator> "Fatiha Sais" ,
+                                                                            "Ilyes Tebourski" ,
+                                                                            "Nicoleta Preda" ,
+                                                                            "Pierre-Henri Paris" ;
+                                         <http://purl.org/dc/terms/description> """Subclass and subproperty axioms from NS4KGE (core and KGE module)
+to ML-Schema. A configuration is an mls:ModelEvaluation: the value of an evaluation
+measure (its metric) obtained by a model, as reported in an article."""@en ;
+                                         <http://purl.org/dc/terms/issued> "2026-12-17"^^xsd:date ;
+                                         <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+                                         <http://purl.org/dc/terms/publisher> "Université Paris-Saclay, LISN, CNRS" ;
+                                         <http://purl.org/dc/terms/source> <https://github.com/IlyesTebourski/ns4kge-ontology> ;
+                                         <http://purl.org/dc/terms/title> "NS4KGE alignment with ML-Schema"@en ;
+                                         <http://purl.org/ontology/bibo/status> <http://purl.org/ontology/bibo/status/published> ;
+                                         <http://purl.org/vocab/vann/preferredNamespacePrefix> "ns4kge-mls" ;
+                                         <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/ns4kge/mls-alignment#" ;
+                                         rdfs:seeAlso <https://github.com/IlyesTebourski/ns4kge-ontology> ,
+                                                      <https://ml-schema.github.io/documentation/ML%20Schema.html> ;
+                                         owl:versionInfo "3.0.0" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/source
+<http://purl.org/dc/terms/source> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/status
+<http://purl.org/ontology/bibo/status> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://w3id.org/ns4kge/core#hasMetric
+<https://w3id.org/ns4kge/core#hasMetric> rdf:type owl:ObjectProperty ;
+                                         rdfs:subPropertyOf <http://www.w3.org/ns/mls#specifiedBy> .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://w3id.org/ns4kge/core#result
+<https://w3id.org/ns4kge/core#result> rdf:type owl:DatatypeProperty ;
+                                      rdfs:subPropertyOf <http://www.w3.org/ns/mls#hasValue> .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  https://w3id.org/ns4kge/core#Configuration
+<https://w3id.org/ns4kge/core#Configuration> rdf:type owl:Class ;
+                                             rdfs:subClassOf <http://www.w3.org/ns/mls#ModelEvaluation> .
+
+
+###  https://w3id.org/ns4kge/core#Dataset
+<https://w3id.org/ns4kge/core#Dataset> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://www.w3.org/ns/mls#Dataset> .
+
+
+###  https://w3id.org/ns4kge/core#Metric
+<https://w3id.org/ns4kge/core#Metric> rdf:type owl:Class ;
+                                      rdfs:subClassOf <http://www.w3.org/ns/mls#EvaluationMeasure> .
+
+
+###  https://w3id.org/ns4kge/core#Optimizer
+<https://w3id.org/ns4kge/core#Optimizer> rdf:type owl:Class ;
+                                         rdfs:subClassOf <http://www.w3.org/ns/mls#Algorithm> .
+
+
+###  https://w3id.org/ns4kge/kge#KGEModel
+<https://w3id.org/ns4kge/kge#KGEModel> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://www.w3.org/ns/mls#Algorithm> .
+
+
+###  https://w3id.org/ns4kge/kge#NSMethod
+<https://w3id.org/ns4kge/kge#NSMethod> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://www.w3.org/ns/mls#Algorithm> .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

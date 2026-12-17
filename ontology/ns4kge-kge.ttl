@@ -4,6 +4,7 @@
 @prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix bibo:       <http://purl.org/ontology/bibo/> .
 @prefix dcterms:    <http://purl.org/dc/terms/> .
 @prefix vann:       <http://purl.org/vocab/vann/> .
 @prefix void:       <http://rdfs.org/ns/void#> .
@@ -27,6 +28,11 @@ benchmarks are datasets. It adds the training parameters specific to KGE."""@en 
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     vann:preferredNamespacePrefix "ns4kge-kge" ;
     vann:preferredNamespaceUri "https://w3id.org/ns4kge/kge#" ;
+    dcterms:issued "2026-12-17"^^xsd:date ;
+    dcterms:publisher "Université Paris-Saclay, LISN, CNRS" ;
+    dcterms:source <https://github.com/IlyesTebourski/ns4kge-ontology> ;
+    bibo:status <http://purl.org/ontology/bibo/status/published> ;
+    dcterms:bibliographicCitation "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE KGE Module, version 3.0.0 (2026). https://w3id.org/ns4kge/kge" ;
     owl:versionIRI <https://w3id.org/ns4kge/kge/3.0.0> ;
     owl:versionInfo "3.0.0" ;
     rdfs:seeAlso <https://github.com/IlyesTebourski/ns4kge-ontology> .
@@ -135,3 +141,6 @@ ns4kge-kge:embeddingDimension a owl:DatatypeProperty ;
 
 <https://w3id.org/ns4kge/id/scheme/ns-category> a skos:ConceptScheme ;
     skos:prefLabel "Negative sampling categories"@en .
+
+# Declaration of the external class reused above (OWL 2 DL typing).
+void:Dataset a owl:Class .

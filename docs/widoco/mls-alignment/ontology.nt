@@ -1,0 +1,115 @@
+<https://w3id.org/ns4kge/mls-alignment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://w3id.org/ns4kge/mls-alignment> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/ns4kge/mls-alignment/3.0.0> .
+<https://w3id.org/ns4kge/mls-alignment> <http://www.w3.org/2002/07/owl#imports> <http://www.w3.org/ns/mls> .
+<https://w3id.org/ns4kge/mls-alignment> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/ns4kge/kge> .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/dc/terms/bibliographicCitation> "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE alignment with ML-Schema, version 3.0.0 (2026). https://w3id.org/ns4kge/mls-alignment" .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/dc/terms/created> "2026-12-15"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/dc/terms/creator> "Fatiha Sais" .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/dc/terms/creator> "Ilyes Tebourski" .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/dc/terms/creator> "Nicoleta Preda" .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/dc/terms/creator> "Pierre-Henri Paris" .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/dc/terms/description> "Subclass and subproperty axioms from NS4KGE (core and KGE module)\nto ML-Schema. A configuration is an mls:ModelEvaluation: the value of an evaluation\nmeasure (its metric) obtained by a model, as reported in an article."@en .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/dc/terms/issued> "2026-12-17"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/dc/terms/publisher> "Université Paris-Saclay, LISN, CNRS" .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/dc/terms/source> <https://github.com/IlyesTebourski/ns4kge-ontology> .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/dc/terms/title> "NS4KGE alignment with ML-Schema"@en .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/ontology/bibo/status> <http://purl.org/ontology/bibo/status/published> .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/vocab/vann/preferredNamespacePrefix> "ns4kge-mls" .
+<https://w3id.org/ns4kge/mls-alignment> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/ns4kge/mls-alignment#" .
+<https://w3id.org/ns4kge/mls-alignment> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://github.com/IlyesTebourski/ns4kge-ontology> .
+<https://w3id.org/ns4kge/mls-alignment> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/ML%20Schema.html> .
+<https://w3id.org/ns4kge/mls-alignment> <http://www.w3.org/2002/07/owl#versionInfo> "3.0.0" .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/source
+<http://purl.org/dc/terms/source> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/ontology/bibo/status
+<http://purl.org/ontology/bibo/status> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/core#hasMetric
+<https://w3id.org/ns4kge/core#hasMetric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#hasMetric> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/mls#specifiedBy> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/core#result
+<https://w3id.org/ns4kge/core#result> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#result> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/mls#hasValue> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/core#Configuration
+<https://w3id.org/ns4kge/core#Configuration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#Configuration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/mls#ModelEvaluation> .
+# 
+# https://w3id.org/ns4kge/core#Dataset
+<https://w3id.org/ns4kge/core#Dataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#Dataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/mls#Dataset> .
+# 
+# https://w3id.org/ns4kge/core#Metric
+<https://w3id.org/ns4kge/core#Metric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#Metric> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/mls#EvaluationMeasure> .
+# 
+# https://w3id.org/ns4kge/core#Optimizer
+<https://w3id.org/ns4kge/core#Optimizer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#Optimizer> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/mls#Algorithm> .
+# 
+# https://w3id.org/ns4kge/kge#KGEModel
+<https://w3id.org/ns4kge/kge#KGEModel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/kge#KGEModel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/mls#Algorithm> .
+# 
+# https://w3id.org/ns4kge/kge#NSMethod
+<https://w3id.org/ns4kge/kge#NSMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/kge#NSMethod> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/mls#Algorithm> .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

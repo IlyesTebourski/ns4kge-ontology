@@ -1,0 +1,602 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 1.1.0), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "en", "undefined" ],
+    "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://www.w3.org/2000/01/rdf-schema", "https://w3id.org/ns4kge/core", "http://www.w3.org/2001/XMLSchema", "https://w3id.org/ns4kge/gnn", "http://www.w3.org/2004/02/skos/core" ],
+    "prefixList" : {
+      "bibo" : "http://purl.org/ontology/bibo/",
+      "owl" : "http://www.w3.org/2002/07/owl#",
+      "rdf" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "vann" : "http://purl.org/vocab/vann/",
+      "dcterms" : "http://purl.org/dc/terms/",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "ns4kge" : "https://w3id.org/ns4kge/core#",
+      "ns4kge-gnn" : "https://w3id.org/ns4kge/gnn#",
+      "xml" : "http://www.w3.org/XML/1998/namespace",
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "title" : {
+      "en" : "NS4KGE GNN Module (illustrative)"
+    },
+    "iri" : "https://w3id.org/ns4kge/gnn",
+    "version" : "3.0.0 (illustrative)",
+    "author" : [ "Pierre-Henri Paris", "Ilyes Tebourski", "Nicoleta Preda", "Fatiha Sais" ],
+    "description" : {
+      "en" : "Module showing how the NS4KGE core extends to graph neural network experiments. Tested on ten graph classification articles; not part of the released KG."
+    },
+    "other" : {
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
+      } ],
+      "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Nicoleta Preda",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Ilyes Tebourski",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Pierre-Henri Paris",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Fatiha Sais",
+        "type" : "label"
+      } ],
+      "created" : [ {
+        "identifier" : "created",
+        "language" : "undefined",
+        "value" : "2026-12-09",
+        "type" : "label"
+      } ],
+      "preferredNamespacePrefix" : [ {
+        "identifier" : "preferredNamespacePrefix",
+        "language" : "undefined",
+        "value" : "ns4kge-gnn",
+        "type" : "label"
+      } ],
+      "publisher" : [ {
+        "identifier" : "publisher",
+        "language" : "undefined",
+        "value" : "Université Paris-Saclay, LISN, CNRS",
+        "type" : "label"
+      } ],
+      "source" : [ {
+        "identifier" : "source",
+        "language" : "undefined",
+        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
+        "type" : "iri"
+      } ],
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
+        "language" : "undefined",
+        "value" : "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE GNN Module, version 3.0.0 (2026). https://w3id.org/ns4kge/gnn",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "https://w3id.org/ns4kge/gnn#",
+        "type" : "label"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "3.0.0 (illustrative)",
+        "type" : "label"
+      } ],
+      "issued" : [ {
+        "identifier" : "issued",
+        "language" : "undefined",
+        "value" : "2026-12-17",
+        "type" : "label"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "NS4KGE GNN Module (illustrative)",
+        "type" : "label"
+      } ],
+      "status" : [ {
+        "identifier" : "status",
+        "language" : "undefined",
+        "value" : "http://purl.org/ontology/bibo/status/published",
+        "type" : "iri"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "0",
+    "type" : "owl:Class"
+  }, {
+    "id" : "7",
+    "type" : "owl:Class"
+  }, {
+    "id" : "9",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "13",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "6",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "14",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "15",
+    "type" : "owl:Class"
+  }, {
+    "id" : "16",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "20",
+    "type" : "owl:Class"
+  }, {
+    "id" : "28",
+    "type" : "owl:Class"
+  }, {
+    "id" : "11",
+    "type" : "owl:Class"
+  }, {
+    "id" : "2",
+    "type" : "owl:Class"
+  }, {
+    "id" : "8",
+    "type" : "owl:Class"
+  }, {
+    "id" : "3",
+    "type" : "owl:Class"
+  }, {
+    "id" : "21",
+    "type" : "owl:Class"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "https://w3id.org/ns4kge/core#ReportedTrainingSettings",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ReportedTrainingSettings"
+    },
+    "attributes" : [ "external" ],
+    "id" : "0"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/gnn#PoolingCategory",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "PoolingCategory",
+      "en" : "Pooling category"
+    },
+    "comment" : {
+      "en" : "Category of pooling methods (e.g. flat, hierarchical)."
+    },
+    "id" : "7",
+    "superClasses" : [ "8" ]
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "9",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#integer",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "13",
+    "label" : {
+      "IRI-based" : "integer"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#integer",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "6",
+    "label" : {
+      "IRI-based" : "integer"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "14",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "https://w3id.org/ns4kge/gnn#GNNFamily",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "GNNFamily",
+      "en" : "GNN family"
+    },
+    "comment" : {
+      "en" : "Family of GNN architectures (e.g. spectral, message passing)."
+    },
+    "id" : "15",
+    "superClasses" : [ "8" ]
+  }, {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "id" : "16",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "https://w3id.org/ns4kge/gnn#GNNModel",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "GNNModel",
+      "en" : "GNN model"
+    },
+    "comment" : {
+      "en" : "Graph neural network architecture (e.g. GCN, GIN)."
+    },
+    "id" : "20",
+    "superClasses" : [ "21" ]
+  }, {
+    "iri" : "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+    "baseIri" : "http://www.w3.org/2004/02/skos/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ConceptScheme"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/ns4kge/id/scheme/pooling-category",
+      "baseIri" : "https://w3id.org/ns4kge/id/scheme",
+      "annotations" : {
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Pooling categories",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "pooling-category"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/scheme/gnn-family",
+      "baseIri" : "https://w3id.org/ns4kge/id/scheme",
+      "annotations" : {
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "GNN families",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "gnn-family"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "28"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Article",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Article"
+    },
+    "attributes" : [ "external" ],
+    "id" : "11"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Configuration",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Configuration"
+    },
+    "attributes" : [ "external" ],
+    "id" : "2"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#ComponentFamily",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ComponentFamily"
+    },
+    "subClasses" : [ "7", "15" ],
+    "attributes" : [ "external" ],
+    "id" : "8"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/gnn#PoolingMethod",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "PoolingMethod",
+      "en" : "Pooling method"
+    },
+    "comment" : {
+      "en" : "Graph pooling (readout) method (e.g. mean pooling, DiffPool)."
+    },
+    "id" : "3",
+    "superClasses" : [ "21" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Component",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Component"
+    },
+    "subClasses" : [ "20", "3" ],
+    "attributes" : [ "external" ],
+    "id" : "21"
+  } ],
+  "property" : [ {
+    "id" : "1",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "5",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "10",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "17",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "18",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "19",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "22",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "23",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "24",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "25",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "26",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "29",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "27",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "31",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "30",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "32",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "4",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "33",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "12",
+    "type" : "owl:objectProperty"
+  } ],
+  "propertyAttribute" : [ {
+    "iri" : "https://w3id.org/ns4kge/gnn#hasPoolingMethod",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "range" : "3",
+    "label" : {
+      "IRI-based" : "hasPoolingMethod",
+      "en" : "has pooling method"
+    },
+    "superproperty" : [ "4" ],
+    "domain" : "2",
+    "comment" : {
+      "en" : "Links a configuration to the pooling (readout) method it evaluates."
+    },
+    "attributes" : [ "object" ],
+    "id" : "1"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/gnn#numLayers",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "range" : "6",
+    "label" : {
+      "IRI-based" : "numLayers",
+      "en" : "number of layers"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Number of GNN layers reported in the training settings of an article."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "5"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/gnn#proposesPoolingMethod",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "range" : "3",
+    "label" : {
+      "IRI-based" : "proposesPoolingMethod",
+      "en" : "proposes pooling method"
+    },
+    "superproperty" : [ "12" ],
+    "domain" : "11",
+    "comment" : {
+      "en" : "Links an article to a pooling method that it proposes."
+    },
+    "attributes" : [ "object" ],
+    "id" : "10"
+  }, {
+    "range" : "8",
+    "domain" : "7",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "17"
+  }, {
+    "range" : "8",
+    "domain" : "15",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "18"
+  }, {
+    "range" : "21",
+    "domain" : "20",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "19"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/gnn#hasGNNModel",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "range" : "20",
+    "label" : {
+      "IRI-based" : "hasGNNModel",
+      "en" : "has GNN model"
+    },
+    "superproperty" : [ "4" ],
+    "domain" : "2",
+    "comment" : {
+      "en" : "Links a configuration to the GNN model it evaluates."
+    },
+    "attributes" : [ "object" ],
+    "id" : "22"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#trainingParameter",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "16",
+    "label" : {
+      "IRI-based" : "trainingParameter"
+    },
+    "domain" : "14",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "23"
+  }, {
+    "range" : "3",
+    "domain" : "20",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "24"
+  }, {
+    "range" : "15",
+    "domain" : "7",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "25"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/gnn#mentionsPoolingMethod",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "range" : "3",
+    "label" : {
+      "IRI-based" : "mentionsPoolingMethod",
+      "en" : "mentions pooling method"
+    },
+    "superproperty" : [ "27" ],
+    "domain" : "11",
+    "comment" : {
+      "en" : "Links an article to a pooling method that it mentions without proposing it."
+    },
+    "attributes" : [ "object" ],
+    "id" : "26"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/gnn#hiddenDimension",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "range" : "13",
+    "label" : {
+      "IRI-based" : "hiddenDimension",
+      "en" : "hidden dimension"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Dimension of the hidden node representations reported in the training settings of an article."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "29"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#mentionsComponent",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "14",
+    "label" : {
+      "IRI-based" : "mentionsComponent"
+    },
+    "domain" : "14",
+    "subproperty" : [ "30", "26" ],
+    "attributes" : [ "object", "external" ],
+    "id" : "27"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/gnn#dropout",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "range" : "9",
+    "label" : {
+      "IRI-based" : "dropout",
+      "en" : "dropout"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Dropout rate reported in the training settings of an article, in [0, 1)."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "31"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/gnn#mentionsGNNModel",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "range" : "20",
+    "label" : {
+      "IRI-based" : "mentionsGNNModel",
+      "en" : "mentions GNN model"
+    },
+    "superproperty" : [ "27" ],
+    "domain" : "11",
+    "comment" : {
+      "en" : "Links an article to a GNN model that it mentions without proposing it."
+    },
+    "attributes" : [ "object" ],
+    "id" : "30"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/gnn#proposesGNNModel",
+    "baseIri" : "https://w3id.org/ns4kge/gnn",
+    "range" : "20",
+    "label" : {
+      "IRI-based" : "proposesGNNModel",
+      "en" : "proposes GNN model"
+    },
+    "superproperty" : [ "12" ],
+    "domain" : "11",
+    "comment" : {
+      "en" : "Links an article to a GNN model that it proposes."
+    },
+    "attributes" : [ "object" ],
+    "id" : "32"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasComponent",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "14",
+    "label" : {
+      "IRI-based" : "hasComponent"
+    },
+    "domain" : "14",
+    "subproperty" : [ "22", "1" ],
+    "attributes" : [ "object", "external" ],
+    "id" : "4"
+  }, {
+    "range" : "21",
+    "domain" : "3",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "33"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#proposesComponent",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "14",
+    "label" : {
+      "IRI-based" : "proposesComponent"
+    },
+    "domain" : "14",
+    "subproperty" : [ "10", "32" ],
+    "attributes" : [ "object", "external" ],
+    "id" : "12"
+  } ]
+}

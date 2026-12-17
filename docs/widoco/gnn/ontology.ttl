@@ -1,0 +1,272 @@
+@prefix : <https://w3id.org/ns4kge/gnn#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://w3id.org/ns4kge/gnn#> .
+
+<https://w3id.org/ns4kge/gnn> rdf:type owl:Ontology ;
+                               owl:versionIRI <https://w3id.org/ns4kge/gnn/3.0.0> ;
+                               owl:imports <https://w3id.org/ns4kge/core> ;
+                               <http://purl.org/dc/terms/bibliographicCitation> "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE GNN Module, version 3.0.0 (2026). https://w3id.org/ns4kge/gnn" ;
+                               <http://purl.org/dc/terms/created> "2026-12-09"^^xsd:date ;
+                               <http://purl.org/dc/terms/creator> "Fatiha Sais" ,
+                                                                  "Ilyes Tebourski" ,
+                                                                  "Nicoleta Preda" ,
+                                                                  "Pierre-Henri Paris" ;
+                               <http://purl.org/dc/terms/description> "Module showing how the NS4KGE core extends to graph neural network experiments. Tested on ten graph classification articles; not part of the released KG."@en ;
+                               <http://purl.org/dc/terms/issued> "2026-12-17"^^xsd:date ;
+                               <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+                               <http://purl.org/dc/terms/publisher> "Université Paris-Saclay, LISN, CNRS" ;
+                               <http://purl.org/dc/terms/source> <https://github.com/IlyesTebourski/ns4kge-ontology> ;
+                               <http://purl.org/dc/terms/title> "NS4KGE GNN Module (illustrative)"@en ;
+                               <http://purl.org/ontology/bibo/status> <http://purl.org/ontology/bibo/status/published> ;
+                               <http://purl.org/vocab/vann/preferredNamespacePrefix> "ns4kge-gnn" ;
+                               <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/ns4kge/gnn#" ;
+                               owl:versionInfo "3.0.0 (illustrative)" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/issued
+<http://purl.org/dc/terms/issued> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/publisher
+<http://purl.org/dc/terms/publisher> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/source
+<http://purl.org/dc/terms/source> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/status
+<http://purl.org/ontology/bibo/status> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#prefLabel
+<http://www.w3.org/2004/02/skos/core#prefLabel> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://w3id.org/ns4kge/core#hasComponent
+<https://w3id.org/ns4kge/core#hasComponent> rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/ns4kge/core#mentionsComponent
+<https://w3id.org/ns4kge/core#mentionsComponent> rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/ns4kge/core#proposesComponent
+<https://w3id.org/ns4kge/core#proposesComponent> rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/ns4kge/gnn#hasGNNModel
+:hasGNNModel rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf <https://w3id.org/ns4kge/core#hasComponent> ;
+             rdfs:domain <https://w3id.org/ns4kge/core#Configuration> ;
+             rdfs:range :GNNModel ;
+             rdfs:comment "Links a configuration to the GNN model it evaluates."@en ;
+             rdfs:label "has GNN model"@en .
+
+
+###  https://w3id.org/ns4kge/gnn#hasPoolingMethod
+:hasPoolingMethod rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf <https://w3id.org/ns4kge/core#hasComponent> ;
+                  rdfs:domain <https://w3id.org/ns4kge/core#Configuration> ;
+                  rdfs:range :PoolingMethod ;
+                  rdfs:comment "Links a configuration to the pooling (readout) method it evaluates."@en ;
+                  rdfs:label "has pooling method"@en .
+
+
+###  https://w3id.org/ns4kge/gnn#mentionsGNNModel
+:mentionsGNNModel rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf <https://w3id.org/ns4kge/core#mentionsComponent> ;
+                  rdfs:domain <https://w3id.org/ns4kge/core#Article> ;
+                  rdfs:range :GNNModel ;
+                  rdfs:comment "Links an article to a GNN model that it mentions without proposing it."@en ;
+                  rdfs:label "mentions GNN model"@en .
+
+
+###  https://w3id.org/ns4kge/gnn#mentionsPoolingMethod
+:mentionsPoolingMethod rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf <https://w3id.org/ns4kge/core#mentionsComponent> ;
+                       rdfs:domain <https://w3id.org/ns4kge/core#Article> ;
+                       rdfs:range :PoolingMethod ;
+                       rdfs:comment "Links an article to a pooling method that it mentions without proposing it."@en ;
+                       rdfs:label "mentions pooling method"@en .
+
+
+###  https://w3id.org/ns4kge/gnn#proposesGNNModel
+:proposesGNNModel rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf <https://w3id.org/ns4kge/core#proposesComponent> ;
+                  rdfs:domain <https://w3id.org/ns4kge/core#Article> ;
+                  rdfs:range :GNNModel ;
+                  rdfs:comment "Links an article to a GNN model that it proposes."@en ;
+                  rdfs:label "proposes GNN model"@en .
+
+
+###  https://w3id.org/ns4kge/gnn#proposesPoolingMethod
+:proposesPoolingMethod rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf <https://w3id.org/ns4kge/core#proposesComponent> ;
+                       rdfs:domain <https://w3id.org/ns4kge/core#Article> ;
+                       rdfs:range :PoolingMethod ;
+                       rdfs:comment "Links an article to a pooling method that it proposes."@en ;
+                       rdfs:label "proposes pooling method"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://w3id.org/ns4kge/core#trainingParameter
+<https://w3id.org/ns4kge/core#trainingParameter> rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/ns4kge/gnn#dropout
+:dropout rdf:type owl:DatatypeProperty ;
+         rdfs:subPropertyOf <https://w3id.org/ns4kge/core#trainingParameter> ;
+         rdfs:domain <https://w3id.org/ns4kge/core#ReportedTrainingSettings> ;
+         rdfs:range xsd:decimal ;
+         rdfs:comment "Dropout rate reported in the training settings of an article, in [0, 1)."@en ;
+         rdfs:label "dropout"@en .
+
+
+###  https://w3id.org/ns4kge/gnn#hiddenDimension
+:hiddenDimension rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf <https://w3id.org/ns4kge/core#trainingParameter> ;
+                 rdfs:domain <https://w3id.org/ns4kge/core#ReportedTrainingSettings> ;
+                 rdfs:range xsd:integer ;
+                 rdfs:comment "Dimension of the hidden node representations reported in the training settings of an article."@en ;
+                 rdfs:label "hidden dimension"@en .
+
+
+###  https://w3id.org/ns4kge/gnn#numLayers
+:numLayers rdf:type owl:DatatypeProperty ;
+           rdfs:subPropertyOf <https://w3id.org/ns4kge/core#trainingParameter> ;
+           rdfs:domain <https://w3id.org/ns4kge/core#ReportedTrainingSettings> ;
+           rdfs:range xsd:integer ;
+           rdfs:comment "Number of GNN layers reported in the training settings of an article."@en ;
+           rdfs:label "number of layers"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.w3.org/2004/02/skos/core#ConceptScheme
+<http://www.w3.org/2004/02/skos/core#ConceptScheme> rdf:type owl:Class .
+
+
+###  https://w3id.org/ns4kge/core#Article
+<https://w3id.org/ns4kge/core#Article> rdf:type owl:Class .
+
+
+###  https://w3id.org/ns4kge/core#Component
+<https://w3id.org/ns4kge/core#Component> rdf:type owl:Class .
+
+
+###  https://w3id.org/ns4kge/core#ComponentFamily
+<https://w3id.org/ns4kge/core#ComponentFamily> rdf:type owl:Class .
+
+
+###  https://w3id.org/ns4kge/core#Configuration
+<https://w3id.org/ns4kge/core#Configuration> rdf:type owl:Class .
+
+
+###  https://w3id.org/ns4kge/core#ReportedTrainingSettings
+<https://w3id.org/ns4kge/core#ReportedTrainingSettings> rdf:type owl:Class .
+
+
+###  https://w3id.org/ns4kge/gnn#GNNFamily
+:GNNFamily rdf:type owl:Class ;
+           rdfs:subClassOf <https://w3id.org/ns4kge/core#ComponentFamily> ;
+           owl:disjointWith :PoolingCategory ;
+           rdfs:comment "Family of GNN architectures (e.g. spectral, message passing)."@en ;
+           rdfs:label "GNN family"@en .
+
+
+###  https://w3id.org/ns4kge/gnn#GNNModel
+:GNNModel rdf:type owl:Class ;
+          rdfs:subClassOf <https://w3id.org/ns4kge/core#Component> ;
+          owl:disjointWith :PoolingMethod ;
+          rdfs:comment "Graph neural network architecture (e.g. GCN, GIN)."@en ;
+          rdfs:label "GNN model"@en .
+
+
+###  https://w3id.org/ns4kge/gnn#PoolingCategory
+:PoolingCategory rdf:type owl:Class ;
+                 rdfs:subClassOf <https://w3id.org/ns4kge/core#ComponentFamily> ;
+                 rdfs:comment "Category of pooling methods (e.g. flat, hierarchical)."@en ;
+                 rdfs:label "Pooling category"@en .
+
+
+###  https://w3id.org/ns4kge/gnn#PoolingMethod
+:PoolingMethod rdf:type owl:Class ;
+               rdfs:subClassOf <https://w3id.org/ns4kge/core#Component> ;
+               rdfs:comment "Graph pooling (readout) method (e.g. mean pooling, DiffPool)."@en ;
+               rdfs:label "Pooling method"@en .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://w3id.org/ns4kge/id/scheme/gnn-family
+<https://w3id.org/ns4kge/id/scheme/gnn-family> rdf:type owl:NamedIndividual ,
+                                                        <http://www.w3.org/2004/02/skos/core#ConceptScheme> ;
+                                               <http://www.w3.org/2004/02/skos/core#prefLabel> "GNN families"@en .
+
+
+###  https://w3id.org/ns4kge/id/scheme/pooling-category
+<https://w3id.org/ns4kge/id/scheme/pooling-category> rdf:type owl:NamedIndividual ,
+                                                              <http://www.w3.org/2004/02/skos/core#ConceptScheme> ;
+                                                     <http://www.w3.org/2004/02/skos/core#prefLabel> "Pooling categories"@en .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

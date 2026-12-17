@@ -1,0 +1,907 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://w3id.org/ns4kge/kge-vocab#"
+     xml:base="https://w3id.org/ns4kge/kge-vocab"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:bibo="http://purl.org/ontology/bibo/"
+     xmlns:prov="http://www.w3.org/ns/prov#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:vann="http://purl.org/vocab/vann/"
+     xmlns:terms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="https://w3id.org/ns4kge/kge-vocab">
+        <owl:versionIRI rdf:resource="https://w3id.org/ns4kge/kge-vocab/3.0.0"/>
+        <owl:imports rdf:resource="https://w3id.org/ns4kge/kge"/>
+        <terms:bibliographicCitation>Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE KGE vocabularies, version 3.0.0 (2026). https://w3id.org/ns4kge/kge-vocab</terms:bibliographicCitation>
+        <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-09</terms:created>
+        <terms:creator>Fatiha Sais</terms:creator>
+        <terms:creator>Ilyes Tebourski</terms:creator>
+        <terms:creator>Nicoleta Preda</terms:creator>
+        <terms:creator>Pierre-Henri Paris</terms:creator>
+        <terms:description xml:lang="en">Tasks, metrics, NS categories, KGE families and reference KG benchmarks used by the NS4KGE KGE module.</terms:description>
+        <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-17</terms:issued>
+        <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <terms:publisher>Université Paris-Saclay, LISN, CNRS</terms:publisher>
+        <terms:source rdf:resource="https://github.com/IlyesTebourski/ns4kge-ontology"/>
+        <terms:title xml:lang="en">NS4KGE KGE vocabularies</terms:title>
+        <bibo:status rdf:resource="http://purl.org/ontology/bibo/status/published"/>
+        <vann:preferredNamespacePrefix>ns4kge-id</vann:preferredNamespacePrefix>
+        <vann:preferredNamespaceUri>https://w3id.org/ns4kge/id/</vann:preferredNamespaceUri>
+        <owl:versionInfo>3.0.0</owl:versionInfo>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://purl.org/dc/terms/bibliographicCitation -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/bibliographicCitation"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/created -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/created"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/creator -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/description -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/issued -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/issued"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/publisher -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/publisher"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/source -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/source"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- http://purl.org/ontology/bibo/status -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/ontology/bibo/status"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespacePrefix -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespaceUri -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#altLabel -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#altLabel"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#broader -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#broader"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#definition -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#definition"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#example -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#example"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#inScheme -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#inScheme"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#member -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#member"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#prefLabel -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#prefLabel"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#scopeNote -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#scopeNote"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#topConceptOf -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#topConceptOf"/>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#wasDerivedFrom -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/prov#wasDerivedFrom"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- https://w3id.org/ns4kge/core#Metric -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ns4kge/core#Metric"/>
+    
+
+
+    <!-- https://w3id.org/ns4kge/core#Task -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ns4kge/core#Task"/>
+    
+
+
+    <!-- https://w3id.org/ns4kge/kge#KGDataset -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ns4kge/kge#KGDataset"/>
+    
+
+
+    <!-- https://w3id.org/ns4kge/kge#KGEFamily -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ns4kge/kge#KGEFamily"/>
+    
+
+
+    <!-- https://w3id.org/ns4kge/kge#NSCategory -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ns4kge/kge#NSCategory"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/dataset/fb15k -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/dataset/fb15k">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#KGDataset"/>
+        <rdfs:label>FB15k</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/dataset/fb15k-237 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/dataset/fb15k-237">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#KGDataset"/>
+        <rdfs:comment xml:lang="en">FB15k with inverse-relation test leakage removed.</rdfs:comment>
+        <rdfs:label>FB15k-237</rdfs:label>
+        <prov:wasDerivedFrom rdf:resource="https://w3id.org/ns4kge/id/dataset/fb15k"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/dataset/wn18 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/dataset/wn18">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#KGDataset"/>
+        <rdfs:label>WN18</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/dataset/wn18rr -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/dataset/wn18rr">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#KGDataset"/>
+        <rdfs:comment xml:lang="en">WN18 with inverse-relation test leakage removed.</rdfs:comment>
+        <rdfs:label>WN18RR</rdfs:label>
+        <prov:wasDerivedFrom rdf:resource="https://w3id.org/ns4kge/id/dataset/wn18"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/dataset/yago3-10 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/dataset/yago3-10">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#KGDataset"/>
+        <rdfs:label>YAGO3-10</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/kge-family/deep-learning -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/kge-family/deep-learning">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#KGEFamily"/>
+        <skos:altLabel xml:lang="en">Neural network models</skos:altLabel>
+        <skos:example>ConvE, ConvKB, CapsE, R-GCN, CompGCN</skos:example>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/kge-family"/>
+        <skos:prefLabel xml:lang="en">Deep learning models</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/ns4kge/id/scheme/kge-family"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/kge-family/geometric -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/kge-family/geometric">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#KGEFamily"/>
+        <skos:altLabel xml:lang="en">Translational distance models</skos:altLabel>
+        <skos:altLabel xml:lang="en">Translational models</skos:altLabel>
+        <skos:example>TransE, TransH, TransR, RotatE</skos:example>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/kge-family"/>
+        <skos:prefLabel xml:lang="en">Geometric models</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/ns4kge/id/scheme/kge-family"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/kge-family/language-model-based -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/kge-family/language-model-based">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#KGEFamily"/>
+        <skos:altLabel xml:lang="en">Text-based models</skos:altLabel>
+        <skos:example>KG-BERT, SimKGC</skos:example>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/kge-family"/>
+        <skos:prefLabel xml:lang="en">Language-model-based models</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/ns4kge/id/scheme/kge-family"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/kge-family/rule-based -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/kge-family/rule-based">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#KGEFamily"/>
+        <skos:altLabel xml:lang="en">Path-based reasoning</skos:altLabel>
+        <skos:altLabel xml:lang="en">Rule-based models</skos:altLabel>
+        <skos:definition xml:lang="en">Link prediction by learned logical rules or by reasoning over relation paths (rule mining, differentiable rule learning, reinforcement-learning path search), compared with embedding models in result tables.</skos:definition>
+        <skos:example>AnyBURL, Neural LP, MINERVA</skos:example>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/kge-family"/>
+        <skos:prefLabel xml:lang="en">Rule- and path-based models</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/ns4kge/id/scheme/kge-family"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/kge-family/tensor-decomposition -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/kge-family/tensor-decomposition">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#KGEFamily"/>
+        <skos:altLabel xml:lang="en">Bilinear models</skos:altLabel>
+        <skos:altLabel xml:lang="en">Semantic matching models</skos:altLabel>
+        <skos:example>RESCAL, DistMult, ComplEx, TuckER</skos:example>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/kge-family"/>
+        <skos:prefLabel xml:lang="en">Tensor decomposition models</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/ns4kge/id/scheme/kge-family"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/accuracy -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/accuracy">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">Acc</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">Accuracy</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/amr -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/amr">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">Adjusted Mean Rank</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">AMR</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Mean rank divided by its expected value under random scoring; lower is better; stored as reported.</skos:scopeNote>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/ap -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/ap">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">Average Precision</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">AP</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/auc -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/auc">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">AUC-ROC</skos:altLabel>
+        <skos:altLabel xml:lang="en">AUROC</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">AUC</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/auc-pr -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/auc-pr">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">AUC PR</skos:altLabel>
+        <skos:altLabel xml:lang="en">AUPR</skos:altLabel>
+        <skos:altLabel xml:lang="en">Area Under the Precision-Recall Curve</skos:altLabel>
+        <skos:altLabel xml:lang="en">PR-AUC</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">AUC-PR</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/cr-1 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/cr-1">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">CR@1</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/f1 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/f1">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">F1 score</skos:altLabel>
+        <skos:altLabel xml:lang="en">F1-score</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">F1</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/hits-1 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/hits-1">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">H@1</skos:altLabel>
+        <skos:altLabel xml:lang="en">Hit@1</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">Hits@1</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/hits-10 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/hits-10">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">H@10</skos:altLabel>
+        <skos:altLabel xml:lang="en">Hit@10</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">Hits@10</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/hits-3 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/hits-3">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">H@3</skos:altLabel>
+        <skos:altLabel xml:lang="en">Hit@3</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">Hits@3</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/macro-f1 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/macro-f1">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">Macro F1</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">Macro-F1</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/map -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/map">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">Mean Average Precision</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">MAP</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/map-100 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/map-100">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">MAP@100</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/med -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/med">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">MedR</skos:altLabel>
+        <skos:altLabel xml:lang="en">Median Rank</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">MED</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Unbounded, lower is better; stored as reported.</skos:scopeNote>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/micro-f1 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/micro-f1">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">Micro F1</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">Micro-F1</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/mq -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/mq">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">Mean Quantile</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">MQ</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/mr -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/mr">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">FMR</skos:altLabel>
+        <skos:altLabel xml:lang="en">Filtered MR</skos:altLabel>
+        <skos:altLabel xml:lang="en">Mean Rank</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">MR</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Unbounded, lower is better; stored as reported.</skos:scopeNote>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/mrr -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/mrr">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">FMRR</skos:altLabel>
+        <skos:altLabel xml:lang="en">Filtered MRR</skos:altLabel>
+        <skos:altLabel xml:lang="en">Mean Reciprocal Rank</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">MRR</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/ndcg-5 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/ndcg-5">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">NDCG@5</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/precision -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/precision">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">Precision</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/recall -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/recall">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">Recall</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/sem-10 -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/sem-10">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">S@10</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">Sem@10</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Share of the top-10 predictions that respect the domain and range of the relation.</skos:scopeNote>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/metric/specificity -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/metric/specificity">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Metric"/>
+        <skos:altLabel xml:lang="en">Spe</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/metric"/>
+        <skos:prefLabel xml:lang="en">Specificity</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/ns-category/adversarial -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/ns-category/adversarial">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#NSCategory"/>
+        <skos:definition xml:lang="en">Negatives produced by a separately trained generator (GAN-style).</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+        <skos:prefLabel xml:lang="en">Adversarial NS</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/ns-category/dynamic -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/ns-category/dynamic">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#NSCategory"/>
+        <skos:definition xml:lang="en">Negatives selected with a distribution that evolves during training.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+        <skos:prefLabel xml:lang="en">Dynamic NS</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/ns-category/mix-up -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/ns-category/mix-up">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#NSCategory"/>
+        <skos:altLabel xml:lang="en">Mixing NS</skos:altLabel>
+        <skos:definition xml:lang="en">Negatives synthesised by interpolating embeddings of existing negatives or positives.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+        <skos:prefLabel xml:lang="en">Mix-up NS</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/ns-category/non-sampling -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/ns-category/non-sampling">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#NSCategory"/>
+        <skos:altLabel xml:lang="en">Sampling-free training</skos:altLabel>
+        <skos:definition xml:lang="en">Training without sampled negatives: all corrupted triples are scored (1-N scoring, KvsAll) or the loss needs no negatives.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+        <skos:prefLabel xml:lang="en">Non-sampling</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/ns-category/self-adversarial -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/ns-category/self-adversarial">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#NSCategory"/>
+        <skos:altLabel xml:lang="en">Self Adversarial NS</skos:altLabel>
+        <skos:definition xml:lang="en">Negatives weighted or selected using the scores of the model being trained, without a separate generator.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+        <skos:prefLabel xml:lang="en">Self-Adversarial NS</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/ns-category/static -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/ns-category/static">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#NSCategory"/>
+        <skos:definition xml:lang="en">Negatives drawn from a fixed distribution that does not change during training.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+        <skos:prefLabel xml:lang="en">Static NS</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/ns-category/text-based -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/ns-category/text-based">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/kge#NSCategory"/>
+        <skos:definition xml:lang="en">Negatives generated or selected using textual information or language models.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+        <skos:prefLabel xml:lang="en">Text-based NS</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/ns4kge/id/scheme/ns-category"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/task/entity-alignment -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/task/entity-alignment">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Task"/>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/task"/>
+        <skos:prefLabel xml:lang="en">Entity Alignment</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/task/inductive-link-prediction -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/task/inductive-link-prediction">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Task"/>
+        <skos:broader rdf:resource="https://w3id.org/ns4kge/id/task/link-prediction"/>
+        <skos:definition xml:lang="en">Link prediction where the test set contains entities unseen during training.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/task"/>
+        <skos:prefLabel xml:lang="en">Inductive Link Prediction</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/task/inductive-relation-prediction -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/task/inductive-relation-prediction">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Task"/>
+        <skos:broader rdf:resource="https://w3id.org/ns4kge/id/task/relation-prediction"/>
+        <skos:definition xml:lang="en">Relation prediction where the test set contains entities unseen during training.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/task"/>
+        <skos:prefLabel xml:lang="en">Inductive Relation Prediction</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/task/link-prediction -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/task/link-prediction">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Task"/>
+        <skos:altLabel xml:lang="en">Entity Prediction</skos:altLabel>
+        <skos:altLabel xml:lang="en">Knowledge Graph Completion</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/task"/>
+        <skos:prefLabel xml:lang="en">Link Prediction</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/task/relation-prediction -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/task/relation-prediction">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Task"/>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/task"/>
+        <skos:prefLabel xml:lang="en">Relation Prediction</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ns4kge/id/task/triple-classification -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ns4kge/id/task/triple-classification">
+        <rdf:type rdf:resource="https://w3id.org/ns4kge/core#Task"/>
+        <skos:altLabel xml:lang="en">Triplet Classification</skos:altLabel>
+        <skos:altLabel xml:lang="en">Triplets Classification</skos:altLabel>
+        <skos:inScheme rdf:resource="https://w3id.org/ns4kge/id/scheme/task"/>
+        <skos:prefLabel xml:lang="en">Triple Classification</skos:prefLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotations
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <rdf:Description rdf:about="https://w3id.org/ns4kge/id/collection/bounded-metric">
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/accuracy"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/ap"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/auc"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/auc-pr"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/cr-1"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/f1"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/hits-1"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/hits-10"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/hits-3"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/macro-f1"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/map"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/map-100"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/micro-f1"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/mq"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/mrr"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/ndcg-5"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/precision"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/recall"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/sem-10"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/specificity"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/ns4kge/id/collection/lower-is-better-metric">
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/amr"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/med"/>
+        <skos:member rdf:resource="https://w3id.org/ns4kge/id/metric/mr"/>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/ -->
+
+

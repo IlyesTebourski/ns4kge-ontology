@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>NS4KGE Core Ontology</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ns4kge/core#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ns4kge/core#","name":"NS4KGE Core Ontology", "headline":"Document describing the ontology https://w3id.org/ns4kge/core#", "datePublished":"2026-12-17", "dateModified":"2026-12-09", "version":"3.0.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Fatiha Sais"},{"@type":"Person","name":"Ilyes Tebourski"},{"@type":"Person","name":"Nicoleta Preda"},{"@type":"Person","name":"Pierre-Henri Paris"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.14.0/+esm';mermaid.initialize({startOnLoad:false});window.mermaid=mermaid;</script> 
+    <script> 
+function scrollToHash() {
+  var h = location.hash;
+  if (!h || h.length < 2) return;
+  var id;
+  try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView();
+}
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+  if (typeof window.mermaid !== 'undefined') { window.mermaid.run({ querySelector: 'pre code.language-mermaid' }); }
+  loadTOC();
+  scrollToHash();
+  if (document.readyState === 'complete') { setTimeout(scrollToHash, 300); }
+  else { window.addEventListener('load', function(){ setTimeout(scrollToHash, 300); }); }
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>NS4KGE Core Ontology</h1>
+<h2>Release: 2026-12-09</h2>
+
+
+<dl>
+<dt>Modified on: 2026-12-09</dt>
+<dt>This version:</dt>
+<dd><a href="https://w3id.org/ns4kge/core/3.0.0">https://w3id.org/ns4kge/core/3.0.0</a></dd>
+<dt>Latest version:</dt>
+<dd><a href="https://w3id.org/ns4kge/core#">https://w3id.org/ns4kge/core#</a></dd>
+<dt>Previous version:</dt>
+<dd><a href="https://w3id.org/ns4kge/ontology/1.0.0">https://w3id.org/ns4kge/ontology/1.0.0</a></dd>
+<dt>Revision:</dt>
+<dd>3.0.0</dd>
+<dt>Issued on:</dt>
+<dd>2026-12-17</dd>
+<dt>Authors:</dt>
+<dd>Fatiha Sais</dd><dd>Ilyes Tebourski</dd><dd>Nicoleta Preda</dd><dd>Pierre-Henri Paris</dd>
+
+<dt>Publisher:</dt>
+<dd>Université Paris-Saclay, LISN, CNRS</dd>
+<dt>Source:</dt>
+<dd><a href="https://github.com/IlyesTebourski/ns4kge-ontology">https://github.com/IlyesTebourski/ns4kge-ontology</a></dd>
+
+<dt>See also:</dt>
+<dd><a href="https://github.com/IlyesTebourski/ns4kge-ontology">https://github.com/IlyesTebourski/ns4kge-ontology</a></dd>
+
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE Core Ontology, version 3.0.0 (2026). https://w3id.org/ns4kge/core</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>published</span>
+</div>
+</div><div id="toc"></div>  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">NS4KGE Core Ontology: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a>
+   </li>
+   <li>
+      <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a>
+   </li>
+   <li>
+      <a href="#ComponentFamily" title="https://w3id.org/ns4kge/core#ComponentFamily">Component family</a>
+   </li>
+   <li>
+      <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a>
+   </li>
+   <li>
+      <a href="#Dataset" title="https://w3id.org/ns4kge/core#Dataset">Dataset</a>
+   </li>
+   <li>
+      <a href="#ExtractionRun" title="https://w3id.org/ns4kge/core#ExtractionRun">Extraction run</a>
+   </li>
+   <li>
+      <a href="#LLMAgent" title="https://w3id.org/ns4kge/core#LLMAgent">LLM agent</a>
+   </li>
+   <li>
+      <a href="#LossFunction" title="https://w3id.org/ns4kge/core#LossFunction">Loss function</a>
+   </li>
+   <li>
+      <a href="#Metric" title="https://w3id.org/ns4kge/core#Metric">Metric</a>
+   </li>
+   <li>
+      <a href="#Optimizer" title="https://w3id.org/ns4kge/core#Optimizer">Optimizer</a>
+   </li>
+   <li>
+      <a href="#ParsedDocument" title="https://w3id.org/ns4kge/core#ParsedDocument">Parsed document</a>
+   </li>
+   <li>
+      <a href="#ReportedTrainingSettings"
+         title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a>
+   </li>
+   <li>
+      <a href="#Task" title="https://w3id.org/ns4kge/core#Task">Task</a>
+   </li>
+   <li>
+      <a href="#ValidationActivity" title="https://w3id.org/ns4kge/core#ValidationActivity">Validation activity</a>
+   </li>
+</ul>
+<h4>Object Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#codeRepository" title="https://w3id.org/ns4kge/core#codeRepository">code repository</a>
+   </li>
+   <li>
+      <a href="#evaluatesComponent" title="https://w3id.org/ns4kge/core#evaluatesComponent">evaluates component</a>
+   </li>
+   <li>
+      <a href="#hasComponent" title="https://w3id.org/ns4kge/core#hasComponent">has component</a>
+   </li>
+   <li>
+      <a href="#hasConfiguration" title="https://w3id.org/ns4kge/core#hasConfiguration">has configuration</a>
+   </li>
+   <li>
+      <a href="#hasDataset" title="https://w3id.org/ns4kge/core#hasDataset">has dataset</a>
+   </li>
+   <li>
+      <a href="#hasFamily" title="https://w3id.org/ns4kge/core#hasFamily">has family</a>
+   </li>
+   <li>
+      <a href="#hasLossFunction" title="https://w3id.org/ns4kge/core#hasLossFunction">has loss function</a>
+   </li>
+   <li>
+      <a href="#hasMetric" title="https://w3id.org/ns4kge/core#hasMetric">has metric</a>
+   </li>
+   <li>
+      <a href="#hasOptimizer" title="https://w3id.org/ns4kge/core#hasOptimizer">has optimizer</a>
+   </li>
+   <li>
+      <a href="#hasTask" title="https://w3id.org/ns4kge/core#hasTask">has task</a>
+   </li>
+   <li>
+      <a href="#hasTrainingSettings" title="https://w3id.org/ns4kge/core#hasTrainingSettings">has training settings</a>
+   </li>
+   <li>
+      <a href="#isVariantOf" title="https://w3id.org/ns4kge/core#isVariantOf">is variant of</a>
+   </li>
+   <li>
+      <a href="#mentionsComponent" title="https://w3id.org/ns4kge/core#mentionsComponent">mentions component</a>
+   </li>
+   <li>
+      <a href="#proposesComponent" title="https://w3id.org/ns4kge/core#proposesComponent">proposes component</a>
+   </li>
+   <li>
+      <a href="#usesDataset" title="https://w3id.org/ns4kge/core#usesDataset">uses dataset</a>
+   </li>
+</ul>
+<h4>Data Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#batchSize" title="https://w3id.org/ns4kge/core#batchSize">batch size</a>
+   </li>
+   <li>
+      <a href="#epochs" title="https://w3id.org/ns4kge/core#epochs">epochs</a>
+   </li>
+   <li>
+      <a href="#hardware" title="https://w3id.org/ns4kge/core#hardware">hardware</a>
+   </li>
+   <li>
+      <a href="#inputStream" title="https://w3id.org/ns4kge/core#inputStream">input stream</a>
+   </li>
+   <li>
+      <a href="#learningRate" title="https://w3id.org/ns4kge/core#learningRate">learning rate</a>
+   </li>
+   <li>
+      <a href="#maxTokens" title="https://w3id.org/ns4kge/core#maxTokens">max tokens</a>
+   </li>
+   <li>
+      <a href="#modelId" title="https://w3id.org/ns4kge/core#modelId">model identifier</a>
+   </li>
+   <li>
+      <a href="#parser" title="https://w3id.org/ns4kge/core#parser">parser</a>
+   </li>
+   <li>
+      <a href="#pipelineVersion" title="https://w3id.org/ns4kge/core#pipelineVersion">pipeline version</a>
+   </li>
+   <li>
+      <a href="#promptVersion" title="https://w3id.org/ns4kge/core#promptVersion">prompt version</a>
+   </li>
+   <li>
+      <a href="#result" title="https://w3id.org/ns4kge/core#result">result</a>
+   </li>
+   <li>
+      <a href="#sourceTable" title="https://w3id.org/ns4kge/core#sourceTable">source table</a>
+   </li>
+   <li>
+      <a href="#temperature" title="https://w3id.org/ns4kge/core#temperature">temperature</a>
+   </li>
+   <li>
+      <a href="#trainingParameter" title="https://w3id.org/ns4kge/core#trainingParameter">training parameter</a>
+   </li>
+   <li>
+      <a href="#validationMethod" title="https://w3id.org/ns4kge/core#validationMethod">validation method</a>
+   </li>
+</ul>
+<h4>Named Individuals</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/collection/bounded-metric"
+         title="https://w3id.org/ns4kge/id/collection/bounded-metric">Bounded metrics</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/scheme/loss-function" title="https://w3id.org/ns4kge/id/scheme/loss-function">Loss functions</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/scheme/metric" title="https://w3id.org/ns4kge/id/scheme/metric">Metrics</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/scheme/optimizer" title="https://w3id.org/ns4kge/id/scheme/optimizer">Optimizers</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/scheme/task" title="https://w3id.org/ns4kge/id/scheme/task">Tasks</a>
+   </li>
+</ul>
+<iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">NS4KGE Core Ontology: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">Domain-independent core of NS4KGE. It describes the experimental
+configurations reported in machine-learning articles: an article reports configurations,
+each configuration combines typed components (models, methods...) with a dataset, a task,
+a metric, an evaluation setting and a numeric result. Training settings reported in the
+article and the provenance of every extracted statement (PROV-O) are also covered.
+Domain modules (e.g. KGE) only specialise the extension points of this core:
+Component, ComponentFamily, Dataset, hasComponent, proposesComponent,
+mentionsComponent and trainingParameter.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for NS4KGE Core Ontology classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by NS4KGE Core Ontology.
+<div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a></li>
+  <li><a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a></li>
+  <li><a href="#ComponentFamily" title="https://w3id.org/ns4kge/core#ComponentFamily">Component family</a></li>
+  <li><a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a></li>
+  <li><a href="#Dataset" title="https://w3id.org/ns4kge/core#Dataset">Dataset</a></li>
+  <li><a href="#ExtractionRun" title="https://w3id.org/ns4kge/core#ExtractionRun">Extraction run</a></li>
+  <li><a href="#LLMAgent" title="https://w3id.org/ns4kge/core#LLMAgent">LLM agent</a></li>
+  <li><a href="#LossFunction" title="https://w3id.org/ns4kge/core#LossFunction">Loss function</a></li>
+  <li><a href="#Metric" title="https://w3id.org/ns4kge/core#Metric">Metric</a></li>
+  <li><a href="#Optimizer" title="https://w3id.org/ns4kge/core#Optimizer">Optimizer</a></li>
+  <li><a href="#ParsedDocument" title="https://w3id.org/ns4kge/core#ParsedDocument">Parsed document</a></li>
+  <li><a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a></li>
+  <li><a href="#Task" title="https://w3id.org/ns4kge/core#Task">Task</a></li>
+  <li><a href="#ValidationActivity" title="https://w3id.org/ns4kge/core#ValidationActivity">Validation activity</a></li>
+ </ul>
+ <div class="entity" id="Article">
+  <h3>Article<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#Article</p>
+  <div class="comment">
+   <span class="markdown">Scientific article whose reported experiments are described in the knowledge graph. Bibliographic metadata is kept minimal (title, year, DOI); authors, venues and citations are reached through the DOI and the OpenAlex link.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.org/ontology/bibo/AcademicArticle" target="_blank" title="http://purl.org/ontology/bibo/AcademicArticle">Academic Article</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#codeRepository" title="https://w3id.org/ns4kge/core#codeRepository">code repository</a> <sup class="type-op" title="object property">op</sup>, <a href="#evaluatesComponent" title="https://w3id.org/ns4kge/core#evaluatesComponent">evaluates component</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasConfiguration" title="https://w3id.org/ns4kge/core#hasConfiguration">has configuration</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasTrainingSettings" title="https://w3id.org/ns4kge/core#hasTrainingSettings">has training settings</a> <sup class="type-op" title="object property">op</sup>, <a href="#mentionsComponent" title="https://w3id.org/ns4kge/core#mentionsComponent">mentions component</a> <sup class="type-op" title="object property">op</sup>, <a href="#proposesComponent" title="https://w3id.org/ns4kge/core#proposesComponent">proposes component</a> <sup class="type-op" title="object property">op</sup>, <a href="#usesDataset" title="https://w3id.org/ns4kge/core#usesDataset">uses dataset</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>, <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>, <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>, <a href="#Dataset" title="https://w3id.org/ns4kge/core#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>, <a href="#ParsedDocument" title="https://w3id.org/ns4kge/core#ParsedDocument">Parsed document</a> <sup class="type-c" title="class">c</sup>, <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Component">
+  <h3>Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#Component</p>
+  <div class="comment">
+   <span class="markdown">Abstract building block of an experimental configuration (e.g. a model or a method). Domain modules define its subclasses; the class of a component gives its role in a configuration.</span>
+  </div>
+  <dl class="description">
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#hasFamily" title="https://w3id.org/ns4kge/core#hasFamily">has family</a> <sup class="type-op" title="object property">op</sup>, <a href="#isVariantOf" title="https://w3id.org/ns4kge/core#isVariantOf">is variant of</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#evaluatesComponent" title="https://w3id.org/ns4kge/core#evaluatesComponent">evaluates component</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasComponent" title="https://w3id.org/ns4kge/core#hasComponent">has component</a> <sup class="type-op" title="object property">op</sup>, <a href="#isVariantOf" title="https://w3id.org/ns4kge/core#isVariantOf">is variant of</a> <sup class="type-op" title="object property">op</sup>, <a href="#mentionsComponent" title="https://w3id.org/ns4kge/core#mentionsComponent">mentions component</a> <sup class="type-op" title="object property">op</sup>, <a href="#proposesComponent" title="https://w3id.org/ns4kge/core#proposesComponent">proposes component</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>, <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>, <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>, <a href="#Dataset" title="https://w3id.org/ns4kge/core#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>, <a href="#ParsedDocument" title="https://w3id.org/ns4kge/core#ParsedDocument">Parsed document</a> <sup class="type-c" title="class">c</sup>, <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ComponentFamily">
+  <h3>Component family<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#ComponentFamily</p>
+  <div class="comment">
+   <span class="markdown">Flat classification of components (e.g. a family of models, a category of methods), modelled as SKOS concepts. Domain modules define its subclasses and their concept schemes.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasFamily" title="https://w3id.org/ns4kge/core#hasFamily">has family</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#LossFunction" title="https://w3id.org/ns4kge/core#LossFunction">Loss function</a> <sup class="type-c" title="class">c</sup>, <a href="#Metric" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>, <a href="#Optimizer" title="https://w3id.org/ns4kge/core#Optimizer">Optimizer</a> <sup class="type-c" title="class">c</sup>, <a href="#Task" title="https://w3id.org/ns4kge/core#Task">Task</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Configuration">
+  <h3>Configuration<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#Configuration</p>
+  <div class="comment">
+   <span class="markdown">One reported experimental result: a set of components evaluated on a dataset, for a task, with a metric, under an evaluation setting, together with the numeric result. Follows the W3C n-ary relation pattern (one row of a results table = one configuration).</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#Entity" target="_blank" title="http://www.w3.org/ns/prov#Entity">Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#hasComponent" title="https://w3id.org/ns4kge/core#hasComponent">has component</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasDataset" title="https://w3id.org/ns4kge/core#hasDataset">has dataset</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasMetric" title="https://w3id.org/ns4kge/core#hasMetric">has metric</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasTask" title="https://w3id.org/ns4kge/core#hasTask">has task</a> <sup class="type-op" title="object property">op</sup>, <a href="#result" title="https://w3id.org/ns4kge/core#result">result</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#sourceTable" title="https://w3id.org/ns4kge/core#sourceTable">source table</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasConfiguration" title="https://w3id.org/ns4kge/core#hasConfiguration">has configuration</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>, <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>, <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>, <a href="#Dataset" title="https://w3id.org/ns4kge/core#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>, <a href="#ParsedDocument" title="https://w3id.org/ns4kge/core#ParsedDocument">Parsed document</a> <sup class="type-c" title="class">c</sup>, <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Dataset">
+  <h3>Dataset<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#Dataset</p>
+  <div class="comment">
+   <span class="markdown">Benchmark dataset on which a configuration is evaluated. Derived benchmarks (e.g. a filtered version) point to their source with prov:wasDerivedFrom.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/dcat#Dataset" target="_blank" title="http://www.w3.org/ns/dcat#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasDataset" title="https://w3id.org/ns4kge/core#hasDataset">has dataset</a> <sup class="type-op" title="object property">op</sup>, <a href="#usesDataset" title="https://w3id.org/ns4kge/core#usesDataset">uses dataset</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>, <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>, <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>, <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>, <a href="#ParsedDocument" title="https://w3id.org/ns4kge/core#ParsedDocument">Parsed document</a> <sup class="type-c" title="class">c</sup>, <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ExtractionRun">
+  <h3>Extraction run<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#ExtractionRun</p>
+  <div class="comment">
+   <span class="markdown">One call of the extraction pipeline on one parsed article, for one input stream (body text or tables) and one LLM. Carries the call parameters needed to reproduce it.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#Activity" target="_blank" title="http://www.w3.org/ns/prov#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#inputStream" title="https://w3id.org/ns4kge/core#inputStream">input stream</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#maxTokens" title="https://w3id.org/ns4kge/core#maxTokens">max tokens</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#pipelineVersion" title="https://w3id.org/ns4kge/core#pipelineVersion">pipeline version</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#promptVersion" title="https://w3id.org/ns4kge/core#promptVersion">prompt version</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#temperature" title="https://w3id.org/ns4kge/core#temperature">temperature</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#ValidationActivity" title="https://w3id.org/ns4kge/core#ValidationActivity">Validation activity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="LLMAgent">
+  <h3>LLM agent<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#LLMAgent</p>
+  <div class="comment">
+   <span class="markdown">Large language model used for extraction or as a judge, identified by its exact model identifier.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#SoftwareAgent" target="_blank" title="http://www.w3.org/ns/prov#SoftwareAgent">Software Agent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#modelId" title="https://w3id.org/ns4kge/core#modelId">model identifier</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="LossFunction">
+  <h3>Loss function<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#LossFunction</p>
+  <div class="comment">
+   <span class="markdown">Loss function reported in the training settings.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasLossFunction" title="https://w3id.org/ns4kge/core#hasLossFunction">has loss function</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#ComponentFamily" title="https://w3id.org/ns4kge/core#ComponentFamily">Component family</a> <sup class="type-c" title="class">c</sup>, <a href="#Metric" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>, <a href="#Optimizer" title="https://w3id.org/ns4kge/core#Optimizer">Optimizer</a> <sup class="type-c" title="class">c</sup>, <a href="#Task" title="https://w3id.org/ns4kge/core#Task">Task</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Metric">
+  <h3>Metric<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#Metric</p>
+  <div class="comment">
+   <span class="markdown">Evaluation metric of a reported result (e.g. MRR, Hits@10).</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasMetric" title="https://w3id.org/ns4kge/core#hasMetric">has metric</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#ComponentFamily" title="https://w3id.org/ns4kge/core#ComponentFamily">Component family</a> <sup class="type-c" title="class">c</sup>, <a href="#LossFunction" title="https://w3id.org/ns4kge/core#LossFunction">Loss function</a> <sup class="type-c" title="class">c</sup>, <a href="#Optimizer" title="https://w3id.org/ns4kge/core#Optimizer">Optimizer</a> <sup class="type-c" title="class">c</sup>, <a href="#Task" title="https://w3id.org/ns4kge/core#Task">Task</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Optimizer">
+  <h3>Optimizer<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#Optimizer</p>
+  <div class="comment">
+   <span class="markdown">Optimization algorithm reported in the training settings.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasOptimizer" title="https://w3id.org/ns4kge/core#hasOptimizer">has optimizer</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#ComponentFamily" title="https://w3id.org/ns4kge/core#ComponentFamily">Component family</a> <sup class="type-c" title="class">c</sup>, <a href="#LossFunction" title="https://w3id.org/ns4kge/core#LossFunction">Loss function</a> <sup class="type-c" title="class">c</sup>, <a href="#Metric" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>, <a href="#Task" title="https://w3id.org/ns4kge/core#Task">Task</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ParsedDocument">
+  <h3>Parsed document<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#ParsedDocument</p>
+  <div class="comment">
+   <span class="markdown">Markdown version of an article produced by a PDF parser; the input of extraction runs.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#Entity" target="_blank" title="http://www.w3.org/ns/prov#Entity">Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#parser" title="https://w3id.org/ns4kge/core#parser">parser</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>, <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>, <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>, <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>, <a href="#Dataset" title="https://w3id.org/ns4kge/core#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>, <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ReportedTrainingSettings">
+  <h3>Reported training settings<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#ReportedTrainingSettings</p>
+  <div class="comment">
+   <span class="markdown">Training parameters reported in an article, as found by one extraction run. They are attached to the article, not to individual configurations, because articles rarely state which values apply to which result. Values are stored as reported, possibly several per parameter.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#Entity" target="_blank" title="http://www.w3.org/ns/prov#Entity">Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#batchSize" title="https://w3id.org/ns4kge/core#batchSize">batch size</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#epochs" title="https://w3id.org/ns4kge/core#epochs">epochs</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hardware" title="https://w3id.org/ns4kge/core#hardware">hardware</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasLossFunction" title="https://w3id.org/ns4kge/core#hasLossFunction">has loss function</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasOptimizer" title="https://w3id.org/ns4kge/core#hasOptimizer">has optimizer</a> <sup class="type-op" title="object property">op</sup>, <a href="#learningRate" title="https://w3id.org/ns4kge/core#learningRate">learning rate</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#trainingParameter" title="https://w3id.org/ns4kge/core#trainingParameter">training parameter</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasTrainingSettings" title="https://w3id.org/ns4kge/core#hasTrainingSettings">has training settings</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>, <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>, <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>, <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>, <a href="#Dataset" title="https://w3id.org/ns4kge/core#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>, <a href="#ParsedDocument" title="https://w3id.org/ns4kge/core#ParsedDocument">Parsed document</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Task">
+  <h3>Task<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#Task</p>
+  <div class="comment">
+   <span class="markdown">Evaluation task of a configuration (e.g. link prediction).</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasTask" title="https://w3id.org/ns4kge/core#hasTask">has task</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#ComponentFamily" title="https://w3id.org/ns4kge/core#ComponentFamily">Component family</a> <sup class="type-c" title="class">c</sup>, <a href="#LossFunction" title="https://w3id.org/ns4kge/core#LossFunction">Loss function</a> <sup class="type-c" title="class">c</sup>, <a href="#Metric" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>, <a href="#Optimizer" title="https://w3id.org/ns4kge/core#Optimizer">Optimizer</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ValidationActivity">
+  <h3>Validation activity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#ValidationActivity</p>
+  <div class="comment">
+   <span class="markdown">Validation step that corrected or invalidated extracted statements (deterministic checks, LLM judge or manual adjudication). A corrected configuration is generated by a validation activity and points to its raw version with prov:wasRevisionOf.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#Activity" target="_blank" title="http://www.w3.org/ns/prov#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#validationMethod" title="https://w3id.org/ns4kge/core#validationMethod">validation method</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#ExtractionRun" title="https://w3id.org/ns4kge/core#ExtractionRun">Extraction run</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#codeRepository" title="https://w3id.org/ns4kge/core#codeRepository">code repository</a></li>
+  <li><a href="#evaluatesComponent" title="https://w3id.org/ns4kge/core#evaluatesComponent">evaluates component</a></li>
+  <li><a href="#hasComponent" title="https://w3id.org/ns4kge/core#hasComponent">has component</a></li>
+  <li><a href="#hasConfiguration" title="https://w3id.org/ns4kge/core#hasConfiguration">has configuration</a></li>
+  <li><a href="#hasDataset" title="https://w3id.org/ns4kge/core#hasDataset">has dataset</a></li>
+  <li><a href="#hasFamily" title="https://w3id.org/ns4kge/core#hasFamily">has family</a></li>
+  <li><a href="#hasLossFunction" title="https://w3id.org/ns4kge/core#hasLossFunction">has loss function</a></li>
+  <li><a href="#hasMetric" title="https://w3id.org/ns4kge/core#hasMetric">has metric</a></li>
+  <li><a href="#hasOptimizer" title="https://w3id.org/ns4kge/core#hasOptimizer">has optimizer</a></li>
+  <li><a href="#hasTask" title="https://w3id.org/ns4kge/core#hasTask">has task</a></li>
+  <li><a href="#hasTrainingSettings" title="https://w3id.org/ns4kge/core#hasTrainingSettings">has training settings</a></li>
+  <li><a href="#isVariantOf" title="https://w3id.org/ns4kge/core#isVariantOf">is variant of</a></li>
+  <li><a href="#mentionsComponent" title="https://w3id.org/ns4kge/core#mentionsComponent">mentions component</a></li>
+  <li><a href="#proposesComponent" title="https://w3id.org/ns4kge/core#proposesComponent">proposes component</a></li>
+  <li><a href="#usesDataset" title="https://w3id.org/ns4kge/core#usesDataset">uses dataset</a></li>
+ </ul>
+ <div class="entity" id="codeRepository">
+  <h3>code repository<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#codeRepository</p>
+  <div class="comment">
+   <span class="markdown">Links an article to the official repository of its code (e.g. a GitHub IRI), as stated by the authors. Repositories of baselines or libraries are excluded.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="evaluatesComponent">
+  <h3>evaluates component<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#evaluatesComponent</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a component that appears in one of its configurations. Inferred by the property chain hasConfiguration o hasComponent; distinguishes components actually evaluated from components only mentioned.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has sub-property chains</dt>
+    <dd>
+     <a href="#hasConfiguration" title="https://w3id.org/ns4kge/core#hasConfiguration">has configuration</a> <sup class="type-op" title="object property">op</sup> <span class="logic">o</span> <a href="#hasComponent" title="https://w3id.org/ns4kge/core#hasComponent">has component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasComponent">
+  <h3>has component<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#hasComponent</p>
+  <div class="comment">
+   <span class="markdown">Links a configuration to a component it evaluates. Extension point: domain modules define typed sub-properties (e.g. hasKGEModel).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasConfiguration">
+  <h3>has configuration<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#hasConfiguration</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a configuration it reports.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasDataset">
+  <h3>has dataset<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#hasDataset</p>
+  <div class="comment">
+   <span class="markdown">Links a configuration to the dataset it is evaluated on.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Dataset" title="https://w3id.org/ns4kge/core#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasFamily">
+  <h3>has family<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#hasFamily</p>
+  <div class="comment">
+   <span class="markdown">Links a component to its family or category in a flat SKOS classification.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#ComponentFamily" title="https://w3id.org/ns4kge/core#ComponentFamily">Component family</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasLossFunction">
+  <h3>has loss function<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#hasLossFunction</p>
+  <div class="comment">
+   <span class="markdown">Links reported training settings to a loss function.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#LossFunction" title="https://w3id.org/ns4kge/core#LossFunction">Loss function</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasMetric">
+  <h3>has metric<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#hasMetric</p>
+  <div class="comment">
+   <span class="markdown">Links a configuration to the metric of its result.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Metric" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasOptimizer">
+  <h3>has optimizer<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#hasOptimizer</p>
+  <div class="comment">
+   <span class="markdown">Links reported training settings to an optimizer.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Optimizer" title="https://w3id.org/ns4kge/core#Optimizer">Optimizer</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasTask">
+  <h3>has task<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#hasTask</p>
+  <div class="comment">
+   <span class="markdown">Links a configuration to its evaluation task.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Task" title="https://w3id.org/ns4kge/core#Task">Task</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasTrainingSettings">
+  <h3>has training settings<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#hasTrainingSettings</p>
+  <div class="comment">
+   <span class="markdown">Links an article to the training settings reported in it (one per extraction run, plus an optional aggregated version).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isVariantOf">
+  <h3>is variant of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#isVariantOf</p>
+  <div class="comment">
+   <span class="markdown">Links a component to the main component it is a variant, ablation or extension of. Both components must have the same type (checked by SHACL).</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> irreflexive</p>
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="mentionsComponent">
+  <h3>mentions component<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#mentionsComponent</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a component it cites or compares against without proposing it. Extension point: domain modules define typed sub-properties.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="proposesComponent">
+  <h3>proposes component<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#proposesComponent</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a component it introduces as a contribution. Extension point: domain modules define typed sub-properties.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Component" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="usesDataset">
+  <h3>uses dataset<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#usesDataset</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a dataset used in one of its configurations. Inferred by the property chain hasConfiguration o hasDataset.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Article" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Dataset" title="https://w3id.org/ns4kge/core#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has sub-property chains</dt>
+    <dd>
+     <a href="#hasConfiguration" title="https://w3id.org/ns4kge/core#hasConfiguration">has configuration</a> <sup class="type-op" title="object property">op</sup> <span class="logic">o</span> <a href="#hasDataset" title="https://w3id.org/ns4kge/core#hasDataset">has dataset</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#batchSize" title="https://w3id.org/ns4kge/core#batchSize">batch size</a></li>
+  <li><a href="#epochs" title="https://w3id.org/ns4kge/core#epochs">epochs</a></li>
+  <li><a href="#hardware" title="https://w3id.org/ns4kge/core#hardware">hardware</a></li>
+  <li><a href="#inputStream" title="https://w3id.org/ns4kge/core#inputStream">input stream</a></li>
+  <li><a href="#learningRate" title="https://w3id.org/ns4kge/core#learningRate">learning rate</a></li>
+  <li><a href="#maxTokens" title="https://w3id.org/ns4kge/core#maxTokens">max tokens</a></li>
+  <li><a href="#modelId" title="https://w3id.org/ns4kge/core#modelId">model identifier</a></li>
+  <li><a href="#parser" title="https://w3id.org/ns4kge/core#parser">parser</a></li>
+  <li><a href="#pipelineVersion" title="https://w3id.org/ns4kge/core#pipelineVersion">pipeline version</a></li>
+  <li><a href="#promptVersion" title="https://w3id.org/ns4kge/core#promptVersion">prompt version</a></li>
+  <li><a href="#result" title="https://w3id.org/ns4kge/core#result">result</a></li>
+  <li><a href="#sourceTable" title="https://w3id.org/ns4kge/core#sourceTable">source table</a></li>
+  <li><a href="#temperature" title="https://w3id.org/ns4kge/core#temperature">temperature</a></li>
+  <li><a href="#trainingParameter" title="https://w3id.org/ns4kge/core#trainingParameter">training parameter</a></li>
+  <li><a href="#validationMethod" title="https://w3id.org/ns4kge/core#validationMethod">validation method</a></li>
+ </ul>
+ <div class="entity" id="batchSize">
+  <h3>batch size<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#batchSize</p>
+  <div class="comment">
+   <span class="markdown">Training batch size reported in the article.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="#trainingParameter" title="https://w3id.org/ns4kge/core#trainingParameter">training parameter</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="epochs">
+  <h3>epochs<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#epochs</p>
+  <div class="comment">
+   <span class="markdown">Number of training epochs reported in the article.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="#trainingParameter" title="https://w3id.org/ns4kge/core#trainingParameter">training parameter</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hardware">
+  <h3>hardware<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#hardware</p>
+  <div class="comment">
+   <span class="markdown">Hardware reported for the experiments, as a free-text description (e.g. 'NVIDIA V100').</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="#trainingParameter" title="https://w3id.org/ns4kge/core#trainingParameter">training parameter</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="inputStream">
+  <h3>input stream<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#inputStream</p>
+  <div class="comment">
+   <span class="markdown">Part of the parsed article given to the extraction run: 'body' (text without tables) or 'tables'. Configurations come from the tables stream, mentions and training settings from the body stream.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ExtractionRun" title="https://w3id.org/ns4kge/core#ExtractionRun">Extraction run</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="learningRate">
+  <h3>learning rate<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#learningRate</p>
+  <div class="comment">
+   <span class="markdown">Learning rate reported in the article.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="#trainingParameter" title="https://w3id.org/ns4kge/core#trainingParameter">training parameter</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="maxTokens">
+  <h3>max tokens<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#maxTokens</p>
+  <div class="comment">
+   <span class="markdown">Maximum number of output tokens of the LLM call.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ExtractionRun" title="https://w3id.org/ns4kge/core#ExtractionRun">Extraction run</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="modelId">
+  <h3>model identifier<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#modelId</p>
+  <div class="comment">
+   <span class="markdown">Exact model identifier returned by the LLM provider (dated snapshot, not an alias).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#LLMAgent" title="https://w3id.org/ns4kge/core#LLMAgent">LLM agent</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="parser">
+  <h3>parser<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#parser</p>
+  <div class="comment">
+   <span class="markdown">Name and version of the PDF parser that produced the document.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ParsedDocument" title="https://w3id.org/ns4kge/core#ParsedDocument">Parsed document</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="pipelineVersion">
+  <h3>pipeline version<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#pipelineVersion</p>
+  <div class="comment">
+   <span class="markdown">Commit hash of the extraction pipeline used by an extraction run.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ExtractionRun" title="https://w3id.org/ns4kge/core#ExtractionRun">Extraction run</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="promptVersion">
+  <h3>prompt version<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#promptVersion</p>
+  <div class="comment">
+   <span class="markdown">Version tag of the prompt used by an extraction run.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ExtractionRun" title="https://w3id.org/ns4kge/core#ExtractionRun">Extraction run</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="result">
+  <h3>result<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#result</p>
+  <div class="comment">
+   <span class="markdown">Numeric result of a configuration. Bounded metrics (MRR, Hits@k, accuracy...) are stored as proportions in [0,1]; unbounded metrics (MR) as reported.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="sourceTable">
+  <h3>source table<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#sourceTable</p>
+  <div class="comment">
+   <span class="markdown">Label of the table the configuration was extracted from (e.g. 'Table 3'). Several values are possible when several extraction runs agree on a configuration.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Configuration" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="temperature">
+  <h3>temperature<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#temperature</p>
+  <div class="comment">
+   <span class="markdown">Sampling temperature of the LLM call.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ExtractionRun" title="https://w3id.org/ns4kge/core#ExtractionRun">Extraction run</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="trainingParameter">
+  <h3>training parameter<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#trainingParameter</p>
+  <div class="comment">
+   <span class="markdown">Hook property: every training parameter, in the core and in domain modules, is a sub-property of it, so that all extracted parameters can be queried generically.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has sub-properties</dt>
+    <dd>
+     <a href="#batchSize" title="https://w3id.org/ns4kge/core#batchSize">batch size</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#epochs" title="https://w3id.org/ns4kge/core#epochs">epochs</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hardware" title="https://w3id.org/ns4kge/core#hardware">hardware</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#learningRate" title="https://w3id.org/ns4kge/core#learningRate">learning rate</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ReportedTrainingSettings" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported training settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2000/01/rdf-schema#Literal" target="_blank" title="http://www.w3.org/2000/01/rdf-schema#Literal">Literal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="validationMethod">
+  <h3>validation method<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#validationMethod</p>
+  <div class="comment">
+   <span class="markdown">Method of a validation activity: 'deterministic', 'llm-judge' or 'manual-adjudication'.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#ValidationActivity" title="https://w3id.org/ns4kge/core#ValidationActivity">Validation activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+  <li><a href="#https://w3id.org/ns4kge/id/collection/bounded-metric" title="https://w3id.org/ns4kge/id/collection/bounded-metric">Bounded metrics</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/scheme/loss-function" title="https://w3id.org/ns4kge/id/scheme/loss-function">Loss functions</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/scheme/metric" title="https://w3id.org/ns4kge/id/scheme/metric">Metrics</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/scheme/optimizer" title="https://w3id.org/ns4kge/id/scheme/optimizer">Optimizers</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/scheme/task" title="https://w3id.org/ns4kge/id/scheme/task">Tasks</a></li>
+ </ul>
+ <div class="entity" id="https://w3id.org/ns4kge/id/collection/bounded-metric">
+  <h3>Bounded metrics<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/collection/bounded-metric</p>
+  <div class="comment">
+   <span class="markdown">Metrics whose values lie in [0,1] (or [0,100] when reported as percentages). Results of these metrics are stored as proportions; results of other metrics (e.g. MR) are stored as reported. Domain vocabularies add the members.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Collection" target="_blank" title="http://www.w3.org/2004/02/skos/core#Collection">Collection</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Metrics whose values lie in [0,1] (or [0,100] when reported as percentages). Results of these metrics are stored as proportions; results of other metrics (e.g. MR) are stored as reported. Domain vocabularies add the members."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Bounded metrics"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/scheme/loss-function">
+  <h3>Loss functions<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/scheme/loss-function</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#ConceptScheme">Concept Scheme</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Loss functions"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/scheme/metric">
+  <h3>Metrics<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/scheme/metric</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#ConceptScheme">Concept Scheme</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Metrics"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/scheme/optimizer">
+  <h3>Optimizers<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/scheme/optimizer</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#ConceptScheme">Concept Scheme</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Optimizers"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/scheme/task">
+  <h3>Tasks<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/scheme/task</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#ConceptScheme">Concept Scheme</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Tasks"@en</span>
+   </dd>
+  </dl>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+</div>
+</div>
+</div>
+   
+
+<!--CHANGELOG SECTION-->
+   <div id="changelog">null</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>

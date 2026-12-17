@@ -4,6 +4,7 @@
 @prefix owl:        <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix bibo:       <http://purl.org/ontology/bibo/> .
 @prefix dcterms:    <http://purl.org/dc/terms/> .
 @prefix vann:       <http://purl.org/vocab/vann/> .
 
@@ -35,6 +36,13 @@ measure (its metric) obtained by a model, as reported in an article."""@en ;
     dcterms:creator "Ilyes Tebourski" , "Pierre-Henri Paris" , "Nicoleta Preda" , "Fatiha Sais" ;
     dcterms:created "2026-12-15"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:issued "2026-12-17"^^xsd:date ;
+    dcterms:publisher "Université Paris-Saclay, LISN, CNRS" ;
+    dcterms:source <https://github.com/IlyesTebourski/ns4kge-ontology> ;
+    bibo:status <http://purl.org/ontology/bibo/status/published> ;
+    dcterms:bibliographicCitation "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE alignment with ML-Schema, version 3.0.0 (2026). https://w3id.org/ns4kge/mls-alignment" ;
+    vann:preferredNamespacePrefix "ns4kge-mls" ;
+    vann:preferredNamespaceUri "https://w3id.org/ns4kge/mls-alignment#" ;
     owl:versionIRI <https://w3id.org/ns4kge/mls-alignment/3.0.0> ;
     owl:versionInfo "3.0.0" ;
     rdfs:seeAlso <https://github.com/IlyesTebourski/ns4kge-ontology> ,

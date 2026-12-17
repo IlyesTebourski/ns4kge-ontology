@@ -1,0 +1,563 @@
+@prefix : <https://w3id.org/ns4kge/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://w3id.org/ns4kge/core#> .
+
+<https://w3id.org/ns4kge/core> rdf:type owl:Ontology ;
+                                owl:versionIRI <https://w3id.org/ns4kge/core/3.0.0> ;
+                                <http://purl.org/dc/terms/bibliographicCitation> "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE Core Ontology, version 3.0.0 (2026). https://w3id.org/ns4kge/core" ;
+                                <http://purl.org/dc/terms/created> "2026-05-06"^^xsd:date ;
+                                <http://purl.org/dc/terms/creator> "Fatiha Sais" ,
+                                                                   "Ilyes Tebourski" ,
+                                                                   "Nicoleta Preda" ,
+                                                                   "Pierre-Henri Paris" ;
+                                <http://purl.org/dc/terms/description> """Domain-independent core of NS4KGE. It describes the experimental
+configurations reported in machine-learning articles: an article reports configurations,
+each configuration combines typed components (models, methods...) with a dataset, a task,
+a metric, an evaluation setting and a numeric result. Training settings reported in the
+article and the provenance of every extracted statement (PROV-O) are also covered.
+Domain modules (e.g. KGE) only specialise the extension points of this core:
+Component, ComponentFamily, Dataset, hasComponent, proposesComponent,
+mentionsComponent and trainingParameter."""@en ;
+                                <http://purl.org/dc/terms/issued> "2026-12-17"^^xsd:date ;
+                                <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+                                <http://purl.org/dc/terms/modified> "2026-12-09"^^xsd:date ;
+                                <http://purl.org/dc/terms/publisher> "Université Paris-Saclay, LISN, CNRS" ;
+                                <http://purl.org/dc/terms/source> <https://github.com/IlyesTebourski/ns4kge-ontology> ;
+                                <http://purl.org/dc/terms/title> "NS4KGE Core Ontology"@en ;
+                                <http://purl.org/ontology/bibo/status> <http://purl.org/ontology/bibo/status/published> ;
+                                <http://purl.org/vocab/vann/preferredNamespacePrefix> "ns4kge" ;
+                                <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/ns4kge/core#" ;
+                                rdfs:seeAlso <https://github.com/IlyesTebourski/ns4kge-ontology> ;
+                                owl:priorVersion <https://w3id.org/ns4kge/ontology/1.0.0> ;
+                                owl:versionInfo "3.0.0" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/issued
+<http://purl.org/dc/terms/issued> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/publisher
+<http://purl.org/dc/terms/publisher> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/source
+<http://purl.org/dc/terms/source> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/status
+<http://purl.org/ontology/bibo/status> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#definition
+<http://www.w3.org/2004/02/skos/core#definition> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#prefLabel
+<http://www.w3.org/2004/02/skos/core#prefLabel> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://w3id.org/ns4kge/core#codeRepository
+:codeRepository rdf:type owl:ObjectProperty ;
+                rdfs:domain :Article ;
+                rdfs:comment "Links an article to the official repository of its code (e.g. a GitHub IRI), as stated by the authors. Repositories of baselines or libraries are excluded."@en ;
+                rdfs:label "code repository"@en .
+
+
+###  https://w3id.org/ns4kge/core#evaluatesComponent
+:evaluatesComponent rdf:type owl:ObjectProperty ;
+                    rdfs:domain :Article ;
+                    rdfs:range :Component ;
+                    owl:propertyChainAxiom ( :hasConfiguration
+                                             :hasComponent
+                                           ) ;
+                    rdfs:comment "Links an article to a component that appears in one of its configurations. Inferred by the property chain hasConfiguration o hasComponent; distinguishes components actually evaluated from components only mentioned."@en ;
+                    rdfs:label "evaluates component"@en .
+
+
+###  https://w3id.org/ns4kge/core#hasComponent
+:hasComponent rdf:type owl:ObjectProperty ;
+              rdfs:domain :Configuration ;
+              rdfs:range :Component ;
+              rdfs:comment "Links a configuration to a component it evaluates. Extension point: domain modules define typed sub-properties (e.g. hasKGEModel)."@en ;
+              rdfs:label "has component"@en .
+
+
+###  https://w3id.org/ns4kge/core#hasConfiguration
+:hasConfiguration rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Article ;
+                  rdfs:range :Configuration ;
+                  rdfs:comment "Links an article to a configuration it reports."@en ;
+                  rdfs:label "has configuration"@en .
+
+
+###  https://w3id.org/ns4kge/core#hasDataset
+:hasDataset rdf:type owl:ObjectProperty ;
+            rdfs:domain :Configuration ;
+            rdfs:range :Dataset ;
+            rdfs:comment "Links a configuration to the dataset it is evaluated on."@en ;
+            rdfs:label "has dataset"@en .
+
+
+###  https://w3id.org/ns4kge/core#hasFamily
+:hasFamily rdf:type owl:ObjectProperty ;
+           rdfs:domain :Component ;
+           rdfs:range :ComponentFamily ;
+           rdfs:comment "Links a component to its family or category in a flat SKOS classification."@en ;
+           rdfs:label "has family"@en .
+
+
+###  https://w3id.org/ns4kge/core#hasLossFunction
+:hasLossFunction rdf:type owl:ObjectProperty ;
+                 rdfs:domain :ReportedTrainingSettings ;
+                 rdfs:range :LossFunction ;
+                 rdfs:comment "Links reported training settings to a loss function."@en ;
+                 rdfs:label "has loss function"@en .
+
+
+###  https://w3id.org/ns4kge/core#hasMetric
+:hasMetric rdf:type owl:ObjectProperty ;
+           rdfs:domain :Configuration ;
+           rdfs:range :Metric ;
+           rdfs:comment "Links a configuration to the metric of its result."@en ;
+           rdfs:label "has metric"@en .
+
+
+###  https://w3id.org/ns4kge/core#hasOptimizer
+:hasOptimizer rdf:type owl:ObjectProperty ;
+              rdfs:domain :ReportedTrainingSettings ;
+              rdfs:range :Optimizer ;
+              rdfs:comment "Links reported training settings to an optimizer."@en ;
+              rdfs:label "has optimizer"@en .
+
+
+###  https://w3id.org/ns4kge/core#hasTask
+:hasTask rdf:type owl:ObjectProperty ;
+         rdfs:domain :Configuration ;
+         rdfs:range :Task ;
+         rdfs:comment "Links a configuration to its evaluation task."@en ;
+         rdfs:label "has task"@en .
+
+
+###  https://w3id.org/ns4kge/core#hasTrainingSettings
+:hasTrainingSettings rdf:type owl:ObjectProperty ;
+                     rdfs:domain :Article ;
+                     rdfs:range :ReportedTrainingSettings ;
+                     rdfs:comment "Links an article to the training settings reported in it (one per extraction run, plus an optional aggregated version)."@en ;
+                     rdfs:label "has training settings"@en .
+
+
+###  https://w3id.org/ns4kge/core#isVariantOf
+:isVariantOf rdf:type owl:ObjectProperty ,
+                      owl:IrreflexiveProperty ;
+             rdfs:domain :Component ;
+             rdfs:range :Component ;
+             rdfs:comment "Links a component to the main component it is a variant, ablation or extension of. Both components must have the same type (checked by SHACL)."@en ;
+             rdfs:label "is variant of"@en .
+
+
+###  https://w3id.org/ns4kge/core#mentionsComponent
+:mentionsComponent rdf:type owl:ObjectProperty ;
+                   rdfs:domain :Article ;
+                   rdfs:range :Component ;
+                   rdfs:comment "Links an article to a component it cites or compares against without proposing it. Extension point: domain modules define typed sub-properties."@en ;
+                   rdfs:label "mentions component"@en .
+
+
+###  https://w3id.org/ns4kge/core#proposesComponent
+:proposesComponent rdf:type owl:ObjectProperty ;
+                   rdfs:domain :Article ;
+                   rdfs:range :Component ;
+                   rdfs:comment "Links an article to a component it introduces as a contribution. Extension point: domain modules define typed sub-properties."@en ;
+                   rdfs:label "proposes component"@en .
+
+
+###  https://w3id.org/ns4kge/core#usesDataset
+:usesDataset rdf:type owl:ObjectProperty ;
+             rdfs:domain :Article ;
+             rdfs:range :Dataset ;
+             owl:propertyChainAxiom ( :hasConfiguration
+                                      :hasDataset
+                                    ) ;
+             rdfs:comment "Links an article to a dataset used in one of its configurations. Inferred by the property chain hasConfiguration o hasDataset."@en ;
+             rdfs:label "uses dataset"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://w3id.org/ns4kge/core#batchSize
+:batchSize rdf:type owl:DatatypeProperty ;
+           rdfs:subPropertyOf :trainingParameter ;
+           rdfs:domain :ReportedTrainingSettings ;
+           rdfs:range xsd:integer ;
+           rdfs:comment "Training batch size reported in the article."@en ;
+           rdfs:label "batch size"@en .
+
+
+###  https://w3id.org/ns4kge/core#epochs
+:epochs rdf:type owl:DatatypeProperty ;
+        rdfs:subPropertyOf :trainingParameter ;
+        rdfs:domain :ReportedTrainingSettings ;
+        rdfs:range xsd:integer ;
+        rdfs:comment "Number of training epochs reported in the article."@en ;
+        rdfs:label "epochs"@en .
+
+
+###  https://w3id.org/ns4kge/core#hardware
+:hardware rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf :trainingParameter ;
+          rdfs:domain :ReportedTrainingSettings ;
+          rdfs:range xsd:string ;
+          rdfs:comment "Hardware reported for the experiments, as a free-text description (e.g. 'NVIDIA V100')."@en ;
+          rdfs:label "hardware"@en .
+
+
+###  https://w3id.org/ns4kge/core#inputStream
+:inputStream rdf:type owl:DatatypeProperty ;
+             rdfs:domain :ExtractionRun ;
+             rdfs:range xsd:string ;
+             rdfs:comment "Part of the parsed article given to the extraction run: 'body' (text without tables) or 'tables'. Configurations come from the tables stream, mentions and training settings from the body stream."@en ;
+             rdfs:label "input stream"@en .
+
+
+###  https://w3id.org/ns4kge/core#learningRate
+:learningRate rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf :trainingParameter ;
+              rdfs:domain :ReportedTrainingSettings ;
+              rdfs:range xsd:decimal ;
+              rdfs:comment "Learning rate reported in the article."@en ;
+              rdfs:label "learning rate"@en .
+
+
+###  https://w3id.org/ns4kge/core#maxTokens
+:maxTokens rdf:type owl:DatatypeProperty ;
+           rdfs:domain :ExtractionRun ;
+           rdfs:range xsd:integer ;
+           rdfs:comment "Maximum number of output tokens of the LLM call."@en ;
+           rdfs:label "max tokens"@en .
+
+
+###  https://w3id.org/ns4kge/core#modelId
+:modelId rdf:type owl:DatatypeProperty ;
+         rdfs:domain :LLMAgent ;
+         rdfs:range xsd:string ;
+         rdfs:comment "Exact model identifier returned by the LLM provider (dated snapshot, not an alias)."@en ;
+         rdfs:label "model identifier"@en .
+
+
+###  https://w3id.org/ns4kge/core#parser
+:parser rdf:type owl:DatatypeProperty ;
+        rdfs:domain :ParsedDocument ;
+        rdfs:range xsd:string ;
+        rdfs:comment "Name and version of the PDF parser that produced the document."@en ;
+        rdfs:label "parser"@en .
+
+
+###  https://w3id.org/ns4kge/core#pipelineVersion
+:pipelineVersion rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :ExtractionRun ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "Commit hash of the extraction pipeline used by an extraction run."@en ;
+                 rdfs:label "pipeline version"@en .
+
+
+###  https://w3id.org/ns4kge/core#promptVersion
+:promptVersion rdf:type owl:DatatypeProperty ;
+               rdfs:domain :ExtractionRun ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Version tag of the prompt used by an extraction run."@en ;
+               rdfs:label "prompt version"@en .
+
+
+###  https://w3id.org/ns4kge/core#result
+:result rdf:type owl:DatatypeProperty ;
+        rdfs:domain :Configuration ;
+        rdfs:range xsd:decimal ;
+        rdfs:comment "Numeric result of a configuration. Bounded metrics (MRR, Hits@k, accuracy...) are stored as proportions in [0,1]; unbounded metrics (MR) as reported."@en ;
+        rdfs:label "result"@en .
+
+
+###  https://w3id.org/ns4kge/core#sourceTable
+:sourceTable rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Configuration ;
+             rdfs:range xsd:string ;
+             rdfs:comment "Label of the table the configuration was extracted from (e.g. 'Table 3'). Several values are possible when several extraction runs agree on a configuration."@en ;
+             rdfs:label "source table"@en .
+
+
+###  https://w3id.org/ns4kge/core#temperature
+:temperature rdf:type owl:DatatypeProperty ;
+             rdfs:domain :ExtractionRun ;
+             rdfs:range xsd:decimal ;
+             rdfs:comment "Sampling temperature of the LLM call."@en ;
+             rdfs:label "temperature"@en .
+
+
+###  https://w3id.org/ns4kge/core#trainingParameter
+:trainingParameter rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :ReportedTrainingSettings ;
+                   rdfs:range rdfs:Literal ;
+                   rdfs:comment "Hook property: every training parameter, in the core and in domain modules, is a sub-property of it, so that all extracted parameters can be queried generically."@en ;
+                   rdfs:label "training parameter"@en .
+
+
+###  https://w3id.org/ns4kge/core#validationMethod
+:validationMethod rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :ValidationActivity ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Method of a validation activity: 'deterministic', 'llm-judge' or 'manual-adjudication'."@en ;
+                  rdfs:label "validation method"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://purl.org/ontology/bibo/AcademicArticle
+<http://purl.org/ontology/bibo/AcademicArticle> rdf:type owl:Class .
+
+
+###  http://www.w3.org/2004/02/skos/core#Collection
+<http://www.w3.org/2004/02/skos/core#Collection> rdf:type owl:Class .
+
+
+###  http://www.w3.org/2004/02/skos/core#Concept
+<http://www.w3.org/2004/02/skos/core#Concept> rdf:type owl:Class .
+
+
+###  http://www.w3.org/2004/02/skos/core#ConceptScheme
+<http://www.w3.org/2004/02/skos/core#ConceptScheme> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/dcat#Dataset
+<http://www.w3.org/ns/dcat#Dataset> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Activity
+<http://www.w3.org/ns/prov#Activity> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Entity
+<http://www.w3.org/ns/prov#Entity> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#SoftwareAgent
+<http://www.w3.org/ns/prov#SoftwareAgent> rdf:type owl:Class .
+
+
+###  https://w3id.org/ns4kge/core#Article
+:Article rdf:type owl:Class ;
+         rdfs:subClassOf <http://purl.org/ontology/bibo/AcademicArticle> ;
+         rdfs:comment "Scientific article whose reported experiments are described in the knowledge graph. Bibliographic metadata is kept minimal (title, year, DOI); authors, venues and citations are reached through the DOI and the OpenAlex link."@en ;
+         rdfs:label "Article"@en .
+
+
+###  https://w3id.org/ns4kge/core#Component
+:Component rdf:type owl:Class ;
+           rdfs:comment "Abstract building block of an experimental configuration (e.g. a model or a method). Domain modules define its subclasses; the class of a component gives its role in a configuration."@en ;
+           rdfs:label "Component"@en .
+
+
+###  https://w3id.org/ns4kge/core#ComponentFamily
+:ComponentFamily rdf:type owl:Class ;
+                 rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#Concept> ;
+                 rdfs:comment "Flat classification of components (e.g. a family of models, a category of methods), modelled as SKOS concepts. Domain modules define its subclasses and their concept schemes."@en ;
+                 rdfs:label "Component family"@en .
+
+
+###  https://w3id.org/ns4kge/core#Configuration
+:Configuration rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+               rdfs:comment "One reported experimental result: a set of components evaluated on a dataset, for a task, with a metric, under an evaluation setting, together with the numeric result. Follows the W3C n-ary relation pattern (one row of a results table = one configuration)."@en ;
+               rdfs:label "Configuration"@en .
+
+
+###  https://w3id.org/ns4kge/core#Dataset
+:Dataset rdf:type owl:Class ;
+         rdfs:subClassOf <http://www.w3.org/ns/dcat#Dataset> ;
+         rdfs:comment "Benchmark dataset on which a configuration is evaluated. Derived benchmarks (e.g. a filtered version) point to their source with prov:wasDerivedFrom."@en ;
+         rdfs:label "Dataset"@en .
+
+
+###  https://w3id.org/ns4kge/core#ExtractionRun
+:ExtractionRun rdf:type owl:Class ;
+               rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ;
+               owl:disjointWith :ValidationActivity ;
+               rdfs:comment "One call of the extraction pipeline on one parsed article, for one input stream (body text or tables) and one LLM. Carries the call parameters needed to reproduce it."@en ;
+               rdfs:label "Extraction run"@en .
+
+
+###  https://w3id.org/ns4kge/core#LLMAgent
+:LLMAgent rdf:type owl:Class ;
+          rdfs:subClassOf <http://www.w3.org/ns/prov#SoftwareAgent> ;
+          rdfs:comment "Large language model used for extraction or as a judge, identified by its exact model identifier."@en ;
+          rdfs:label "LLM agent"@en .
+
+
+###  https://w3id.org/ns4kge/core#LossFunction
+:LossFunction rdf:type owl:Class ;
+              rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#Concept> ;
+              rdfs:comment "Loss function reported in the training settings."@en ;
+              rdfs:label "Loss function"@en .
+
+
+###  https://w3id.org/ns4kge/core#Metric
+:Metric rdf:type owl:Class ;
+        rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#Concept> ;
+        rdfs:comment "Evaluation metric of a reported result (e.g. MRR, Hits@10)."@en ;
+        rdfs:label "Metric"@en .
+
+
+###  https://w3id.org/ns4kge/core#Optimizer
+:Optimizer rdf:type owl:Class ;
+           rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#Concept> ;
+           rdfs:comment "Optimization algorithm reported in the training settings."@en ;
+           rdfs:label "Optimizer"@en .
+
+
+###  https://w3id.org/ns4kge/core#ParsedDocument
+:ParsedDocument rdf:type owl:Class ;
+                rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                rdfs:comment "Markdown version of an article produced by a PDF parser; the input of extraction runs."@en ;
+                rdfs:label "Parsed document"@en .
+
+
+###  https://w3id.org/ns4kge/core#ReportedTrainingSettings
+:ReportedTrainingSettings rdf:type owl:Class ;
+                          rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                          rdfs:comment "Training parameters reported in an article, as found by one extraction run. They are attached to the article, not to individual configurations, because articles rarely state which values apply to which result. Values are stored as reported, possibly several per parameter."@en ;
+                          rdfs:label "Reported training settings"@en .
+
+
+###  https://w3id.org/ns4kge/core#Task
+:Task rdf:type owl:Class ;
+      rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#Concept> ;
+      rdfs:comment "Evaluation task of a configuration (e.g. link prediction)."@en ;
+      rdfs:label "Task"@en .
+
+
+###  https://w3id.org/ns4kge/core#ValidationActivity
+:ValidationActivity rdf:type owl:Class ;
+                    rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ;
+                    rdfs:comment "Validation step that corrected or invalidated extracted statements (deterministic checks, LLM judge or manual adjudication). A corrected configuration is generated by a validation activity and points to its raw version with prov:wasRevisionOf."@en ;
+                    rdfs:label "Validation activity"@en .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://w3id.org/ns4kge/id/collection/bounded-metric
+<https://w3id.org/ns4kge/id/collection/bounded-metric> rdf:type owl:NamedIndividual ,
+                                                                <http://www.w3.org/2004/02/skos/core#Collection> ;
+                                                       <http://www.w3.org/2004/02/skos/core#definition> "Metrics whose values lie in [0,1] (or [0,100] when reported as percentages). Results of these metrics are stored as proportions; results of other metrics (e.g. MR) are stored as reported. Domain vocabularies add the members."@en ;
+                                                       <http://www.w3.org/2004/02/skos/core#prefLabel> "Bounded metrics"@en .
+
+
+###  https://w3id.org/ns4kge/id/scheme/loss-function
+<https://w3id.org/ns4kge/id/scheme/loss-function> rdf:type owl:NamedIndividual ,
+                                                           <http://www.w3.org/2004/02/skos/core#ConceptScheme> ;
+                                                  <http://www.w3.org/2004/02/skos/core#prefLabel> "Loss functions"@en .
+
+
+###  https://w3id.org/ns4kge/id/scheme/metric
+<https://w3id.org/ns4kge/id/scheme/metric> rdf:type owl:NamedIndividual ,
+                                                    <http://www.w3.org/2004/02/skos/core#ConceptScheme> ;
+                                           <http://www.w3.org/2004/02/skos/core#prefLabel> "Metrics"@en .
+
+
+###  https://w3id.org/ns4kge/id/scheme/optimizer
+<https://w3id.org/ns4kge/id/scheme/optimizer> rdf:type owl:NamedIndividual ,
+                                                       <http://www.w3.org/2004/02/skos/core#ConceptScheme> ;
+                                              <http://www.w3.org/2004/02/skos/core#prefLabel> "Optimizers"@en .
+
+
+###  https://w3id.org/ns4kge/id/scheme/task
+<https://w3id.org/ns4kge/id/scheme/task> rdf:type owl:NamedIndividual ,
+                                                  <http://www.w3.org/2004/02/skos/core#ConceptScheme> ;
+                                         <http://www.w3.org/2004/02/skos/core#prefLabel> "Tasks"@en .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://www.w3.org/2004/02/skos/core#Concept>
+                :Article
+                :Component
+                :Configuration
+                :Dataset
+                :ParsedDocument
+                :ReportedTrainingSettings
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :ComponentFamily
+                :LossFunction
+                :Metric
+                :Optimizer
+                :Task
+              )
+] .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

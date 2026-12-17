@@ -1,0 +1,477 @@
+<https://w3id.org/ns4kge/kge-vocab> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://w3id.org/ns4kge/kge-vocab> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/ns4kge/kge-vocab/3.0.0> .
+<https://w3id.org/ns4kge/kge-vocab> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/ns4kge/kge> .
+<https://w3id.org/ns4kge/kge-vocab> <http://purl.org/dc/terms/description> "Tasks, metrics, NS categories, KGE families and reference KG benchmarks used by the NS4KGE KGE module."@en .
+<https://w3id.org/ns4kge/kge-vocab> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<https://w3id.org/ns4kge/kge-vocab> <http://purl.org/dc/terms/title> "NS4KGE KGE vocabularies"@en .
+<https://w3id.org/ns4kge/kge-vocab> <http://www.w3.org/2002/07/owl#versionInfo> "3.0.0" .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#altLabel
+<http://www.w3.org/2004/02/skos/core#altLabel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#broader
+<http://www.w3.org/2004/02/skos/core#broader> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#definition
+<http://www.w3.org/2004/02/skos/core#definition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#example
+<http://www.w3.org/2004/02/skos/core#example> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#inScheme
+<http://www.w3.org/2004/02/skos/core#inScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#member
+<http://www.w3.org/2004/02/skos/core#member> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#prefLabel
+<http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#scopeNote
+<http://www.w3.org/2004/02/skos/core#scopeNote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#topConceptOf
+<http://www.w3.org/2004/02/skos/core#topConceptOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/ns/prov#wasDerivedFrom
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/core#Metric
+<https://w3id.org/ns4kge/core#Metric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/ns4kge/core#Task
+<https://w3id.org/ns4kge/core#Task> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/ns4kge/kge#KGDataset
+<https://w3id.org/ns4kge/kge#KGDataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/ns4kge/kge#KGEFamily
+<https://w3id.org/ns4kge/kge#KGEFamily> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/ns4kge/kge#NSCategory
+<https://w3id.org/ns4kge/kge#NSCategory> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Individuals
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/id/dataset/fb15k
+<https://w3id.org/ns4kge/id/dataset/fb15k> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/dataset/fb15k> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#KGDataset> .
+<https://w3id.org/ns4kge/id/dataset/fb15k> <http://www.w3.org/2000/01/rdf-schema#label> "FB15k" .
+# 
+# https://w3id.org/ns4kge/id/dataset/fb15k-237
+<https://w3id.org/ns4kge/id/dataset/fb15k-237> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/dataset/fb15k-237> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#KGDataset> .
+<https://w3id.org/ns4kge/id/dataset/fb15k-237> <http://www.w3.org/2000/01/rdf-schema#comment> "FB15k with inverse-relation test leakage removed."@en .
+<https://w3id.org/ns4kge/id/dataset/fb15k-237> <http://www.w3.org/2000/01/rdf-schema#label> "FB15k-237" .
+<https://w3id.org/ns4kge/id/dataset/fb15k-237> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/ns4kge/id/dataset/fb15k> .
+# 
+# https://w3id.org/ns4kge/id/dataset/wn18
+<https://w3id.org/ns4kge/id/dataset/wn18> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/dataset/wn18> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#KGDataset> .
+<https://w3id.org/ns4kge/id/dataset/wn18> <http://www.w3.org/2000/01/rdf-schema#label> "WN18" .
+# 
+# https://w3id.org/ns4kge/id/dataset/wn18rr
+<https://w3id.org/ns4kge/id/dataset/wn18rr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/dataset/wn18rr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#KGDataset> .
+<https://w3id.org/ns4kge/id/dataset/wn18rr> <http://www.w3.org/2000/01/rdf-schema#comment> "WN18 with inverse-relation test leakage removed."@en .
+<https://w3id.org/ns4kge/id/dataset/wn18rr> <http://www.w3.org/2000/01/rdf-schema#label> "WN18RR" .
+<https://w3id.org/ns4kge/id/dataset/wn18rr> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/ns4kge/id/dataset/wn18> .
+# 
+# https://w3id.org/ns4kge/id/dataset/yago3-10
+<https://w3id.org/ns4kge/id/dataset/yago3-10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/dataset/yago3-10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#KGDataset> .
+<https://w3id.org/ns4kge/id/dataset/yago3-10> <http://www.w3.org/2000/01/rdf-schema#label> "YAGO3-10" .
+# 
+# https://w3id.org/ns4kge/id/kge-family/deep-learning
+<https://w3id.org/ns4kge/id/kge-family/deep-learning> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/kge-family/deep-learning> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#KGEFamily> .
+<https://w3id.org/ns4kge/id/kge-family/deep-learning> <http://www.w3.org/2004/02/skos/core#altLabel> "Neural network models"@en .
+<https://w3id.org/ns4kge/id/kge-family/deep-learning> <http://www.w3.org/2004/02/skos/core#example> "ConvE, ConvKB, CapsE, R-GCN, CompGCN" .
+<https://w3id.org/ns4kge/id/kge-family/deep-learning> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/kge-family> .
+<https://w3id.org/ns4kge/id/kge-family/deep-learning> <http://www.w3.org/2004/02/skos/core#prefLabel> "Deep learning models"@en .
+<https://w3id.org/ns4kge/id/kge-family/deep-learning> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/ns4kge/id/scheme/kge-family> .
+# 
+# https://w3id.org/ns4kge/id/kge-family/geometric
+<https://w3id.org/ns4kge/id/kge-family/geometric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/kge-family/geometric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#KGEFamily> .
+<https://w3id.org/ns4kge/id/kge-family/geometric> <http://www.w3.org/2004/02/skos/core#altLabel> "Translational distance models"@en .
+<https://w3id.org/ns4kge/id/kge-family/geometric> <http://www.w3.org/2004/02/skos/core#altLabel> "Translational models"@en .
+<https://w3id.org/ns4kge/id/kge-family/geometric> <http://www.w3.org/2004/02/skos/core#example> "TransE, TransH, TransR, RotatE" .
+<https://w3id.org/ns4kge/id/kge-family/geometric> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/kge-family> .
+<https://w3id.org/ns4kge/id/kge-family/geometric> <http://www.w3.org/2004/02/skos/core#prefLabel> "Geometric models"@en .
+<https://w3id.org/ns4kge/id/kge-family/geometric> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/ns4kge/id/scheme/kge-family> .
+# 
+# https://w3id.org/ns4kge/id/kge-family/language-model-based
+<https://w3id.org/ns4kge/id/kge-family/language-model-based> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/kge-family/language-model-based> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#KGEFamily> .
+<https://w3id.org/ns4kge/id/kge-family/language-model-based> <http://www.w3.org/2004/02/skos/core#altLabel> "Text-based models"@en .
+<https://w3id.org/ns4kge/id/kge-family/language-model-based> <http://www.w3.org/2004/02/skos/core#example> "KG-BERT, SimKGC" .
+<https://w3id.org/ns4kge/id/kge-family/language-model-based> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/kge-family> .
+<https://w3id.org/ns4kge/id/kge-family/language-model-based> <http://www.w3.org/2004/02/skos/core#prefLabel> "Language-model-based models"@en .
+<https://w3id.org/ns4kge/id/kge-family/language-model-based> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/ns4kge/id/scheme/kge-family> .
+# 
+# https://w3id.org/ns4kge/id/kge-family/rule-based
+<https://w3id.org/ns4kge/id/kge-family/rule-based> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/kge-family/rule-based> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#KGEFamily> .
+<https://w3id.org/ns4kge/id/kge-family/rule-based> <http://www.w3.org/2004/02/skos/core#altLabel> "Path-based reasoning"@en .
+<https://w3id.org/ns4kge/id/kge-family/rule-based> <http://www.w3.org/2004/02/skos/core#altLabel> "Rule-based models"@en .
+<https://w3id.org/ns4kge/id/kge-family/rule-based> <http://www.w3.org/2004/02/skos/core#definition> "Link prediction by learned logical rules or by reasoning over relation paths (rule mining, differentiable rule learning, reinforcement-learning path search), compared with embedding models in result tables."@en .
+<https://w3id.org/ns4kge/id/kge-family/rule-based> <http://www.w3.org/2004/02/skos/core#example> "AnyBURL, Neural LP, MINERVA" .
+<https://w3id.org/ns4kge/id/kge-family/rule-based> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/kge-family> .
+<https://w3id.org/ns4kge/id/kge-family/rule-based> <http://www.w3.org/2004/02/skos/core#prefLabel> "Rule- and path-based models"@en .
+<https://w3id.org/ns4kge/id/kge-family/rule-based> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/ns4kge/id/scheme/kge-family> .
+# 
+# https://w3id.org/ns4kge/id/kge-family/tensor-decomposition
+<https://w3id.org/ns4kge/id/kge-family/tensor-decomposition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/kge-family/tensor-decomposition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#KGEFamily> .
+<https://w3id.org/ns4kge/id/kge-family/tensor-decomposition> <http://www.w3.org/2004/02/skos/core#altLabel> "Bilinear models"@en .
+<https://w3id.org/ns4kge/id/kge-family/tensor-decomposition> <http://www.w3.org/2004/02/skos/core#altLabel> "Semantic matching models"@en .
+<https://w3id.org/ns4kge/id/kge-family/tensor-decomposition> <http://www.w3.org/2004/02/skos/core#example> "RESCAL, DistMult, ComplEx, TuckER" .
+<https://w3id.org/ns4kge/id/kge-family/tensor-decomposition> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/kge-family> .
+<https://w3id.org/ns4kge/id/kge-family/tensor-decomposition> <http://www.w3.org/2004/02/skos/core#prefLabel> "Tensor decomposition models"@en .
+<https://w3id.org/ns4kge/id/kge-family/tensor-decomposition> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/ns4kge/id/scheme/kge-family> .
+# 
+# https://w3id.org/ns4kge/id/metric/accuracy
+<https://w3id.org/ns4kge/id/metric/accuracy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/accuracy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/accuracy> <http://www.w3.org/2004/02/skos/core#altLabel> "Acc"@en .
+<https://w3id.org/ns4kge/id/metric/accuracy> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/accuracy> <http://www.w3.org/2004/02/skos/core#prefLabel> "Accuracy"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/amr
+<https://w3id.org/ns4kge/id/metric/amr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/amr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/amr> <http://www.w3.org/2004/02/skos/core#altLabel> "Adjusted Mean Rank"@en .
+<https://w3id.org/ns4kge/id/metric/amr> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/amr> <http://www.w3.org/2004/02/skos/core#prefLabel> "AMR"@en .
+<https://w3id.org/ns4kge/id/metric/amr> <http://www.w3.org/2004/02/skos/core#scopeNote> "Mean rank divided by its expected value under random scoring; lower is better; stored as reported."@en .
+# 
+# https://w3id.org/ns4kge/id/metric/ap
+<https://w3id.org/ns4kge/id/metric/ap> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/ap> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/ap> <http://www.w3.org/2004/02/skos/core#altLabel> "Average Precision"@en .
+<https://w3id.org/ns4kge/id/metric/ap> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/ap> <http://www.w3.org/2004/02/skos/core#prefLabel> "AP"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/auc
+<https://w3id.org/ns4kge/id/metric/auc> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/auc> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/auc> <http://www.w3.org/2004/02/skos/core#altLabel> "AUC-ROC"@en .
+<https://w3id.org/ns4kge/id/metric/auc> <http://www.w3.org/2004/02/skos/core#altLabel> "AUROC"@en .
+<https://w3id.org/ns4kge/id/metric/auc> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/auc> <http://www.w3.org/2004/02/skos/core#prefLabel> "AUC"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/auc-pr
+<https://w3id.org/ns4kge/id/metric/auc-pr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/auc-pr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/auc-pr> <http://www.w3.org/2004/02/skos/core#altLabel> "AUC PR"@en .
+<https://w3id.org/ns4kge/id/metric/auc-pr> <http://www.w3.org/2004/02/skos/core#altLabel> "AUPR"@en .
+<https://w3id.org/ns4kge/id/metric/auc-pr> <http://www.w3.org/2004/02/skos/core#altLabel> "Area Under the Precision-Recall Curve"@en .
+<https://w3id.org/ns4kge/id/metric/auc-pr> <http://www.w3.org/2004/02/skos/core#altLabel> "PR-AUC"@en .
+<https://w3id.org/ns4kge/id/metric/auc-pr> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/auc-pr> <http://www.w3.org/2004/02/skos/core#prefLabel> "AUC-PR"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/cr-1
+<https://w3id.org/ns4kge/id/metric/cr-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/cr-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/cr-1> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/cr-1> <http://www.w3.org/2004/02/skos/core#prefLabel> "CR@1"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/f1
+<https://w3id.org/ns4kge/id/metric/f1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/f1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/f1> <http://www.w3.org/2004/02/skos/core#altLabel> "F1 score"@en .
+<https://w3id.org/ns4kge/id/metric/f1> <http://www.w3.org/2004/02/skos/core#altLabel> "F1-score"@en .
+<https://w3id.org/ns4kge/id/metric/f1> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/f1> <http://www.w3.org/2004/02/skos/core#prefLabel> "F1"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/hits-1
+<https://w3id.org/ns4kge/id/metric/hits-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/hits-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/hits-1> <http://www.w3.org/2004/02/skos/core#altLabel> "H@1"@en .
+<https://w3id.org/ns4kge/id/metric/hits-1> <http://www.w3.org/2004/02/skos/core#altLabel> "Hit@1"@en .
+<https://w3id.org/ns4kge/id/metric/hits-1> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/hits-1> <http://www.w3.org/2004/02/skos/core#prefLabel> "Hits@1"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/hits-10
+<https://w3id.org/ns4kge/id/metric/hits-10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/hits-10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/hits-10> <http://www.w3.org/2004/02/skos/core#altLabel> "H@10"@en .
+<https://w3id.org/ns4kge/id/metric/hits-10> <http://www.w3.org/2004/02/skos/core#altLabel> "Hit@10"@en .
+<https://w3id.org/ns4kge/id/metric/hits-10> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/hits-10> <http://www.w3.org/2004/02/skos/core#prefLabel> "Hits@10"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/hits-3
+<https://w3id.org/ns4kge/id/metric/hits-3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/hits-3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/hits-3> <http://www.w3.org/2004/02/skos/core#altLabel> "H@3"@en .
+<https://w3id.org/ns4kge/id/metric/hits-3> <http://www.w3.org/2004/02/skos/core#altLabel> "Hit@3"@en .
+<https://w3id.org/ns4kge/id/metric/hits-3> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/hits-3> <http://www.w3.org/2004/02/skos/core#prefLabel> "Hits@3"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/macro-f1
+<https://w3id.org/ns4kge/id/metric/macro-f1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/macro-f1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/macro-f1> <http://www.w3.org/2004/02/skos/core#altLabel> "Macro F1"@en .
+<https://w3id.org/ns4kge/id/metric/macro-f1> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/macro-f1> <http://www.w3.org/2004/02/skos/core#prefLabel> "Macro-F1"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/map
+<https://w3id.org/ns4kge/id/metric/map> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/map> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/map> <http://www.w3.org/2004/02/skos/core#altLabel> "Mean Average Precision"@en .
+<https://w3id.org/ns4kge/id/metric/map> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/map> <http://www.w3.org/2004/02/skos/core#prefLabel> "MAP"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/map-100
+<https://w3id.org/ns4kge/id/metric/map-100> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/map-100> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/map-100> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/map-100> <http://www.w3.org/2004/02/skos/core#prefLabel> "MAP@100"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/med
+<https://w3id.org/ns4kge/id/metric/med> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/med> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/med> <http://www.w3.org/2004/02/skos/core#altLabel> "MedR"@en .
+<https://w3id.org/ns4kge/id/metric/med> <http://www.w3.org/2004/02/skos/core#altLabel> "Median Rank"@en .
+<https://w3id.org/ns4kge/id/metric/med> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/med> <http://www.w3.org/2004/02/skos/core#prefLabel> "MED"@en .
+<https://w3id.org/ns4kge/id/metric/med> <http://www.w3.org/2004/02/skos/core#scopeNote> "Unbounded, lower is better; stored as reported."@en .
+# 
+# https://w3id.org/ns4kge/id/metric/micro-f1
+<https://w3id.org/ns4kge/id/metric/micro-f1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/micro-f1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/micro-f1> <http://www.w3.org/2004/02/skos/core#altLabel> "Micro F1"@en .
+<https://w3id.org/ns4kge/id/metric/micro-f1> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/micro-f1> <http://www.w3.org/2004/02/skos/core#prefLabel> "Micro-F1"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/mq
+<https://w3id.org/ns4kge/id/metric/mq> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/mq> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/mq> <http://www.w3.org/2004/02/skos/core#altLabel> "Mean Quantile"@en .
+<https://w3id.org/ns4kge/id/metric/mq> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/mq> <http://www.w3.org/2004/02/skos/core#prefLabel> "MQ"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/mr
+<https://w3id.org/ns4kge/id/metric/mr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/mr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/mr> <http://www.w3.org/2004/02/skos/core#altLabel> "FMR"@en .
+<https://w3id.org/ns4kge/id/metric/mr> <http://www.w3.org/2004/02/skos/core#altLabel> "Filtered MR"@en .
+<https://w3id.org/ns4kge/id/metric/mr> <http://www.w3.org/2004/02/skos/core#altLabel> "Mean Rank"@en .
+<https://w3id.org/ns4kge/id/metric/mr> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/mr> <http://www.w3.org/2004/02/skos/core#prefLabel> "MR"@en .
+<https://w3id.org/ns4kge/id/metric/mr> <http://www.w3.org/2004/02/skos/core#scopeNote> "Unbounded, lower is better; stored as reported."@en .
+# 
+# https://w3id.org/ns4kge/id/metric/mrr
+<https://w3id.org/ns4kge/id/metric/mrr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/mrr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/mrr> <http://www.w3.org/2004/02/skos/core#altLabel> "FMRR"@en .
+<https://w3id.org/ns4kge/id/metric/mrr> <http://www.w3.org/2004/02/skos/core#altLabel> "Filtered MRR"@en .
+<https://w3id.org/ns4kge/id/metric/mrr> <http://www.w3.org/2004/02/skos/core#altLabel> "Mean Reciprocal Rank"@en .
+<https://w3id.org/ns4kge/id/metric/mrr> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/mrr> <http://www.w3.org/2004/02/skos/core#prefLabel> "MRR"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/ndcg-5
+<https://w3id.org/ns4kge/id/metric/ndcg-5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/ndcg-5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/ndcg-5> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/ndcg-5> <http://www.w3.org/2004/02/skos/core#prefLabel> "NDCG@5"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/precision
+<https://w3id.org/ns4kge/id/metric/precision> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/precision> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/precision> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/precision> <http://www.w3.org/2004/02/skos/core#prefLabel> "Precision"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/recall
+<https://w3id.org/ns4kge/id/metric/recall> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/recall> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/recall> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/recall> <http://www.w3.org/2004/02/skos/core#prefLabel> "Recall"@en .
+# 
+# https://w3id.org/ns4kge/id/metric/sem-10
+<https://w3id.org/ns4kge/id/metric/sem-10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/sem-10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/sem-10> <http://www.w3.org/2004/02/skos/core#altLabel> "S@10"@en .
+<https://w3id.org/ns4kge/id/metric/sem-10> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/sem-10> <http://www.w3.org/2004/02/skos/core#prefLabel> "Sem@10"@en .
+<https://w3id.org/ns4kge/id/metric/sem-10> <http://www.w3.org/2004/02/skos/core#scopeNote> "Share of the top-10 predictions that respect the domain and range of the relation."@en .
+# 
+# https://w3id.org/ns4kge/id/metric/specificity
+<https://w3id.org/ns4kge/id/metric/specificity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/metric/specificity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/id/metric/specificity> <http://www.w3.org/2004/02/skos/core#altLabel> "Spe"@en .
+<https://w3id.org/ns4kge/id/metric/specificity> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/metric> .
+<https://w3id.org/ns4kge/id/metric/specificity> <http://www.w3.org/2004/02/skos/core#prefLabel> "Specificity"@en .
+# 
+# https://w3id.org/ns4kge/id/ns-category/adversarial
+<https://w3id.org/ns4kge/id/ns-category/adversarial> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/ns-category/adversarial> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#NSCategory> .
+<https://w3id.org/ns4kge/id/ns-category/adversarial> <http://www.w3.org/2004/02/skos/core#definition> "Negatives produced by a separately trained generator (GAN-style)."@en .
+<https://w3id.org/ns4kge/id/ns-category/adversarial> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+<https://w3id.org/ns4kge/id/ns-category/adversarial> <http://www.w3.org/2004/02/skos/core#prefLabel> "Adversarial NS"@en .
+<https://w3id.org/ns4kge/id/ns-category/adversarial> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+# 
+# https://w3id.org/ns4kge/id/ns-category/dynamic
+<https://w3id.org/ns4kge/id/ns-category/dynamic> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/ns-category/dynamic> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#NSCategory> .
+<https://w3id.org/ns4kge/id/ns-category/dynamic> <http://www.w3.org/2004/02/skos/core#definition> "Negatives selected with a distribution that evolves during training."@en .
+<https://w3id.org/ns4kge/id/ns-category/dynamic> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+<https://w3id.org/ns4kge/id/ns-category/dynamic> <http://www.w3.org/2004/02/skos/core#prefLabel> "Dynamic NS"@en .
+<https://w3id.org/ns4kge/id/ns-category/dynamic> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+# 
+# https://w3id.org/ns4kge/id/ns-category/mix-up
+<https://w3id.org/ns4kge/id/ns-category/mix-up> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/ns-category/mix-up> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#NSCategory> .
+<https://w3id.org/ns4kge/id/ns-category/mix-up> <http://www.w3.org/2004/02/skos/core#altLabel> "Mixing NS"@en .
+<https://w3id.org/ns4kge/id/ns-category/mix-up> <http://www.w3.org/2004/02/skos/core#definition> "Negatives synthesised by interpolating embeddings of existing negatives or positives."@en .
+<https://w3id.org/ns4kge/id/ns-category/mix-up> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+<https://w3id.org/ns4kge/id/ns-category/mix-up> <http://www.w3.org/2004/02/skos/core#prefLabel> "Mix-up NS"@en .
+<https://w3id.org/ns4kge/id/ns-category/mix-up> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+# 
+# https://w3id.org/ns4kge/id/ns-category/non-sampling
+<https://w3id.org/ns4kge/id/ns-category/non-sampling> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/ns-category/non-sampling> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#NSCategory> .
+<https://w3id.org/ns4kge/id/ns-category/non-sampling> <http://www.w3.org/2004/02/skos/core#altLabel> "Sampling-free training"@en .
+<https://w3id.org/ns4kge/id/ns-category/non-sampling> <http://www.w3.org/2004/02/skos/core#definition> "Training without sampled negatives: all corrupted triples are scored (1-N scoring, KvsAll) or the loss needs no negatives."@en .
+<https://w3id.org/ns4kge/id/ns-category/non-sampling> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+<https://w3id.org/ns4kge/id/ns-category/non-sampling> <http://www.w3.org/2004/02/skos/core#prefLabel> "Non-sampling"@en .
+<https://w3id.org/ns4kge/id/ns-category/non-sampling> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+# 
+# https://w3id.org/ns4kge/id/ns-category/self-adversarial
+<https://w3id.org/ns4kge/id/ns-category/self-adversarial> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/ns-category/self-adversarial> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#NSCategory> .
+<https://w3id.org/ns4kge/id/ns-category/self-adversarial> <http://www.w3.org/2004/02/skos/core#altLabel> "Self Adversarial NS"@en .
+<https://w3id.org/ns4kge/id/ns-category/self-adversarial> <http://www.w3.org/2004/02/skos/core#definition> "Negatives weighted or selected using the scores of the model being trained, without a separate generator."@en .
+<https://w3id.org/ns4kge/id/ns-category/self-adversarial> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+<https://w3id.org/ns4kge/id/ns-category/self-adversarial> <http://www.w3.org/2004/02/skos/core#prefLabel> "Self-Adversarial NS"@en .
+<https://w3id.org/ns4kge/id/ns-category/self-adversarial> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+# 
+# https://w3id.org/ns4kge/id/ns-category/static
+<https://w3id.org/ns4kge/id/ns-category/static> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/ns-category/static> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#NSCategory> .
+<https://w3id.org/ns4kge/id/ns-category/static> <http://www.w3.org/2004/02/skos/core#definition> "Negatives drawn from a fixed distribution that does not change during training."@en .
+<https://w3id.org/ns4kge/id/ns-category/static> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+<https://w3id.org/ns4kge/id/ns-category/static> <http://www.w3.org/2004/02/skos/core#prefLabel> "Static NS"@en .
+<https://w3id.org/ns4kge/id/ns-category/static> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+# 
+# https://w3id.org/ns4kge/id/ns-category/text-based
+<https://w3id.org/ns4kge/id/ns-category/text-based> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/ns-category/text-based> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/kge#NSCategory> .
+<https://w3id.org/ns4kge/id/ns-category/text-based> <http://www.w3.org/2004/02/skos/core#definition> "Negatives generated or selected using textual information or language models."@en .
+<https://w3id.org/ns4kge/id/ns-category/text-based> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+<https://w3id.org/ns4kge/id/ns-category/text-based> <http://www.w3.org/2004/02/skos/core#prefLabel> "Text-based NS"@en .
+<https://w3id.org/ns4kge/id/ns-category/text-based> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://w3id.org/ns4kge/id/scheme/ns-category> .
+# 
+# https://w3id.org/ns4kge/id/task/entity-alignment
+<https://w3id.org/ns4kge/id/task/entity-alignment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/task/entity-alignment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Task> .
+<https://w3id.org/ns4kge/id/task/entity-alignment> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/task> .
+<https://w3id.org/ns4kge/id/task/entity-alignment> <http://www.w3.org/2004/02/skos/core#prefLabel> "Entity Alignment"@en .
+# 
+# https://w3id.org/ns4kge/id/task/inductive-link-prediction
+<https://w3id.org/ns4kge/id/task/inductive-link-prediction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/task/inductive-link-prediction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Task> .
+<https://w3id.org/ns4kge/id/task/inductive-link-prediction> <http://www.w3.org/2004/02/skos/core#broader> <https://w3id.org/ns4kge/id/task/link-prediction> .
+<https://w3id.org/ns4kge/id/task/inductive-link-prediction> <http://www.w3.org/2004/02/skos/core#definition> "Link prediction where the test set contains entities unseen during training."@en .
+<https://w3id.org/ns4kge/id/task/inductive-link-prediction> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/task> .
+<https://w3id.org/ns4kge/id/task/inductive-link-prediction> <http://www.w3.org/2004/02/skos/core#prefLabel> "Inductive Link Prediction"@en .
+# 
+# https://w3id.org/ns4kge/id/task/inductive-relation-prediction
+<https://w3id.org/ns4kge/id/task/inductive-relation-prediction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/task/inductive-relation-prediction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Task> .
+<https://w3id.org/ns4kge/id/task/inductive-relation-prediction> <http://www.w3.org/2004/02/skos/core#broader> <https://w3id.org/ns4kge/id/task/relation-prediction> .
+<https://w3id.org/ns4kge/id/task/inductive-relation-prediction> <http://www.w3.org/2004/02/skos/core#definition> "Relation prediction where the test set contains entities unseen during training."@en .
+<https://w3id.org/ns4kge/id/task/inductive-relation-prediction> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/task> .
+<https://w3id.org/ns4kge/id/task/inductive-relation-prediction> <http://www.w3.org/2004/02/skos/core#prefLabel> "Inductive Relation Prediction"@en .
+# 
+# https://w3id.org/ns4kge/id/task/link-prediction
+<https://w3id.org/ns4kge/id/task/link-prediction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/task/link-prediction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Task> .
+<https://w3id.org/ns4kge/id/task/link-prediction> <http://www.w3.org/2004/02/skos/core#altLabel> "Entity Prediction"@en .
+<https://w3id.org/ns4kge/id/task/link-prediction> <http://www.w3.org/2004/02/skos/core#altLabel> "Knowledge Graph Completion"@en .
+<https://w3id.org/ns4kge/id/task/link-prediction> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/task> .
+<https://w3id.org/ns4kge/id/task/link-prediction> <http://www.w3.org/2004/02/skos/core#prefLabel> "Link Prediction"@en .
+# 
+# https://w3id.org/ns4kge/id/task/relation-prediction
+<https://w3id.org/ns4kge/id/task/relation-prediction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/task/relation-prediction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Task> .
+<https://w3id.org/ns4kge/id/task/relation-prediction> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/task> .
+<https://w3id.org/ns4kge/id/task/relation-prediction> <http://www.w3.org/2004/02/skos/core#prefLabel> "Relation Prediction"@en .
+# 
+# https://w3id.org/ns4kge/id/task/triple-classification
+<https://w3id.org/ns4kge/id/task/triple-classification> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/task/triple-classification> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ns4kge/core#Task> .
+<https://w3id.org/ns4kge/id/task/triple-classification> <http://www.w3.org/2004/02/skos/core#altLabel> "Triplet Classification"@en .
+<https://w3id.org/ns4kge/id/task/triple-classification> <http://www.w3.org/2004/02/skos/core#altLabel> "Triplets Classification"@en .
+<https://w3id.org/ns4kge/id/task/triple-classification> <http://www.w3.org/2004/02/skos/core#inScheme> <https://w3id.org/ns4kge/id/scheme/task> .
+<https://w3id.org/ns4kge/id/task/triple-classification> <http://www.w3.org/2004/02/skos/core#prefLabel> "Triple Classification"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Annotations
+# #
+# #################################################################
+# 
+# 
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/accuracy> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/ap> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/auc> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/auc-pr> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/cr-1> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/f1> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/hits-1> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/hits-10> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/hits-3> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/macro-f1> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/map> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/map-100> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/micro-f1> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/mq> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/mrr> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/ndcg-5> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/precision> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/recall> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/sem-10> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/specificity> .
+# 
+<https://w3id.org/ns4kge/id/collection/lower-is-better-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/amr> .
+<https://w3id.org/ns4kge/id/collection/lower-is-better-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/med> .
+<https://w3id.org/ns4kge/id/collection/lower-is-better-metric> <http://www.w3.org/2004/02/skos/core#member> <https://w3id.org/ns4kge/id/metric/mr> .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

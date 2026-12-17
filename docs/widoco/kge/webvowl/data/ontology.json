@@ -1,0 +1,646 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 1.1.0), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "en", "undefined" ],
+    "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://rdfs.org/ns/void", "http://www.w3.org/2000/01/rdf-schema", "https://w3id.org/ns4kge/core", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/2004/02/skos/core", "https://w3id.org/ns4kge/kge" ],
+    "prefixList" : {
+      "bibo" : "http://purl.org/ontology/bibo/",
+      "owl" : "http://www.w3.org/2002/07/owl#",
+      "rdf" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "vann" : "http://purl.org/vocab/vann/",
+      "void" : "http://rdfs.org/ns/void#",
+      "dcterms" : "http://purl.org/dc/terms/",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "ns4kge" : "https://w3id.org/ns4kge/core#",
+      "ns4kge-kge" : "https://w3id.org/ns4kge/kge#",
+      "xml" : "http://www.w3.org/XML/1998/namespace",
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "title" : {
+      "en" : "NS4KGE KGE Module"
+    },
+    "iri" : "https://w3id.org/ns4kge/kge",
+    "version" : "3.0.0",
+    "author" : [ "Pierre-Henri Paris", "Ilyes Tebourski", "Nicoleta Preda", "Fatiha Sais" ],
+    "description" : {
+      "en" : "Module of NS4KGE for knowledge graph embedding (KGE) and negative\nsampling (NS). It only specialises the extension points of the core: KGE models and NS\nmethods are components, KGE families and NS categories are component families, and KG\nbenchmarks are datasets. It adds the training parameters specific to KGE."
+    },
+    "other" : {
+      "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Fatiha Sais",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Pierre-Henri Paris",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Nicoleta Preda",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Ilyes Tebourski",
+        "type" : "label"
+      } ],
+      "created" : [ {
+        "identifier" : "created",
+        "language" : "undefined",
+        "value" : "2026-12-09",
+        "type" : "label"
+      } ],
+      "source" : [ {
+        "identifier" : "source",
+        "language" : "undefined",
+        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
+        "type" : "iri"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "3.0.0",
+        "type" : "label"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "NS4KGE KGE Module",
+        "type" : "label"
+      } ],
+      "seeAlso" : [ {
+        "identifier" : "seeAlso",
+        "language" : "undefined",
+        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
+        "type" : "iri"
+      } ],
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
+      } ],
+      "preferredNamespacePrefix" : [ {
+        "identifier" : "preferredNamespacePrefix",
+        "language" : "undefined",
+        "value" : "ns4kge-kge",
+        "type" : "label"
+      } ],
+      "publisher" : [ {
+        "identifier" : "publisher",
+        "language" : "undefined",
+        "value" : "Université Paris-Saclay, LISN, CNRS",
+        "type" : "label"
+      } ],
+      "modified" : [ {
+        "identifier" : "modified",
+        "language" : "undefined",
+        "value" : "2026-12-09",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "https://w3id.org/ns4kge/kge#",
+        "type" : "label"
+      } ],
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
+        "language" : "undefined",
+        "value" : "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE KGE Module, version 3.0.0 (2026). https://w3id.org/ns4kge/kge",
+        "type" : "label"
+      } ],
+      "issued" : [ {
+        "identifier" : "issued",
+        "language" : "undefined",
+        "value" : "2026-12-17",
+        "type" : "label"
+      } ],
+      "status" : [ {
+        "identifier" : "status",
+        "language" : "undefined",
+        "value" : "http://purl.org/ontology/bibo/status/published",
+        "type" : "iri"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "0",
+    "type" : "owl:Class"
+  }, {
+    "id" : "1",
+    "type" : "owl:Class"
+  }, {
+    "id" : "3",
+    "type" : "owl:Class"
+  }, {
+    "id" : "9",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "10",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "11",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "13",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "16",
+    "type" : "owl:Class"
+  }, {
+    "id" : "24",
+    "type" : "owl:Class"
+  }, {
+    "id" : "2",
+    "type" : "owl:Class"
+  }, {
+    "id" : "7",
+    "type" : "owl:Class"
+  }, {
+    "id" : "32",
+    "type" : "owl:Class"
+  }, {
+    "id" : "6",
+    "type" : "owl:Class"
+  }, {
+    "id" : "19",
+    "type" : "owl:Class"
+  }, {
+    "id" : "4",
+    "type" : "owl:Class"
+  }, {
+    "id" : "22",
+    "type" : "owl:Class"
+  }, {
+    "id" : "25",
+    "type" : "owl:Class"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "https://w3id.org/ns4kge/core#ReportedTrainingSettings",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ReportedTrainingSettings"
+    },
+    "attributes" : [ "external" ],
+    "id" : "0"
+  }, {
+    "iri" : "http://rdfs.org/ns/void#Dataset",
+    "baseIri" : "http://rdfs.org/ns/void",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Dataset"
+    },
+    "subClasses" : [ "2" ],
+    "attributes" : [ "external" ],
+    "id" : "1"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#NSCategory",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "NSCategory",
+      "en" : "Negative sampling category"
+    },
+    "comment" : {
+      "en" : "Category of negative sampling methods, in a flat SKOS classification."
+    },
+    "id" : "3",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "9",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#integer",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "10",
+    "label" : {
+      "IRI-based" : "integer"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "11",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "id" : "13",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#KGEFamily",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "KGEFamily",
+      "en" : "KGE family"
+    },
+    "comment" : {
+      "en" : "Family of KGE models, in a flat SKOS classification."
+    },
+    "id" : "16",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#KGEModel",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "KGEModel",
+      "en" : "KGE model"
+    },
+    "comment" : {
+      "en" : "Knowledge graph embedding model (e.g. TransE, ComplEx)."
+    },
+    "id" : "24",
+    "superClasses" : [ "25" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#KGDataset",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "KGDataset",
+      "en" : "KG dataset"
+    },
+    "comment" : {
+      "en" : "Knowledge graph benchmark (e.g. FB15k-237). Unlike the generic core:Dataset, it is an RDF-like graph, hence also a void:Dataset."
+    },
+    "id" : "2",
+    "superClasses" : [ "22", "1" ]
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#NSMethod",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "NSMethod",
+      "en" : "Negative sampling method"
+    },
+    "comment" : {
+      "en" : "Strategy used to generate negative triples when training a KGE model."
+    },
+    "id" : "7",
+    "superClasses" : [ "25" ]
+  }, {
+    "iri" : "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+    "baseIri" : "http://www.w3.org/2004/02/skos/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ConceptScheme"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/ns4kge/id/scheme/kge-family",
+      "baseIri" : "https://w3id.org/ns4kge/id/scheme",
+      "annotations" : {
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "KGE model families",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "kge-family"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+      "baseIri" : "https://w3id.org/ns4kge/id/scheme",
+      "annotations" : {
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Negative sampling categories",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "ns-category"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "32"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Article",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Article"
+    },
+    "attributes" : [ "external" ],
+    "id" : "6"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Configuration",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Configuration"
+    },
+    "attributes" : [ "external" ],
+    "id" : "19"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#ComponentFamily",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ComponentFamily"
+    },
+    "subClasses" : [ "16", "3" ],
+    "attributes" : [ "external" ],
+    "id" : "4"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Dataset",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Dataset"
+    },
+    "subClasses" : [ "2" ],
+    "attributes" : [ "external" ],
+    "id" : "22"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#Component",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Component"
+    },
+    "subClasses" : [ "24", "7" ],
+    "attributes" : [ "external" ],
+    "id" : "25"
+  } ],
+  "property" : [ {
+    "id" : "5",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "12",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "14",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "15",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "17",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "18",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "21",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "23",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "26",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "27",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "28",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "29",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "31",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "33",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "8",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "20",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "35",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "30",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "34",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "36",
+    "type" : "rdfs:SubClassOf"
+  } ],
+  "propertyAttribute" : [ {
+    "iri" : "https://w3id.org/ns4kge/kge#mentionsNSMethod",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "range" : "7",
+    "label" : {
+      "IRI-based" : "mentionsNSMethod",
+      "en" : "mentions negative sampling method"
+    },
+    "superproperty" : [ "8" ],
+    "domain" : "6",
+    "comment" : {
+      "en" : "Links an article to a negative sampling method it cites or compares against."
+    },
+    "attributes" : [ "object" ],
+    "id" : "5"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#nsRatio",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "range" : "9",
+    "label" : {
+      "IRI-based" : "nsRatio",
+      "en" : "negative sampling ratio"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Number of negative triples generated per positive triple. Not a cache or candidate-pool size."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "12"
+  }, {
+    "range" : "1",
+    "domain" : "2",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "14"
+  }, {
+    "range" : "4",
+    "domain" : "16",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "15"
+  }, {
+    "range" : "4",
+    "domain" : "3",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "17"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#hasNSMethod",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "range" : "7",
+    "label" : {
+      "IRI-based" : "hasNSMethod",
+      "en" : "has negative sampling method"
+    },
+    "superproperty" : [ "20" ],
+    "domain" : "19",
+    "comment" : {
+      "en" : "Links a configuration to the negative sampling method it evaluates (at most one, checked by SHACL)."
+    },
+    "attributes" : [ "object" ],
+    "id" : "18"
+  }, {
+    "range" : "22",
+    "domain" : "2",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "21"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#trainingParameter",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "13",
+    "label" : {
+      "IRI-based" : "trainingParameter"
+    },
+    "domain" : "11",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "23"
+  }, {
+    "range" : "3",
+    "domain" : "16",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "26"
+  }, {
+    "range" : "7",
+    "domain" : "24",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "27"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#mentionsKGEModel",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "range" : "24",
+    "label" : {
+      "IRI-based" : "mentionsKGEModel",
+      "en" : "mentions KGE model"
+    },
+    "superproperty" : [ "8" ],
+    "domain" : "6",
+    "comment" : {
+      "en" : "Links an article to a KGE model it cites or compares against."
+    },
+    "attributes" : [ "object" ],
+    "id" : "28"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#proposesKGEModel",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "range" : "24",
+    "label" : {
+      "IRI-based" : "proposesKGEModel",
+      "en" : "proposes KGE model"
+    },
+    "superproperty" : [ "30" ],
+    "domain" : "6",
+    "comment" : {
+      "en" : "Links an article to a KGE model it introduces."
+    },
+    "attributes" : [ "object" ],
+    "id" : "29"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#proposesNSMethod",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "range" : "7",
+    "label" : {
+      "IRI-based" : "proposesNSMethod",
+      "en" : "proposes negative sampling method"
+    },
+    "superproperty" : [ "30" ],
+    "domain" : "6",
+    "comment" : {
+      "en" : "Links an article to a negative sampling method it introduces."
+    },
+    "attributes" : [ "object" ],
+    "id" : "31"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#embeddingDimension",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "range" : "10",
+    "label" : {
+      "IRI-based" : "embeddingDimension",
+      "en" : "embedding dimension"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Dimension of entity embeddings reported in the article."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "33"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#mentionsComponent",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "11",
+    "label" : {
+      "IRI-based" : "mentionsComponent"
+    },
+    "domain" : "11",
+    "subproperty" : [ "5", "28" ],
+    "attributes" : [ "object", "external" ],
+    "id" : "8"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasComponent",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "11",
+    "label" : {
+      "IRI-based" : "hasComponent"
+    },
+    "domain" : "11",
+    "subproperty" : [ "34", "18" ],
+    "attributes" : [ "object", "external" ],
+    "id" : "20"
+  }, {
+    "range" : "25",
+    "domain" : "24",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "35"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#proposesComponent",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "11",
+    "label" : {
+      "IRI-based" : "proposesComponent"
+    },
+    "domain" : "11",
+    "subproperty" : [ "31", "29" ],
+    "attributes" : [ "object", "external" ],
+    "id" : "30"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#hasKGEModel",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "range" : "24",
+    "label" : {
+      "IRI-based" : "hasKGEModel",
+      "en" : "has KGE model"
+    },
+    "superproperty" : [ "20" ],
+    "domain" : "19",
+    "comment" : {
+      "en" : "Links a configuration to the KGE model it evaluates (at most one, checked by SHACL)."
+    },
+    "attributes" : [ "object" ],
+    "id" : "34"
+  }, {
+    "range" : "25",
+    "domain" : "7",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "36"
+  } ]
+}

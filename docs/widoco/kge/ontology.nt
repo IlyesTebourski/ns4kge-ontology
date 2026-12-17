@@ -1,0 +1,264 @@
+<https://w3id.org/ns4kge/kge> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://w3id.org/ns4kge/kge> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/ns4kge/kge/3.0.0> .
+<https://w3id.org/ns4kge/kge> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/ns4kge/core> .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/bibliographicCitation> "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE KGE Module, version 3.0.0 (2026). https://w3id.org/ns4kge/kge" .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/created> "2026-12-09"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/creator> "Fatiha Sais" .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/creator> "Ilyes Tebourski" .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/creator> "Nicoleta Preda" .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/creator> "Pierre-Henri Paris" .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/description> "Module of NS4KGE for knowledge graph embedding (KGE) and negative\nsampling (NS). It only specialises the extension points of the core: KGE models and NS\nmethods are components, KGE families and NS categories are component families, and KG\nbenchmarks are datasets. It adds the training parameters specific to KGE."@en .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/issued> "2026-12-17"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/modified> "2026-12-09"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/publisher> "Université Paris-Saclay, LISN, CNRS" .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/source> <https://github.com/IlyesTebourski/ns4kge-ontology> .
+<https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/title> "NS4KGE KGE Module"@en .
+<https://w3id.org/ns4kge/kge> <http://purl.org/ontology/bibo/status> <http://purl.org/ontology/bibo/status/published> .
+<https://w3id.org/ns4kge/kge> <http://purl.org/vocab/vann/preferredNamespacePrefix> "ns4kge-kge" .
+<https://w3id.org/ns4kge/kge> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/ns4kge/kge#" .
+<https://w3id.org/ns4kge/kge> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://github.com/IlyesTebourski/ns4kge-ontology> .
+<https://w3id.org/ns4kge/kge> <http://www.w3.org/2002/07/owl#versionInfo> "3.0.0" .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/issued
+<http://purl.org/dc/terms/issued> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/publisher
+<http://purl.org/dc/terms/publisher> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/source
+<http://purl.org/dc/terms/source> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/ontology/bibo/status
+<http://purl.org/ontology/bibo/status> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#prefLabel
+<http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Datatypes
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2001/XMLSchema#date
+<http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/core#hasComponent
+<https://w3id.org/ns4kge/core#hasComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+# 
+# https://w3id.org/ns4kge/core#mentionsComponent
+<https://w3id.org/ns4kge/core#mentionsComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+# 
+# https://w3id.org/ns4kge/core#proposesComponent
+<https://w3id.org/ns4kge/core#proposesComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+# 
+# https://w3id.org/ns4kge/kge#hasKGEModel
+<https://w3id.org/ns4kge/kge#hasKGEModel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/kge#hasKGEModel> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#hasComponent> .
+<https://w3id.org/ns4kge/kge#hasKGEModel> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Configuration> .
+<https://w3id.org/ns4kge/core#Configuration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/kge#hasKGEModel> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/kge#KGEModel> .
+<https://w3id.org/ns4kge/kge#hasKGEModel> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a configuration to the KGE model it evaluates (at most one, checked by SHACL)."@en .
+<https://w3id.org/ns4kge/kge#hasKGEModel> <http://www.w3.org/2000/01/rdf-schema#label> "has KGE model"@en .
+# 
+# https://w3id.org/ns4kge/kge#hasNSMethod
+<https://w3id.org/ns4kge/kge#hasNSMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/kge#hasNSMethod> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#hasComponent> .
+<https://w3id.org/ns4kge/kge#hasNSMethod> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Configuration> .
+<https://w3id.org/ns4kge/kge#hasNSMethod> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/kge#NSMethod> .
+<https://w3id.org/ns4kge/kge#hasNSMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a configuration to the negative sampling method it evaluates (at most one, checked by SHACL)."@en .
+<https://w3id.org/ns4kge/kge#hasNSMethod> <http://www.w3.org/2000/01/rdf-schema#label> "has negative sampling method"@en .
+# 
+# https://w3id.org/ns4kge/kge#mentionsKGEModel
+<https://w3id.org/ns4kge/kge#mentionsKGEModel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/kge#mentionsKGEModel> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#mentionsComponent> .
+<https://w3id.org/ns4kge/kge#mentionsKGEModel> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/core#Article> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/kge#mentionsKGEModel> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/kge#KGEModel> .
+<https://w3id.org/ns4kge/kge#mentionsKGEModel> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a KGE model it cites or compares against."@en .
+<https://w3id.org/ns4kge/kge#mentionsKGEModel> <http://www.w3.org/2000/01/rdf-schema#label> "mentions KGE model"@en .
+# 
+# https://w3id.org/ns4kge/kge#mentionsNSMethod
+<https://w3id.org/ns4kge/kge#mentionsNSMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/kge#mentionsNSMethod> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#mentionsComponent> .
+<https://w3id.org/ns4kge/kge#mentionsNSMethod> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/kge#mentionsNSMethod> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/kge#NSMethod> .
+<https://w3id.org/ns4kge/kge#mentionsNSMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a negative sampling method it cites or compares against."@en .
+<https://w3id.org/ns4kge/kge#mentionsNSMethod> <http://www.w3.org/2000/01/rdf-schema#label> "mentions negative sampling method"@en .
+# 
+# https://w3id.org/ns4kge/kge#proposesKGEModel
+<https://w3id.org/ns4kge/kge#proposesKGEModel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/kge#proposesKGEModel> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#proposesComponent> .
+<https://w3id.org/ns4kge/kge#proposesKGEModel> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/kge#proposesKGEModel> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/kge#KGEModel> .
+<https://w3id.org/ns4kge/kge#proposesKGEModel> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a KGE model it introduces."@en .
+<https://w3id.org/ns4kge/kge#proposesKGEModel> <http://www.w3.org/2000/01/rdf-schema#label> "proposes KGE model"@en .
+# 
+# https://w3id.org/ns4kge/kge#proposesNSMethod
+<https://w3id.org/ns4kge/kge#proposesNSMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/kge#proposesNSMethod> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#proposesComponent> .
+<https://w3id.org/ns4kge/kge#proposesNSMethod> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/kge#proposesNSMethod> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/kge#NSMethod> .
+<https://w3id.org/ns4kge/kge#proposesNSMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a negative sampling method it introduces."@en .
+<https://w3id.org/ns4kge/kge#proposesNSMethod> <http://www.w3.org/2000/01/rdf-schema#label> "proposes negative sampling method"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/core#trainingParameter
+<https://w3id.org/ns4kge/core#trainingParameter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+# 
+# https://w3id.org/ns4kge/kge#embeddingDimension
+<https://w3id.org/ns4kge/kge#embeddingDimension> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/kge#embeddingDimension> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#trainingParameter> .
+<https://w3id.org/ns4kge/kge#embeddingDimension> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/core#ReportedTrainingSettings> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/kge#embeddingDimension> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/ns4kge/kge#embeddingDimension> <http://www.w3.org/2000/01/rdf-schema#comment> "Dimension of entity embeddings reported in the article."@en .
+<https://w3id.org/ns4kge/kge#embeddingDimension> <http://www.w3.org/2000/01/rdf-schema#label> "embedding dimension"@en .
+# 
+# https://w3id.org/ns4kge/kge#nsRatio
+<https://w3id.org/ns4kge/kge#nsRatio> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/kge#nsRatio> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#trainingParameter> .
+<https://w3id.org/ns4kge/kge#nsRatio> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/kge#nsRatio> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<https://w3id.org/ns4kge/kge#nsRatio> <http://www.w3.org/2000/01/rdf-schema#comment> "Number of negative triples generated per positive triple. Not a cache or candidate-pool size."@en .
+<https://w3id.org/ns4kge/kge#nsRatio> <http://www.w3.org/2000/01/rdf-schema#label> "negative sampling ratio"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://rdfs.org/ns/void#Dataset
+<http://rdfs.org/ns/void#Dataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.w3.org/2004/02/skos/core#ConceptScheme
+<http://www.w3.org/2004/02/skos/core#ConceptScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/ns4kge/core#Article
+# 
+# https://w3id.org/ns4kge/core#Component
+<https://w3id.org/ns4kge/core#Component> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/ns4kge/core#ComponentFamily
+<https://w3id.org/ns4kge/core#ComponentFamily> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/ns4kge/core#Configuration
+# 
+# https://w3id.org/ns4kge/core#Dataset
+<https://w3id.org/ns4kge/core#Dataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/ns4kge/core#ReportedTrainingSettings
+# 
+# https://w3id.org/ns4kge/kge#KGDataset
+<https://w3id.org/ns4kge/kge#KGDataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/kge#KGDataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://rdfs.org/ns/void#Dataset> .
+<https://w3id.org/ns4kge/kge#KGDataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ns4kge/core#Dataset> .
+<https://w3id.org/ns4kge/kge#KGDataset> <http://www.w3.org/2000/01/rdf-schema#comment> "Knowledge graph benchmark (e.g. FB15k-237). Unlike the generic core:Dataset, it is an RDF-like graph, hence also a void:Dataset."@en .
+<https://w3id.org/ns4kge/kge#KGDataset> <http://www.w3.org/2000/01/rdf-schema#label> "KG dataset"@en .
+# 
+# https://w3id.org/ns4kge/kge#KGEFamily
+<https://w3id.org/ns4kge/kge#KGEFamily> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/kge#KGEFamily> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ns4kge/core#ComponentFamily> .
+<https://w3id.org/ns4kge/kge#KGEFamily> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/ns4kge/kge#NSCategory> .
+<https://w3id.org/ns4kge/kge#KGEFamily> <http://www.w3.org/2000/01/rdf-schema#comment> "Family of KGE models, in a flat SKOS classification."@en .
+<https://w3id.org/ns4kge/kge#KGEFamily> <http://www.w3.org/2000/01/rdf-schema#label> "KGE family"@en .
+# 
+# https://w3id.org/ns4kge/kge#KGEModel
+<https://w3id.org/ns4kge/kge#KGEModel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/kge#KGEModel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ns4kge/core#Component> .
+<https://w3id.org/ns4kge/kge#KGEModel> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/ns4kge/kge#NSMethod> .
+<https://w3id.org/ns4kge/kge#KGEModel> <http://www.w3.org/2000/01/rdf-schema#comment> "Knowledge graph embedding model (e.g. TransE, ComplEx)."@en .
+<https://w3id.org/ns4kge/kge#KGEModel> <http://www.w3.org/2000/01/rdf-schema#label> "KGE model"@en .
+# 
+# https://w3id.org/ns4kge/kge#NSCategory
+<https://w3id.org/ns4kge/kge#NSCategory> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/kge#NSCategory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ns4kge/core#ComponentFamily> .
+<https://w3id.org/ns4kge/kge#NSCategory> <http://www.w3.org/2000/01/rdf-schema#comment> "Category of negative sampling methods, in a flat SKOS classification."@en .
+<https://w3id.org/ns4kge/kge#NSCategory> <http://www.w3.org/2000/01/rdf-schema#label> "Negative sampling category"@en .
+# 
+# https://w3id.org/ns4kge/kge#NSMethod
+<https://w3id.org/ns4kge/kge#NSMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/kge#NSMethod> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ns4kge/core#Component> .
+<https://w3id.org/ns4kge/kge#NSMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "Strategy used to generate negative triples when training a KGE model."@en .
+<https://w3id.org/ns4kge/kge#NSMethod> <http://www.w3.org/2000/01/rdf-schema#label> "Negative sampling method"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Individuals
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/id/scheme/kge-family
+<https://w3id.org/ns4kge/id/scheme/kge-family> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/scheme/kge-family> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+<https://w3id.org/ns4kge/id/scheme/kge-family> <http://www.w3.org/2004/02/skos/core#prefLabel> "KGE model families"@en .
+# 
+# https://w3id.org/ns4kge/id/scheme/ns-category
+<https://w3id.org/ns4kge/id/scheme/ns-category> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/scheme/ns-category> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+<https://w3id.org/ns4kge/id/scheme/ns-category> <http://www.w3.org/2004/02/skos/core#prefLabel> "Negative sampling categories"@en .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

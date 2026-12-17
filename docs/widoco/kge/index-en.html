@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>NS4KGE KGE Module</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ns4kge/kge#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ns4kge/kge#","name":"NS4KGE KGE Module", "headline":"Document describing the ontology https://w3id.org/ns4kge/kge#", "datePublished":"2026-12-17", "dateModified":"2026-12-09", "version":"3.0.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Fatiha Sais"},{"@type":"Person","name":"Ilyes Tebourski"},{"@type":"Person","name":"Nicoleta Preda"},{"@type":"Person","name":"Pierre-Henri Paris"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.14.0/+esm';mermaid.initialize({startOnLoad:false});window.mermaid=mermaid;</script> 
+    <script> 
+function scrollToHash() {
+  var h = location.hash;
+  if (!h || h.length < 2) return;
+  var id;
+  try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView();
+}
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+  if (typeof window.mermaid !== 'undefined') { window.mermaid.run({ querySelector: 'pre code.language-mermaid' }); }
+  loadTOC();
+  scrollToHash();
+  if (document.readyState === 'complete') { setTimeout(scrollToHash, 300); }
+  else { window.addEventListener('load', function(){ setTimeout(scrollToHash, 300); }); }
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>NS4KGE KGE Module</h1>
+<h2>Release: 2026-12-09</h2>
+
+
+<dl>
+<dt>Modified on: 2026-12-09</dt>
+<dt>This version:</dt>
+<dd><a href="https://w3id.org/ns4kge/kge/3.0.0">https://w3id.org/ns4kge/kge/3.0.0</a></dd>
+<dt>Latest version:</dt>
+<dd><a href="https://w3id.org/ns4kge/kge#">https://w3id.org/ns4kge/kge#</a></dd>
+<dt>Revision:</dt>
+<dd>3.0.0</dd>
+<dt>Issued on:</dt>
+<dd>2026-12-17</dd>
+<dt>Authors:</dt>
+<dd>Fatiha Sais</dd><dd>Ilyes Tebourski</dd><dd>Nicoleta Preda</dd><dd>Pierre-Henri Paris</dd>
+
+<dt>Publisher:</dt>
+<dd>Université Paris-Saclay, LISN, CNRS</dd>
+<dt>Source:</dt>
+<dd><a href="https://github.com/IlyesTebourski/ns4kge-ontology">https://github.com/IlyesTebourski/ns4kge-ontology</a></dd>
+
+<dt>See also:</dt>
+<dd><a href="https://github.com/IlyesTebourski/ns4kge-ontology">https://github.com/IlyesTebourski/ns4kge-ontology</a></dd>
+
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE KGE Module, version 3.0.0 (2026). https://w3id.org/ns4kge/kge</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>published</span>
+</div>
+</div><div id="toc"></div>  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">NS4KGE KGE Module: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#KGDataset" title="https://w3id.org/ns4kge/kge#KGDataset">KG dataset</a>
+   </li>
+   <li>
+      <a href="#KGEFamily" title="https://w3id.org/ns4kge/kge#KGEFamily">KGE family</a>
+   </li>
+   <li>
+      <a href="#KGEModel" title="https://w3id.org/ns4kge/kge#KGEModel">KGE model</a>
+   </li>
+   <li>
+      <a href="#NSCategory" title="https://w3id.org/ns4kge/kge#NSCategory">Negative sampling category</a>
+   </li>
+   <li>
+      <a href="#NSMethod" title="https://w3id.org/ns4kge/kge#NSMethod">Negative sampling method</a>
+   </li>
+</ul>
+<h4>Object Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#hasKGEModel" title="https://w3id.org/ns4kge/kge#hasKGEModel">has KGE model</a>
+   </li>
+   <li>
+      <a href="#hasNSMethod" title="https://w3id.org/ns4kge/kge#hasNSMethod">has negative sampling method</a>
+   </li>
+   <li>
+      <a href="#mentionsKGEModel" title="https://w3id.org/ns4kge/kge#mentionsKGEModel">mentions KGE model</a>
+   </li>
+   <li>
+      <a href="#mentionsNSMethod" title="https://w3id.org/ns4kge/kge#mentionsNSMethod">mentions negative sampling method</a>
+   </li>
+   <li>
+      <a href="#proposesKGEModel" title="https://w3id.org/ns4kge/kge#proposesKGEModel">proposes KGE model</a>
+   </li>
+   <li>
+      <a href="#proposesNSMethod" title="https://w3id.org/ns4kge/kge#proposesNSMethod">proposes negative sampling method</a>
+   </li>
+</ul>
+<h4>Data Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#embeddingDimension" title="https://w3id.org/ns4kge/kge#embeddingDimension">embedding dimension</a>
+   </li>
+   <li>
+      <a href="#nsRatio" title="https://w3id.org/ns4kge/kge#nsRatio">negative sampling ratio</a>
+   </li>
+</ul>
+<h4>Named Individuals</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/scheme/kge-family" title="https://w3id.org/ns4kge/id/scheme/kge-family">KGE model families</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/scheme/ns-category" title="https://w3id.org/ns4kge/id/scheme/ns-category">Negative sampling categories</a>
+   </li>
+</ul>
+<iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">NS4KGE KGE Module: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">Module of NS4KGE for knowledge graph embedding (KGE) and negative
+sampling (NS). It only specialises the extension points of the core: KGE models and NS
+methods are components, KGE families and NS categories are component families, and KG
+benchmarks are datasets. It adds the training parameters specific to KGE.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for NS4KGE KGE Module classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by NS4KGE KGE Module.
+<div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#KGDataset" title="https://w3id.org/ns4kge/kge#KGDataset">KG dataset</a></li>
+  <li><a href="#KGEFamily" title="https://w3id.org/ns4kge/kge#KGEFamily">KGE family</a></li>
+  <li><a href="#KGEModel" title="https://w3id.org/ns4kge/kge#KGEModel">KGE model</a></li>
+  <li><a href="#NSCategory" title="https://w3id.org/ns4kge/kge#NSCategory">Negative sampling category</a></li>
+  <li><a href="#NSMethod" title="https://w3id.org/ns4kge/kge#NSMethod">Negative sampling method</a></li>
+ </ul>
+ <div class="entity" id="KGDataset">
+  <h3>KG dataset<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#KGDataset</p>
+  <div class="comment">
+   <span class="markdown">Knowledge graph benchmark (e.g. FB15k-237). Unlike the generic core:Dataset, it is an RDF-like graph, hence also a void:Dataset.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://rdfs.org/ns/void#Dataset" target="_blank" title="http://rdfs.org/ns/void#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>, <a href="https://w3id.org/ns4kge/core#Dataset" target="_blank" title="https://w3id.org/ns4kge/core#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="KGEFamily">
+  <h3>KGE family<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#KGEFamily</p>
+  <div class="comment">
+   <span class="markdown">Family of KGE models, in a flat SKOS classification.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#ComponentFamily" target="_blank" title="https://w3id.org/ns4kge/core#ComponentFamily">Component Family</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#NSCategory" title="https://w3id.org/ns4kge/kge#NSCategory">Negative sampling category</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="KGEModel">
+  <h3>KGE model<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#KGEModel</p>
+  <div class="comment">
+   <span class="markdown">Knowledge graph embedding model (e.g. TransE, ComplEx).</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Component" target="_blank" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasKGEModel" title="https://w3id.org/ns4kge/kge#hasKGEModel">has KGE model</a> <sup class="type-op" title="object property">op</sup>, <a href="#mentionsKGEModel" title="https://w3id.org/ns4kge/kge#mentionsKGEModel">mentions KGE model</a> <sup class="type-op" title="object property">op</sup>, <a href="#proposesKGEModel" title="https://w3id.org/ns4kge/kge#proposesKGEModel">proposes KGE model</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#NSMethod" title="https://w3id.org/ns4kge/kge#NSMethod">Negative sampling method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="NSCategory">
+  <h3>Negative sampling category<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#NSCategory</p>
+  <div class="comment">
+   <span class="markdown">Category of negative sampling methods, in a flat SKOS classification.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#ComponentFamily" target="_blank" title="https://w3id.org/ns4kge/core#ComponentFamily">Component Family</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#KGEFamily" title="https://w3id.org/ns4kge/kge#KGEFamily">KGE family</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="NSMethod">
+  <h3>Negative sampling method<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#NSMethod</p>
+  <div class="comment">
+   <span class="markdown">Strategy used to generate negative triples when training a KGE model.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Component" target="_blank" title="https://w3id.org/ns4kge/core#Component">Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasNSMethod" title="https://w3id.org/ns4kge/kge#hasNSMethod">has negative sampling method</a> <sup class="type-op" title="object property">op</sup>, <a href="#mentionsNSMethod" title="https://w3id.org/ns4kge/kge#mentionsNSMethod">mentions negative sampling method</a> <sup class="type-op" title="object property">op</sup>, <a href="#proposesNSMethod" title="https://w3id.org/ns4kge/kge#proposesNSMethod">proposes negative sampling method</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#KGEModel" title="https://w3id.org/ns4kge/kge#KGEModel">KGE model</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#hasKGEModel" title="https://w3id.org/ns4kge/kge#hasKGEModel">has KGE model</a></li>
+  <li><a href="#hasNSMethod" title="https://w3id.org/ns4kge/kge#hasNSMethod">has negative sampling method</a></li>
+  <li><a href="#mentionsKGEModel" title="https://w3id.org/ns4kge/kge#mentionsKGEModel">mentions KGE model</a></li>
+  <li><a href="#mentionsNSMethod" title="https://w3id.org/ns4kge/kge#mentionsNSMethod">mentions negative sampling method</a></li>
+  <li><a href="#proposesKGEModel" title="https://w3id.org/ns4kge/kge#proposesKGEModel">proposes KGE model</a></li>
+  <li><a href="#proposesNSMethod" title="https://w3id.org/ns4kge/kge#proposesNSMethod">proposes negative sampling method</a></li>
+ </ul>
+ <div class="entity" id="hasKGEModel">
+  <h3>has KGE model<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#hasKGEModel</p>
+  <div class="comment">
+   <span class="markdown">Links a configuration to the KGE model it evaluates (at most one, checked by SHACL).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#hasComponent" target="_blank" title="https://w3id.org/ns4kge/core#hasComponent">has Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#Configuration" target="_blank" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#KGEModel" title="https://w3id.org/ns4kge/kge#KGEModel">KGE model</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasNSMethod">
+  <h3>has negative sampling method<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#hasNSMethod</p>
+  <div class="comment">
+   <span class="markdown">Links a configuration to the negative sampling method it evaluates (at most one, checked by SHACL).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#hasComponent" target="_blank" title="https://w3id.org/ns4kge/core#hasComponent">has Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#Configuration" target="_blank" title="https://w3id.org/ns4kge/core#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#NSMethod" title="https://w3id.org/ns4kge/kge#NSMethod">Negative sampling method</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="mentionsKGEModel">
+  <h3>mentions KGE model<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#mentionsKGEModel</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a KGE model it cites or compares against.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#mentionsComponent" target="_blank" title="https://w3id.org/ns4kge/core#mentionsComponent">mentions Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#Article" target="_blank" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#KGEModel" title="https://w3id.org/ns4kge/kge#KGEModel">KGE model</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="mentionsNSMethod">
+  <h3>mentions negative sampling method<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#mentionsNSMethod</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a negative sampling method it cites or compares against.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#mentionsComponent" target="_blank" title="https://w3id.org/ns4kge/core#mentionsComponent">mentions Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#Article" target="_blank" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#NSMethod" title="https://w3id.org/ns4kge/kge#NSMethod">Negative sampling method</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="proposesKGEModel">
+  <h3>proposes KGE model<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#proposesKGEModel</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a KGE model it introduces.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#proposesComponent" target="_blank" title="https://w3id.org/ns4kge/core#proposesComponent">proposes Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#Article" target="_blank" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#KGEModel" title="https://w3id.org/ns4kge/kge#KGEModel">KGE model</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="proposesNSMethod">
+  <h3>proposes negative sampling method<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#proposesNSMethod</p>
+  <div class="comment">
+   <span class="markdown">Links an article to a negative sampling method it introduces.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#proposesComponent" target="_blank" title="https://w3id.org/ns4kge/core#proposesComponent">proposes Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#Article" target="_blank" title="https://w3id.org/ns4kge/core#Article">Article</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#NSMethod" title="https://w3id.org/ns4kge/kge#NSMethod">Negative sampling method</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#embeddingDimension" title="https://w3id.org/ns4kge/kge#embeddingDimension">embedding dimension</a></li>
+  <li><a href="#nsRatio" title="https://w3id.org/ns4kge/kge#nsRatio">negative sampling ratio</a></li>
+ </ul>
+ <div class="entity" id="embeddingDimension">
+  <h3>embedding dimension<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#embeddingDimension</p>
+  <div class="comment">
+   <span class="markdown">Dimension of entity embeddings reported in the article.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#trainingParameter" target="_blank" title="https://w3id.org/ns4kge/core#trainingParameter">training Parameter</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#ReportedTrainingSettings" target="_blank" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported Training Settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="nsRatio">
+  <h3>negative sampling ratio<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#nsRatio</p>
+  <div class="comment">
+   <span class="markdown">Number of negative triples generated per positive triple. Not a cache or candidate-pool size.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#trainingParameter" target="_blank" title="https://w3id.org/ns4kge/core#trainingParameter">training Parameter</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://w3id.org/ns4kge/core#ReportedTrainingSettings" target="_blank" title="https://w3id.org/ns4kge/core#ReportedTrainingSettings">Reported Training Settings</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+  <li><a href="#https://w3id.org/ns4kge/id/scheme/kge-family" title="https://w3id.org/ns4kge/id/scheme/kge-family">KGE model families</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/scheme/ns-category" title="https://w3id.org/ns4kge/id/scheme/ns-category">Negative sampling categories</a></li>
+ </ul>
+ <div class="entity" id="https://w3id.org/ns4kge/id/scheme/kge-family">
+  <h3>KGE model families<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/scheme/kge-family</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#ConceptScheme">Concept Scheme</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"KGE model families"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/scheme/ns-category">
+  <h3>Negative sampling categories<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/scheme/ns-category</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#ConceptScheme">Concept Scheme</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Negative sampling categories"@en</span>
+   </dd>
+  </dl>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+</div>
+</div>
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>

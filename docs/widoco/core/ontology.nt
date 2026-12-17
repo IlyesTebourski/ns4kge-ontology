@@ -1,0 +1,537 @@
+<https://w3id.org/ns4kge/core> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://w3id.org/ns4kge/core> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/ns4kge/core/3.0.0> .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/bibliographicCitation> "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE Core Ontology, version 3.0.0 (2026). https://w3id.org/ns4kge/core" .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/created> "2026-05-06"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/creator> "Fatiha Sais" .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/creator> "Ilyes Tebourski" .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/creator> "Nicoleta Preda" .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/creator> "Pierre-Henri Paris" .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/description> "Domain-independent core of NS4KGE. It describes the experimental\nconfigurations reported in machine-learning articles: an article reports configurations,\neach configuration combines typed components (models, methods...) with a dataset, a task,\na metric, an evaluation setting and a numeric result. Training settings reported in the\narticle and the provenance of every extracted statement (PROV-O) are also covered.\nDomain modules (e.g. KGE) only specialise the extension points of this core:\nComponent, ComponentFamily, Dataset, hasComponent, proposesComponent,\nmentionsComponent and trainingParameter."@en .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/issued> "2026-12-17"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/modified> "2026-12-09"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/publisher> "Université Paris-Saclay, LISN, CNRS" .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/source> <https://github.com/IlyesTebourski/ns4kge-ontology> .
+<https://w3id.org/ns4kge/core> <http://purl.org/dc/terms/title> "NS4KGE Core Ontology"@en .
+<https://w3id.org/ns4kge/core> <http://purl.org/ontology/bibo/status> <http://purl.org/ontology/bibo/status/published> .
+<https://w3id.org/ns4kge/core> <http://purl.org/vocab/vann/preferredNamespacePrefix> "ns4kge" .
+<https://w3id.org/ns4kge/core> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/ns4kge/core#" .
+<https://w3id.org/ns4kge/core> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://github.com/IlyesTebourski/ns4kge-ontology> .
+<https://w3id.org/ns4kge/core> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/ns4kge/ontology/1.0.0> .
+<https://w3id.org/ns4kge/core> <http://www.w3.org/2002/07/owl#versionInfo> "3.0.0" .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/issued
+<http://purl.org/dc/terms/issued> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/publisher
+<http://purl.org/dc/terms/publisher> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/source
+<http://purl.org/dc/terms/source> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/ontology/bibo/status
+<http://purl.org/ontology/bibo/status> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#definition
+<http://www.w3.org/2004/02/skos/core#definition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/2004/02/skos/core#prefLabel
+<http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Datatypes
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2001/XMLSchema#date
+<http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/core#codeRepository
+<https://w3id.org/ns4kge/core#codeRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#codeRepository> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/core#codeRepository> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to the official repository of its code (e.g. a GitHub IRI), as stated by the authors. Repositories of baselines or libraries are excluded."@en .
+<https://w3id.org/ns4kge/core#codeRepository> <http://www.w3.org/2000/01/rdf-schema#label> "code repository"@en .
+# 
+# https://w3id.org/ns4kge/core#evaluatesComponent
+<https://w3id.org/ns4kge/core#evaluatesComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#evaluatesComponent> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/core#evaluatesComponent> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#Component> .
+<https://w3id.org/ns4kge/core#evaluatesComponent> <http://www.w3.org/2002/07/owl#propertyChainAxiom> _:genid2 .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid1 .
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#hasComponent> .
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#hasConfiguration> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+<https://w3id.org/ns4kge/core#evaluatesComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a component that appears in one of its configurations. Inferred by the property chain hasConfiguration o hasComponent; distinguishes components actually evaluated from components only mentioned."@en .
+<https://w3id.org/ns4kge/core#evaluatesComponent> <http://www.w3.org/2000/01/rdf-schema#label> "evaluates component"@en .
+# 
+# https://w3id.org/ns4kge/core#hasComponent
+<https://w3id.org/ns4kge/core#hasComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#hasComponent> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Configuration> .
+<https://w3id.org/ns4kge/core#hasComponent> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#Component> .
+<https://w3id.org/ns4kge/core#hasComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a configuration to a component it evaluates. Extension point: domain modules define typed sub-properties (e.g. hasKGEModel)."@en .
+<https://w3id.org/ns4kge/core#hasComponent> <http://www.w3.org/2000/01/rdf-schema#label> "has component"@en .
+# 
+# https://w3id.org/ns4kge/core#hasConfiguration
+<https://w3id.org/ns4kge/core#hasConfiguration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#hasConfiguration> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/core#hasConfiguration> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#Configuration> .
+<https://w3id.org/ns4kge/core#hasConfiguration> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a configuration it reports."@en .
+<https://w3id.org/ns4kge/core#hasConfiguration> <http://www.w3.org/2000/01/rdf-schema#label> "has configuration"@en .
+# 
+# https://w3id.org/ns4kge/core#hasDataset
+<https://w3id.org/ns4kge/core#hasDataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#hasDataset> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Configuration> .
+<https://w3id.org/ns4kge/core#hasDataset> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#Dataset> .
+<https://w3id.org/ns4kge/core#hasDataset> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a configuration to the dataset it is evaluated on."@en .
+<https://w3id.org/ns4kge/core#hasDataset> <http://www.w3.org/2000/01/rdf-schema#label> "has dataset"@en .
+# 
+# https://w3id.org/ns4kge/core#hasFamily
+<https://w3id.org/ns4kge/core#hasFamily> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#hasFamily> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Component> .
+<https://w3id.org/ns4kge/core#hasFamily> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#ComponentFamily> .
+<https://w3id.org/ns4kge/core#hasFamily> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a component to its family or category in a flat SKOS classification."@en .
+<https://w3id.org/ns4kge/core#hasFamily> <http://www.w3.org/2000/01/rdf-schema#label> "has family"@en .
+# 
+# https://w3id.org/ns4kge/core#hasLossFunction
+<https://w3id.org/ns4kge/core#hasLossFunction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#hasLossFunction> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/core#hasLossFunction> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#LossFunction> .
+<https://w3id.org/ns4kge/core#hasLossFunction> <http://www.w3.org/2000/01/rdf-schema#comment> "Links reported training settings to a loss function."@en .
+<https://w3id.org/ns4kge/core#hasLossFunction> <http://www.w3.org/2000/01/rdf-schema#label> "has loss function"@en .
+# 
+# https://w3id.org/ns4kge/core#hasMetric
+<https://w3id.org/ns4kge/core#hasMetric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#hasMetric> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Configuration> .
+<https://w3id.org/ns4kge/core#hasMetric> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#Metric> .
+<https://w3id.org/ns4kge/core#hasMetric> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a configuration to the metric of its result."@en .
+<https://w3id.org/ns4kge/core#hasMetric> <http://www.w3.org/2000/01/rdf-schema#label> "has metric"@en .
+# 
+# https://w3id.org/ns4kge/core#hasOptimizer
+<https://w3id.org/ns4kge/core#hasOptimizer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#hasOptimizer> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/core#hasOptimizer> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#Optimizer> .
+<https://w3id.org/ns4kge/core#hasOptimizer> <http://www.w3.org/2000/01/rdf-schema#comment> "Links reported training settings to an optimizer."@en .
+<https://w3id.org/ns4kge/core#hasOptimizer> <http://www.w3.org/2000/01/rdf-schema#label> "has optimizer"@en .
+# 
+# https://w3id.org/ns4kge/core#hasTask
+<https://w3id.org/ns4kge/core#hasTask> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#hasTask> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Configuration> .
+<https://w3id.org/ns4kge/core#hasTask> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#Task> .
+<https://w3id.org/ns4kge/core#hasTask> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a configuration to its evaluation task."@en .
+<https://w3id.org/ns4kge/core#hasTask> <http://www.w3.org/2000/01/rdf-schema#label> "has task"@en .
+# 
+# https://w3id.org/ns4kge/core#hasTrainingSettings
+<https://w3id.org/ns4kge/core#hasTrainingSettings> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#hasTrainingSettings> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/core#hasTrainingSettings> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/core#hasTrainingSettings> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to the training settings reported in it (one per extraction run, plus an optional aggregated version)."@en .
+<https://w3id.org/ns4kge/core#hasTrainingSettings> <http://www.w3.org/2000/01/rdf-schema#label> "has training settings"@en .
+# 
+# https://w3id.org/ns4kge/core#isVariantOf
+<https://w3id.org/ns4kge/core#isVariantOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#isVariantOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<https://w3id.org/ns4kge/core#isVariantOf> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Component> .
+<https://w3id.org/ns4kge/core#isVariantOf> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#Component> .
+<https://w3id.org/ns4kge/core#isVariantOf> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a component to the main component it is a variant, ablation or extension of. Both components must have the same type (checked by SHACL)."@en .
+<https://w3id.org/ns4kge/core#isVariantOf> <http://www.w3.org/2000/01/rdf-schema#label> "is variant of"@en .
+# 
+# https://w3id.org/ns4kge/core#mentionsComponent
+<https://w3id.org/ns4kge/core#mentionsComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#mentionsComponent> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/core#mentionsComponent> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#Component> .
+<https://w3id.org/ns4kge/core#mentionsComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a component it cites or compares against without proposing it. Extension point: domain modules define typed sub-properties."@en .
+<https://w3id.org/ns4kge/core#mentionsComponent> <http://www.w3.org/2000/01/rdf-schema#label> "mentions component"@en .
+# 
+# https://w3id.org/ns4kge/core#proposesComponent
+<https://w3id.org/ns4kge/core#proposesComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#proposesComponent> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/core#proposesComponent> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#Component> .
+<https://w3id.org/ns4kge/core#proposesComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a component it introduces as a contribution. Extension point: domain modules define typed sub-properties."@en .
+<https://w3id.org/ns4kge/core#proposesComponent> <http://www.w3.org/2000/01/rdf-schema#label> "proposes component"@en .
+# 
+# https://w3id.org/ns4kge/core#usesDataset
+<https://w3id.org/ns4kge/core#usesDataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ns4kge/core#usesDataset> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Article> .
+<https://w3id.org/ns4kge/core#usesDataset> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ns4kge/core#Dataset> .
+<https://w3id.org/ns4kge/core#usesDataset> <http://www.w3.org/2002/07/owl#propertyChainAxiom> _:genid4 .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid3 .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#hasDataset> .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#hasConfiguration> .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+<https://w3id.org/ns4kge/core#usesDataset> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an article to a dataset used in one of its configurations. Inferred by the property chain hasConfiguration o hasDataset."@en .
+<https://w3id.org/ns4kge/core#usesDataset> <http://www.w3.org/2000/01/rdf-schema#label> "uses dataset"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/core#batchSize
+<https://w3id.org/ns4kge/core#batchSize> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#batchSize> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#trainingParameter> .
+<https://w3id.org/ns4kge/core#batchSize> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/core#batchSize> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/ns4kge/core#batchSize> <http://www.w3.org/2000/01/rdf-schema#comment> "Training batch size reported in the article."@en .
+<https://w3id.org/ns4kge/core#batchSize> <http://www.w3.org/2000/01/rdf-schema#label> "batch size"@en .
+# 
+# https://w3id.org/ns4kge/core#epochs
+<https://w3id.org/ns4kge/core#epochs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#epochs> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#trainingParameter> .
+<https://w3id.org/ns4kge/core#epochs> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/core#epochs> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/ns4kge/core#epochs> <http://www.w3.org/2000/01/rdf-schema#comment> "Number of training epochs reported in the article."@en .
+<https://w3id.org/ns4kge/core#epochs> <http://www.w3.org/2000/01/rdf-schema#label> "epochs"@en .
+# 
+# https://w3id.org/ns4kge/core#hardware
+<https://w3id.org/ns4kge/core#hardware> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#hardware> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#trainingParameter> .
+<https://w3id.org/ns4kge/core#hardware> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/core#hardware> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/ns4kge/core#hardware> <http://www.w3.org/2000/01/rdf-schema#comment> "Hardware reported for the experiments, as a free-text description (e.g. 'NVIDIA V100')."@en .
+<https://w3id.org/ns4kge/core#hardware> <http://www.w3.org/2000/01/rdf-schema#label> "hardware"@en .
+# 
+# https://w3id.org/ns4kge/core#inputStream
+<https://w3id.org/ns4kge/core#inputStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#inputStream> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ExtractionRun> .
+<https://w3id.org/ns4kge/core#inputStream> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/ns4kge/core#inputStream> <http://www.w3.org/2000/01/rdf-schema#comment> "Part of the parsed article given to the extraction run: 'body' (text without tables) or 'tables'. Configurations come from the tables stream, mentions and training settings from the body stream."@en .
+<https://w3id.org/ns4kge/core#inputStream> <http://www.w3.org/2000/01/rdf-schema#label> "input stream"@en .
+# 
+# https://w3id.org/ns4kge/core#learningRate
+<https://w3id.org/ns4kge/core#learningRate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#learningRate> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/ns4kge/core#trainingParameter> .
+<https://w3id.org/ns4kge/core#learningRate> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/core#learningRate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<https://w3id.org/ns4kge/core#learningRate> <http://www.w3.org/2000/01/rdf-schema#comment> "Learning rate reported in the article."@en .
+<https://w3id.org/ns4kge/core#learningRate> <http://www.w3.org/2000/01/rdf-schema#label> "learning rate"@en .
+# 
+# https://w3id.org/ns4kge/core#maxTokens
+<https://w3id.org/ns4kge/core#maxTokens> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#maxTokens> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ExtractionRun> .
+<https://w3id.org/ns4kge/core#maxTokens> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/ns4kge/core#maxTokens> <http://www.w3.org/2000/01/rdf-schema#comment> "Maximum number of output tokens of the LLM call."@en .
+<https://w3id.org/ns4kge/core#maxTokens> <http://www.w3.org/2000/01/rdf-schema#label> "max tokens"@en .
+# 
+# https://w3id.org/ns4kge/core#modelId
+<https://w3id.org/ns4kge/core#modelId> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#modelId> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#LLMAgent> .
+<https://w3id.org/ns4kge/core#modelId> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/ns4kge/core#modelId> <http://www.w3.org/2000/01/rdf-schema#comment> "Exact model identifier returned by the LLM provider (dated snapshot, not an alias)."@en .
+<https://w3id.org/ns4kge/core#modelId> <http://www.w3.org/2000/01/rdf-schema#label> "model identifier"@en .
+# 
+# https://w3id.org/ns4kge/core#parser
+<https://w3id.org/ns4kge/core#parser> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#parser> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ParsedDocument> .
+<https://w3id.org/ns4kge/core#parser> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/ns4kge/core#parser> <http://www.w3.org/2000/01/rdf-schema#comment> "Name and version of the PDF parser that produced the document."@en .
+<https://w3id.org/ns4kge/core#parser> <http://www.w3.org/2000/01/rdf-schema#label> "parser"@en .
+# 
+# https://w3id.org/ns4kge/core#pipelineVersion
+<https://w3id.org/ns4kge/core#pipelineVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#pipelineVersion> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ExtractionRun> .
+<https://w3id.org/ns4kge/core#pipelineVersion> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/ns4kge/core#pipelineVersion> <http://www.w3.org/2000/01/rdf-schema#comment> "Commit hash of the extraction pipeline used by an extraction run."@en .
+<https://w3id.org/ns4kge/core#pipelineVersion> <http://www.w3.org/2000/01/rdf-schema#label> "pipeline version"@en .
+# 
+# https://w3id.org/ns4kge/core#promptVersion
+<https://w3id.org/ns4kge/core#promptVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#promptVersion> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ExtractionRun> .
+<https://w3id.org/ns4kge/core#promptVersion> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/ns4kge/core#promptVersion> <http://www.w3.org/2000/01/rdf-schema#comment> "Version tag of the prompt used by an extraction run."@en .
+<https://w3id.org/ns4kge/core#promptVersion> <http://www.w3.org/2000/01/rdf-schema#label> "prompt version"@en .
+# 
+# https://w3id.org/ns4kge/core#result
+<https://w3id.org/ns4kge/core#result> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#result> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Configuration> .
+<https://w3id.org/ns4kge/core#result> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<https://w3id.org/ns4kge/core#result> <http://www.w3.org/2000/01/rdf-schema#comment> "Numeric result of a configuration. Bounded metrics (MRR, Hits@k, accuracy...) are stored as proportions in [0,1]; unbounded metrics (MR) as reported."@en .
+<https://w3id.org/ns4kge/core#result> <http://www.w3.org/2000/01/rdf-schema#label> "result"@en .
+# 
+# https://w3id.org/ns4kge/core#sourceTable
+<https://w3id.org/ns4kge/core#sourceTable> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#sourceTable> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#Configuration> .
+<https://w3id.org/ns4kge/core#sourceTable> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/ns4kge/core#sourceTable> <http://www.w3.org/2000/01/rdf-schema#comment> "Label of the table the configuration was extracted from (e.g. 'Table 3'). Several values are possible when several extraction runs agree on a configuration."@en .
+<https://w3id.org/ns4kge/core#sourceTable> <http://www.w3.org/2000/01/rdf-schema#label> "source table"@en .
+# 
+# https://w3id.org/ns4kge/core#temperature
+<https://w3id.org/ns4kge/core#temperature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#temperature> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ExtractionRun> .
+<https://w3id.org/ns4kge/core#temperature> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<https://w3id.org/ns4kge/core#temperature> <http://www.w3.org/2000/01/rdf-schema#comment> "Sampling temperature of the LLM call."@en .
+<https://w3id.org/ns4kge/core#temperature> <http://www.w3.org/2000/01/rdf-schema#label> "temperature"@en .
+# 
+# https://w3id.org/ns4kge/core#trainingParameter
+<https://w3id.org/ns4kge/core#trainingParameter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#trainingParameter> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+<https://w3id.org/ns4kge/core#trainingParameter> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2000/01/rdf-schema#Literal> .
+<https://w3id.org/ns4kge/core#trainingParameter> <http://www.w3.org/2000/01/rdf-schema#comment> "Hook property: every training parameter, in the core and in domain modules, is a sub-property of it, so that all extracted parameters can be queried generically."@en .
+<https://w3id.org/ns4kge/core#trainingParameter> <http://www.w3.org/2000/01/rdf-schema#label> "training parameter"@en .
+# 
+# https://w3id.org/ns4kge/core#validationMethod
+<https://w3id.org/ns4kge/core#validationMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ns4kge/core#validationMethod> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ns4kge/core#ValidationActivity> .
+<https://w3id.org/ns4kge/core#validationMethod> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/ns4kge/core#validationMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "Method of a validation activity: 'deterministic', 'llm-judge' or 'manual-adjudication'."@en .
+<https://w3id.org/ns4kge/core#validationMethod> <http://www.w3.org/2000/01/rdf-schema#label> "validation method"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/ontology/bibo/AcademicArticle
+<http://purl.org/ontology/bibo/AcademicArticle> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.w3.org/2004/02/skos/core#Collection
+<http://www.w3.org/2004/02/skos/core#Collection> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.w3.org/2004/02/skos/core#Concept
+<http://www.w3.org/2004/02/skos/core#Concept> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.w3.org/2004/02/skos/core#ConceptScheme
+<http://www.w3.org/2004/02/skos/core#ConceptScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.w3.org/ns/dcat#Dataset
+<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.w3.org/ns/prov#Activity
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.w3.org/ns/prov#Entity
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.w3.org/ns/prov#SoftwareAgent
+<http://www.w3.org/ns/prov#SoftwareAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# https://w3id.org/ns4kge/core#Article
+<https://w3id.org/ns4kge/core#Article> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#Article> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/ontology/bibo/AcademicArticle> .
+<https://w3id.org/ns4kge/core#Article> <http://www.w3.org/2000/01/rdf-schema#comment> "Scientific article whose reported experiments are described in the knowledge graph. Bibliographic metadata is kept minimal (title, year, DOI); authors, venues and citations are reached through the DOI and the OpenAlex link."@en .
+<https://w3id.org/ns4kge/core#Article> <http://www.w3.org/2000/01/rdf-schema#label> "Article"@en .
+# 
+# https://w3id.org/ns4kge/core#Component
+<https://w3id.org/ns4kge/core#Component> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#Component> <http://www.w3.org/2000/01/rdf-schema#comment> "Abstract building block of an experimental configuration (e.g. a model or a method). Domain modules define its subclasses; the class of a component gives its role in a configuration."@en .
+<https://w3id.org/ns4kge/core#Component> <http://www.w3.org/2000/01/rdf-schema#label> "Component"@en .
+# 
+# https://w3id.org/ns4kge/core#ComponentFamily
+<https://w3id.org/ns4kge/core#ComponentFamily> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#ComponentFamily> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://w3id.org/ns4kge/core#ComponentFamily> <http://www.w3.org/2000/01/rdf-schema#comment> "Flat classification of components (e.g. a family of models, a category of methods), modelled as SKOS concepts. Domain modules define its subclasses and their concept schemes."@en .
+<https://w3id.org/ns4kge/core#ComponentFamily> <http://www.w3.org/2000/01/rdf-schema#label> "Component family"@en .
+# 
+# https://w3id.org/ns4kge/core#Configuration
+<https://w3id.org/ns4kge/core#Configuration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#Configuration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<https://w3id.org/ns4kge/core#Configuration> <http://www.w3.org/2000/01/rdf-schema#comment> "One reported experimental result: a set of components evaluated on a dataset, for a task, with a metric, under an evaluation setting, together with the numeric result. Follows the W3C n-ary relation pattern (one row of a results table = one configuration)."@en .
+<https://w3id.org/ns4kge/core#Configuration> <http://www.w3.org/2000/01/rdf-schema#label> "Configuration"@en .
+# 
+# https://w3id.org/ns4kge/core#Dataset
+<https://w3id.org/ns4kge/core#Dataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#Dataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/dcat#Dataset> .
+<https://w3id.org/ns4kge/core#Dataset> <http://www.w3.org/2000/01/rdf-schema#comment> "Benchmark dataset on which a configuration is evaluated. Derived benchmarks (e.g. a filtered version) point to their source with prov:wasDerivedFrom."@en .
+<https://w3id.org/ns4kge/core#Dataset> <http://www.w3.org/2000/01/rdf-schema#label> "Dataset"@en .
+# 
+# https://w3id.org/ns4kge/core#ExtractionRun
+<https://w3id.org/ns4kge/core#ExtractionRun> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#ExtractionRun> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/ns4kge/core#ExtractionRun> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/ns4kge/core#ValidationActivity> .
+<https://w3id.org/ns4kge/core#ExtractionRun> <http://www.w3.org/2000/01/rdf-schema#comment> "One call of the extraction pipeline on one parsed article, for one input stream (body text or tables) and one LLM. Carries the call parameters needed to reproduce it."@en .
+<https://w3id.org/ns4kge/core#ExtractionRun> <http://www.w3.org/2000/01/rdf-schema#label> "Extraction run"@en .
+# 
+# https://w3id.org/ns4kge/core#LLMAgent
+<https://w3id.org/ns4kge/core#LLMAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#LLMAgent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#SoftwareAgent> .
+<https://w3id.org/ns4kge/core#LLMAgent> <http://www.w3.org/2000/01/rdf-schema#comment> "Large language model used for extraction or as a judge, identified by its exact model identifier."@en .
+<https://w3id.org/ns4kge/core#LLMAgent> <http://www.w3.org/2000/01/rdf-schema#label> "LLM agent"@en .
+# 
+# https://w3id.org/ns4kge/core#LossFunction
+<https://w3id.org/ns4kge/core#LossFunction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#LossFunction> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://w3id.org/ns4kge/core#LossFunction> <http://www.w3.org/2000/01/rdf-schema#comment> "Loss function reported in the training settings."@en .
+<https://w3id.org/ns4kge/core#LossFunction> <http://www.w3.org/2000/01/rdf-schema#label> "Loss function"@en .
+# 
+# https://w3id.org/ns4kge/core#Metric
+<https://w3id.org/ns4kge/core#Metric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#Metric> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://w3id.org/ns4kge/core#Metric> <http://www.w3.org/2000/01/rdf-schema#comment> "Evaluation metric of a reported result (e.g. MRR, Hits@10)."@en .
+<https://w3id.org/ns4kge/core#Metric> <http://www.w3.org/2000/01/rdf-schema#label> "Metric"@en .
+# 
+# https://w3id.org/ns4kge/core#Optimizer
+<https://w3id.org/ns4kge/core#Optimizer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#Optimizer> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://w3id.org/ns4kge/core#Optimizer> <http://www.w3.org/2000/01/rdf-schema#comment> "Optimization algorithm reported in the training settings."@en .
+<https://w3id.org/ns4kge/core#Optimizer> <http://www.w3.org/2000/01/rdf-schema#label> "Optimizer"@en .
+# 
+# https://w3id.org/ns4kge/core#ParsedDocument
+<https://w3id.org/ns4kge/core#ParsedDocument> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#ParsedDocument> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<https://w3id.org/ns4kge/core#ParsedDocument> <http://www.w3.org/2000/01/rdf-schema#comment> "Markdown version of an article produced by a PDF parser; the input of extraction runs."@en .
+<https://w3id.org/ns4kge/core#ParsedDocument> <http://www.w3.org/2000/01/rdf-schema#label> "Parsed document"@en .
+# 
+# https://w3id.org/ns4kge/core#ReportedTrainingSettings
+<https://w3id.org/ns4kge/core#ReportedTrainingSettings> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#ReportedTrainingSettings> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<https://w3id.org/ns4kge/core#ReportedTrainingSettings> <http://www.w3.org/2000/01/rdf-schema#comment> "Training parameters reported in an article, as found by one extraction run. They are attached to the article, not to individual configurations, because articles rarely state which values apply to which result. Values are stored as reported, possibly several per parameter."@en .
+<https://w3id.org/ns4kge/core#ReportedTrainingSettings> <http://www.w3.org/2000/01/rdf-schema#label> "Reported training settings"@en .
+# 
+# https://w3id.org/ns4kge/core#Task
+<https://w3id.org/ns4kge/core#Task> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#Task> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://w3id.org/ns4kge/core#Task> <http://www.w3.org/2000/01/rdf-schema#comment> "Evaluation task of a configuration (e.g. link prediction)."@en .
+<https://w3id.org/ns4kge/core#Task> <http://www.w3.org/2000/01/rdf-schema#label> "Task"@en .
+# 
+# https://w3id.org/ns4kge/core#ValidationActivity
+<https://w3id.org/ns4kge/core#ValidationActivity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ns4kge/core#ValidationActivity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/ns4kge/core#ValidationActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "Validation step that corrected or invalidated extracted statements (deterministic checks, LLM judge or manual adjudication). A corrected configuration is generated by a validation activity and points to its raw version with prov:wasRevisionOf."@en .
+<https://w3id.org/ns4kge/core#ValidationActivity> <http://www.w3.org/2000/01/rdf-schema#label> "Validation activity"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Individuals
+# #
+# #################################################################
+# 
+# 
+# https://w3id.org/ns4kge/id/collection/bounded-metric
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Collection> .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#definition> "Metrics whose values lie in [0,1] (or [0,100] when reported as percentages). Results of these metrics are stored as proportions; results of other metrics (e.g. MR) are stored as reported. Domain vocabularies add the members."@en .
+<https://w3id.org/ns4kge/id/collection/bounded-metric> <http://www.w3.org/2004/02/skos/core#prefLabel> "Bounded metrics"@en .
+# 
+# https://w3id.org/ns4kge/id/scheme/loss-function
+<https://w3id.org/ns4kge/id/scheme/loss-function> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/scheme/loss-function> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+<https://w3id.org/ns4kge/id/scheme/loss-function> <http://www.w3.org/2004/02/skos/core#prefLabel> "Loss functions"@en .
+# 
+# https://w3id.org/ns4kge/id/scheme/metric
+<https://w3id.org/ns4kge/id/scheme/metric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/scheme/metric> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+<https://w3id.org/ns4kge/id/scheme/metric> <http://www.w3.org/2004/02/skos/core#prefLabel> "Metrics"@en .
+# 
+# https://w3id.org/ns4kge/id/scheme/optimizer
+<https://w3id.org/ns4kge/id/scheme/optimizer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/scheme/optimizer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+<https://w3id.org/ns4kge/id/scheme/optimizer> <http://www.w3.org/2004/02/skos/core#prefLabel> "Optimizers"@en .
+# 
+# https://w3id.org/ns4kge/id/scheme/task
+<https://w3id.org/ns4kge/id/scheme/task> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/ns4kge/id/scheme/task> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+<https://w3id.org/ns4kge/id/scheme/task> <http://www.w3.org/2004/02/skos/core#prefLabel> "Tasks"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    General axioms
+# #
+# #################################################################
+# 
+# 
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
+_:genid5 <http://www.w3.org/2002/07/owl#members> _:genid12 .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid11 .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid10 .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid9 .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid8 .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid7 .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid6 .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#ReportedTrainingSettings> .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#ParsedDocument> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#Dataset> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#Configuration> .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#Component> .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#Article> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2004/02/skos/core#Concept> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+# 
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
+_:genid13 <http://www.w3.org/2002/07/owl#members> _:genid18 .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid17 .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid16 .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid15 .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid14 .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#Task> .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#Optimizer> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#Metric> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#LossFunction> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/ns4kge/core#ComponentFamily> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

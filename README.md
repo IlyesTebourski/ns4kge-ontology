@@ -15,6 +15,8 @@ The V2 release used by the ISWC 2026 poster is tag `v1.0.1` (DOI [10.5281/zenodo
 - `shapes/ns4kge-core-shapes.ttl`, `shapes/ns4kge-kge-shapes.ttl`, `shapes/ns4kge-gnn-shapes.ttl` — SHACL constraints (hand-written).
 - `examples/minimal_instance.ttl` — synthetic instance with provenance; not derived from any paper.
 - `scripts/check.py` — parses all modules and SHACL-validates instance files (`--gnn` for GNN data, with the core and GNN shapes).
+- `docs/widoco/` — HTML documentation of each module generated with WIDOCO 1.4.26 (classes, properties,
+  WebVOWL diagram, serialisations); entry page `docs/widoco/index.html`.
 - `docs/ontology_design.md` — design rationale and V2 → V3 changes.
 - `docs/competency_questions.md`, `docs/methodology.md`.
 

@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>NS4KGE KGE vocabularies</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ns4kge/kge-vocab","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ns4kge/kge-vocab","name":"NS4KGE KGE vocabularies", "headline":"Document describing the ontology https://w3id.org/ns4kge/kge-vocab", "datePublished":"Thu Dec 17 07:50:24 CET 2026", "version":"3.0.0", "license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.14.0/+esm';mermaid.initialize({startOnLoad:false});window.mermaid=mermaid;</script> 
+    <script> 
+function scrollToHash() {
+  var h = location.hash;
+  if (!h || h.length < 2) return;
+  var id;
+  try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView();
+}
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+  if (typeof window.mermaid !== 'undefined') { window.mermaid.run({ querySelector: 'pre code.language-mermaid' }); }
+  loadTOC();
+  scrollToHash();
+  if (document.readyState === 'complete') { setTimeout(scrollToHash, 300); }
+  else { window.addEventListener('load', function(){ setTimeout(scrollToHash, 300); }); }
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>NS4KGE KGE vocabularies</h1>
+
+
+<dl>
+<dt>This version:</dt>
+<dd><a href="https://w3id.org/ns4kge/kge-vocab/3.0.0">https://w3id.org/ns4kge/kge-vocab/3.0.0</a></dd>
+<dt>Latest version:</dt>
+<dd><a href="https://w3id.org/ns4kge/kge-vocab">https://w3id.org/ns4kge/kge-vocab</a></dd>
+<dt>Revision:</dt>
+<dd>3.0.0</dd>
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd> NS4KGE KGE vocabularies. Revision: 3.0.0. Retrieved from: https://w3id.org/ns4kge/kge-vocab/3.0.0</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>Ontology Specification Draft</span>
+</div>
+</div><div id="toc"></div>  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">NS4KGE KGE vocabularies: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Named Individuals</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/accuracy" title="https://w3id.org/ns4kge/id/metric/accuracy">Accuracy</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/ns-category/adversarial"
+         title="https://w3id.org/ns4kge/id/ns-category/adversarial">Adversarial NS</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/amr" title="https://w3id.org/ns4kge/id/metric/amr">AMR</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/ap" title="https://w3id.org/ns4kge/id/metric/ap">AP</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/auc" title="https://w3id.org/ns4kge/id/metric/auc">AUC</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/auc-pr" title="https://w3id.org/ns4kge/id/metric/auc-pr">AUC-PR</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/cr-1" title="https://w3id.org/ns4kge/id/metric/cr-1">CR@1</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/kge-family/deep-learning"
+         title="https://w3id.org/ns4kge/id/kge-family/deep-learning">Deep learning models</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/ns-category/dynamic" title="https://w3id.org/ns4kge/id/ns-category/dynamic">Dynamic NS</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/task/entity-alignment" title="https://w3id.org/ns4kge/id/task/entity-alignment">Entity Alignment</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/f1" title="https://w3id.org/ns4kge/id/metric/f1">F1</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/dataset/fb15k" title="https://w3id.org/ns4kge/id/dataset/fb15k">FB15k</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/dataset/fb15k-237" title="https://w3id.org/ns4kge/id/dataset/fb15k-237">FB15k-237</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/kge-family/geometric" title="https://w3id.org/ns4kge/id/kge-family/geometric">Geometric models</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/hits-1" title="https://w3id.org/ns4kge/id/metric/hits-1">Hits@1</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/hits-10" title="https://w3id.org/ns4kge/id/metric/hits-10">Hits@10</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/hits-3" title="https://w3id.org/ns4kge/id/metric/hits-3">Hits@3</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/task/inductive-link-prediction"
+         title="https://w3id.org/ns4kge/id/task/inductive-link-prediction">Inductive Link Prediction</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/task/inductive-relation-prediction"
+         title="https://w3id.org/ns4kge/id/task/inductive-relation-prediction">Inductive Relation Prediction</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/kge-family/language-model-based"
+         title="https://w3id.org/ns4kge/id/kge-family/language-model-based">Language-model-based models</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/task/link-prediction" title="https://w3id.org/ns4kge/id/task/link-prediction">Link Prediction</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/macro-f1" title="https://w3id.org/ns4kge/id/metric/macro-f1">Macro-F1</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/map" title="https://w3id.org/ns4kge/id/metric/map">MAP</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/map-100" title="https://w3id.org/ns4kge/id/metric/map-100">MAP@100</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/med" title="https://w3id.org/ns4kge/id/metric/med">MED</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/micro-f1" title="https://w3id.org/ns4kge/id/metric/micro-f1">Micro-F1</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/ns-category/mix-up" title="https://w3id.org/ns4kge/id/ns-category/mix-up">Mix-up NS</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/mq" title="https://w3id.org/ns4kge/id/metric/mq">MQ</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/mr" title="https://w3id.org/ns4kge/id/metric/mr">MR</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/mrr" title="https://w3id.org/ns4kge/id/metric/mrr">MRR</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/ndcg-5" title="https://w3id.org/ns4kge/id/metric/ndcg-5">NDCG@5</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/ns-category/non-sampling"
+         title="https://w3id.org/ns4kge/id/ns-category/non-sampling">Non-sampling</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/precision" title="https://w3id.org/ns4kge/id/metric/precision">Precision</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/recall" title="https://w3id.org/ns4kge/id/metric/recall">Recall</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/task/relation-prediction"
+         title="https://w3id.org/ns4kge/id/task/relation-prediction">Relation Prediction</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/kge-family/rule-based" title="https://w3id.org/ns4kge/id/kge-family/rule-based">Rule- and path-based models</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/ns-category/self-adversarial"
+         title="https://w3id.org/ns4kge/id/ns-category/self-adversarial">Self-Adversarial NS</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/sem-10" title="https://w3id.org/ns4kge/id/metric/sem-10">Sem@10</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/metric/specificity" title="https://w3id.org/ns4kge/id/metric/specificity">Specificity</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/ns-category/static" title="https://w3id.org/ns4kge/id/ns-category/static">Static NS</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/kge-family/tensor-decomposition"
+         title="https://w3id.org/ns4kge/id/kge-family/tensor-decomposition">Tensor decomposition models</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/ns-category/text-based"
+         title="https://w3id.org/ns4kge/id/ns-category/text-based">Text-based NS</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/task/triple-classification"
+         title="https://w3id.org/ns4kge/id/task/triple-classification">Triple Classification</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/dataset/wn18" title="https://w3id.org/ns4kge/id/dataset/wn18">WN18</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/dataset/wn18rr" title="https://w3id.org/ns4kge/id/dataset/wn18rr">WN18RR</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/id/dataset/yago3-10" title="https://w3id.org/ns4kge/id/dataset/yago3-10">YAGO3-10</a>
+   </li>
+</ul>
+<iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">NS4KGE KGE vocabularies: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">Tasks, metrics, NS categories, KGE families and reference KG benchmarks used by the NS4KGE KGE module.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for NS4KGE KGE vocabularies classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by NS4KGE KGE vocabularies.
+<div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+  <li><a href="#https://w3id.org/ns4kge/id/metric/accuracy" title="https://w3id.org/ns4kge/id/metric/accuracy">Accuracy</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/ns-category/adversarial" title="https://w3id.org/ns4kge/id/ns-category/adversarial">Adversarial NS</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/amr" title="https://w3id.org/ns4kge/id/metric/amr">AMR</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/ap" title="https://w3id.org/ns4kge/id/metric/ap">AP</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/auc" title="https://w3id.org/ns4kge/id/metric/auc">AUC</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/auc-pr" title="https://w3id.org/ns4kge/id/metric/auc-pr">AUC-PR</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/cr-1" title="https://w3id.org/ns4kge/id/metric/cr-1">CR@1</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/kge-family/deep-learning" title="https://w3id.org/ns4kge/id/kge-family/deep-learning">Deep learning models</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/ns-category/dynamic" title="https://w3id.org/ns4kge/id/ns-category/dynamic">Dynamic NS</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/task/entity-alignment" title="https://w3id.org/ns4kge/id/task/entity-alignment">Entity Alignment</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/f1" title="https://w3id.org/ns4kge/id/metric/f1">F1</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/dataset/fb15k" title="https://w3id.org/ns4kge/id/dataset/fb15k">FB15k</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/dataset/fb15k-237" title="https://w3id.org/ns4kge/id/dataset/fb15k-237">FB15k-237</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/kge-family/geometric" title="https://w3id.org/ns4kge/id/kge-family/geometric">Geometric models</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/hits-1" title="https://w3id.org/ns4kge/id/metric/hits-1">Hits@1</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/hits-10" title="https://w3id.org/ns4kge/id/metric/hits-10">Hits@10</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/hits-3" title="https://w3id.org/ns4kge/id/metric/hits-3">Hits@3</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/task/inductive-link-prediction" title="https://w3id.org/ns4kge/id/task/inductive-link-prediction">Inductive Link Prediction</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/task/inductive-relation-prediction" title="https://w3id.org/ns4kge/id/task/inductive-relation-prediction">Inductive Relation Prediction</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/kge-family/language-model-based" title="https://w3id.org/ns4kge/id/kge-family/language-model-based">Language-model-based models</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/task/link-prediction" title="https://w3id.org/ns4kge/id/task/link-prediction">Link Prediction</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/macro-f1" title="https://w3id.org/ns4kge/id/metric/macro-f1">Macro-F1</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/map" title="https://w3id.org/ns4kge/id/metric/map">MAP</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/map-100" title="https://w3id.org/ns4kge/id/metric/map-100">MAP@100</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/med" title="https://w3id.org/ns4kge/id/metric/med">MED</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/micro-f1" title="https://w3id.org/ns4kge/id/metric/micro-f1">Micro-F1</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/ns-category/mix-up" title="https://w3id.org/ns4kge/id/ns-category/mix-up">Mix-up NS</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/mq" title="https://w3id.org/ns4kge/id/metric/mq">MQ</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/mr" title="https://w3id.org/ns4kge/id/metric/mr">MR</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/mrr" title="https://w3id.org/ns4kge/id/metric/mrr">MRR</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/ndcg-5" title="https://w3id.org/ns4kge/id/metric/ndcg-5">NDCG@5</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/ns-category/non-sampling" title="https://w3id.org/ns4kge/id/ns-category/non-sampling">Non-sampling</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/precision" title="https://w3id.org/ns4kge/id/metric/precision">Precision</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/recall" title="https://w3id.org/ns4kge/id/metric/recall">Recall</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/task/relation-prediction" title="https://w3id.org/ns4kge/id/task/relation-prediction">Relation Prediction</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/kge-family/rule-based" title="https://w3id.org/ns4kge/id/kge-family/rule-based">Rule- and path-based models</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/ns-category/self-adversarial" title="https://w3id.org/ns4kge/id/ns-category/self-adversarial">Self-Adversarial NS</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/sem-10" title="https://w3id.org/ns4kge/id/metric/sem-10">Sem@10</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/metric/specificity" title="https://w3id.org/ns4kge/id/metric/specificity">Specificity</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/ns-category/static" title="https://w3id.org/ns4kge/id/ns-category/static">Static NS</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/kge-family/tensor-decomposition" title="https://w3id.org/ns4kge/id/kge-family/tensor-decomposition">Tensor decomposition models</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/ns-category/text-based" title="https://w3id.org/ns4kge/id/ns-category/text-based">Text-based NS</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/task/triple-classification" title="https://w3id.org/ns4kge/id/task/triple-classification">Triple Classification</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/dataset/wn18" title="https://w3id.org/ns4kge/id/dataset/wn18">WN18</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/dataset/wn18rr" title="https://w3id.org/ns4kge/id/dataset/wn18rr">WN18RR</a></li>
+  <li><a href="#https://w3id.org/ns4kge/id/dataset/yago3-10" title="https://w3id.org/ns4kge/id/dataset/yago3-10">YAGO3-10</a></li>
+ </ul>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/accuracy">
+  <h3>Accuracy<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/accuracy</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Acc</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Acc"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Accuracy"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/ns-category/adversarial">
+  <h3>Adversarial NS<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/ns-category/adversarial</p>
+  <div class="comment">
+   <span class="markdown">Negatives produced by a separately trained generator (GAN-style).</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#NSCategory" target="_blank" title="https://w3id.org/ns4kge/kge#NSCategory">N S Category</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Negatives produced by a separately trained generator (GAN-style)."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Adversarial NS"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/amr">
+  <h3>AMR<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/amr</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Adjusted Mean Rank</dd>
+  </dl>
+  <dl>
+   <dt>scope note</dt>
+   <dd>Mean rank divided by its expected value under random scoring; lower is better; stored as reported.</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Adjusted Mean Rank"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"AMR"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#scopeNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#scopeNote">scope Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Mean rank divided by its expected value under random scoring; lower is better; stored as reported."@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/ap">
+  <h3>AP<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/ap</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Average Precision</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Average Precision"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"AP"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/auc">
+  <h3>AUC<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/auc</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>AUC-ROC</dd>
+   <dd>AUROC</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"AUC-ROC"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"AUROC"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"AUC"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/auc-pr">
+  <h3>AUC-PR<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/auc-pr</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>AUC PR</dd>
+   <dd>AUPR</dd>
+   <dd>Area Under the Precision-Recall Curve</dd>
+   <dd>PR-AUC</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"AUC PR"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"AUPR"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Area Under the Precision-Recall Curve"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"PR-AUC"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"AUC-PR"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/cr-1">
+  <h3>CR@1<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/cr-1</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"CR@1"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/kge-family/deep-learning">
+  <h3>Deep learning models<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/kge-family/deep-learning</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Neural network models</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#KGEFamily" target="_blank" title="https://w3id.org/ns4kge/kge#KGEFamily">K G E Family</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Neural network models"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#example" target="_blank" title="http://www.w3.org/2004/02/skos/core#example">example</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"ConvE, ConvKB, CapsE, R-GCN, CompGCN"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/kge-family" target="_blank" title="https://w3id.org/ns4kge/id/scheme/kge-family">kge family</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Deep learning models"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/kge-family" target="_blank" title="https://w3id.org/ns4kge/id/scheme/kge-family">kge family</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/ns-category/dynamic">
+  <h3>Dynamic NS<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/ns-category/dynamic</p>
+  <div class="comment">
+   <span class="markdown">Negatives selected with a distribution that evolves during training.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#NSCategory" target="_blank" title="https://w3id.org/ns4kge/kge#NSCategory">N S Category</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Negatives selected with a distribution that evolves during training."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Dynamic NS"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/task/entity-alignment">
+  <h3>Entity Alignment<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/task/entity-alignment</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Task" target="_blank" title="https://w3id.org/ns4kge/core#Task">Task</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/task" target="_blank" title="https://w3id.org/ns4kge/id/scheme/task">task</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Entity Alignment"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/f1">
+  <h3>F1<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/f1</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>F1 score</dd>
+   <dd>F1-score</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"F1 score"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"F1-score"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"F1"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/dataset/fb15k">
+  <h3>FB15k<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/dataset/fb15k</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#KGDataset" target="_blank" title="https://w3id.org/ns4kge/kge#KGDataset">K G Dataset</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/dataset/fb15k-237">
+  <h3>FB15k-237<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/dataset/fb15k-237</p>
+  <div class="comment">
+   <span class="markdown">FB15k with inverse-relation test leakage removed.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#KGDataset" target="_blank" title="https://w3id.org/ns4kge/kge#KGDataset">K G Dataset</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#wasDerivedFrom" target="_blank" title="http://www.w3.org/ns/prov#wasDerivedFrom">was Derived From</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#https://w3id.org/ns4kge/id/dataset/fb15k" title="https://w3id.org/ns4kge/id/dataset/fb15k">FB15k</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/kge-family/geometric">
+  <h3>Geometric models<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/kge-family/geometric</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Translational distance models</dd>
+   <dd>Translational models</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#KGEFamily" target="_blank" title="https://w3id.org/ns4kge/kge#KGEFamily">K G E Family</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Translational distance models"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Translational models"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#example" target="_blank" title="http://www.w3.org/2004/02/skos/core#example">example</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"TransE, TransH, TransR, RotatE"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/kge-family" target="_blank" title="https://w3id.org/ns4kge/id/scheme/kge-family">kge family</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Geometric models"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/kge-family" target="_blank" title="https://w3id.org/ns4kge/id/scheme/kge-family">kge family</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/hits-1">
+  <h3>Hits@1<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/hits-1</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>H@1</dd>
+   <dd>Hit@1</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"H@1"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Hit@1"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Hits@1"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/hits-10">
+  <h3>Hits@10<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/hits-10</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>H@10</dd>
+   <dd>Hit@10</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"H@10"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Hit@10"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Hits@10"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/hits-3">
+  <h3>Hits@3<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/hits-3</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>H@3</dd>
+   <dd>Hit@3</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"H@3"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Hit@3"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Hits@3"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/task/inductive-link-prediction">
+  <h3>Inductive Link Prediction<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/task/inductive-link-prediction</p>
+  <div class="comment">
+   <span class="markdown">Link prediction where the test set contains entities unseen during training.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Task" target="_blank" title="https://w3id.org/ns4kge/core#Task">Task</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#broader" target="_blank" title="http://www.w3.org/2004/02/skos/core#broader">broader</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#https://w3id.org/ns4kge/id/task/link-prediction" title="https://w3id.org/ns4kge/id/task/link-prediction">Link Prediction</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Link prediction where the test set contains entities unseen during training."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/task" target="_blank" title="https://w3id.org/ns4kge/id/scheme/task">task</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Inductive Link Prediction"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/task/inductive-relation-prediction">
+  <h3>Inductive Relation Prediction<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/task/inductive-relation-prediction</p>
+  <div class="comment">
+   <span class="markdown">Relation prediction where the test set contains entities unseen during training.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Task" target="_blank" title="https://w3id.org/ns4kge/core#Task">Task</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#broader" target="_blank" title="http://www.w3.org/2004/02/skos/core#broader">broader</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#https://w3id.org/ns4kge/id/task/relation-prediction" title="https://w3id.org/ns4kge/id/task/relation-prediction">Relation Prediction</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Relation prediction where the test set contains entities unseen during training."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/task" target="_blank" title="https://w3id.org/ns4kge/id/scheme/task">task</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Inductive Relation Prediction"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/kge-family/language-model-based">
+  <h3>Language-model-based models<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/kge-family/language-model-based</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Text-based models</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#KGEFamily" target="_blank" title="https://w3id.org/ns4kge/kge#KGEFamily">K G E Family</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Text-based models"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#example" target="_blank" title="http://www.w3.org/2004/02/skos/core#example">example</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"KG-BERT, SimKGC"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/kge-family" target="_blank" title="https://w3id.org/ns4kge/id/scheme/kge-family">kge family</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Language-model-based models"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/kge-family" target="_blank" title="https://w3id.org/ns4kge/id/scheme/kge-family">kge family</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/task/link-prediction">
+  <h3>Link Prediction<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/task/link-prediction</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Entity Prediction</dd>
+   <dd>Knowledge Graph Completion</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Task" target="_blank" title="https://w3id.org/ns4kge/core#Task">Task</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Entity Prediction"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Knowledge Graph Completion"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/task" target="_blank" title="https://w3id.org/ns4kge/id/scheme/task">task</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Link Prediction"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/macro-f1">
+  <h3>Macro-F1<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/macro-f1</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Macro F1</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Macro F1"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Macro-F1"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/map">
+  <h3>MAP<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/map</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Mean Average Precision</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Mean Average Precision"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"MAP"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/map-100">
+  <h3>MAP@100<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/map-100</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"MAP@100"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/med">
+  <h3>MED<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/med</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>MedR</dd>
+   <dd>Median Rank</dd>
+  </dl>
+  <dl>
+   <dt>scope note</dt>
+   <dd>Unbounded, lower is better; stored as reported.</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"MedR"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Median Rank"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"MED"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#scopeNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#scopeNote">scope Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Unbounded, lower is better; stored as reported."@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/micro-f1">
+  <h3>Micro-F1<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/micro-f1</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Micro F1</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Micro F1"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Micro-F1"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/ns-category/mix-up">
+  <h3>Mix-up NS<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/ns-category/mix-up</p>
+  <div class="comment">
+   <span class="markdown">Negatives synthesised by interpolating embeddings of existing negatives or positives.</span>
+  </div>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Mixing NS</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#NSCategory" target="_blank" title="https://w3id.org/ns4kge/kge#NSCategory">N S Category</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Mixing NS"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Negatives synthesised by interpolating embeddings of existing negatives or positives."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Mix-up NS"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/mq">
+  <h3>MQ<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/mq</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Mean Quantile</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Mean Quantile"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"MQ"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/mr">
+  <h3>MR<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/mr</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>FMR</dd>
+   <dd>Filtered MR</dd>
+   <dd>Mean Rank</dd>
+  </dl>
+  <dl>
+   <dt>scope note</dt>
+   <dd>Unbounded, lower is better; stored as reported.</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"FMR"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Filtered MR"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Mean Rank"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"MR"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#scopeNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#scopeNote">scope Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Unbounded, lower is better; stored as reported."@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/mrr">
+  <h3>MRR<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/mrr</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>FMRR</dd>
+   <dd>Filtered MRR</dd>
+   <dd>Mean Reciprocal Rank</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"FMRR"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Filtered MRR"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Mean Reciprocal Rank"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"MRR"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/ndcg-5">
+  <h3>NDCG@5<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/ndcg-5</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"NDCG@5"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/ns-category/non-sampling">
+  <h3>Non-sampling<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/ns-category/non-sampling</p>
+  <div class="comment">
+   <span class="markdown">Training without sampled negatives: all corrupted triples are scored (1-N scoring, KvsAll) or the loss needs no negatives.</span>
+  </div>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Sampling-free training</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#NSCategory" target="_blank" title="https://w3id.org/ns4kge/kge#NSCategory">N S Category</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Sampling-free training"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Training without sampled negatives: all corrupted triples are scored (1-N scoring, KvsAll) or the loss needs no negatives."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Non-sampling"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/precision">
+  <h3>Precision<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/precision</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Precision"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/recall">
+  <h3>Recall<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/recall</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Recall"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/task/relation-prediction">
+  <h3>Relation Prediction<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/task/relation-prediction</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Task" target="_blank" title="https://w3id.org/ns4kge/core#Task">Task</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/task" target="_blank" title="https://w3id.org/ns4kge/id/scheme/task">task</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Relation Prediction"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/kge-family/rule-based">
+  <h3>Rule- and path-based models<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/kge-family/rule-based</p>
+  <div class="comment">
+   <span class="markdown">Link prediction by learned logical rules or by reasoning over relation paths (rule mining, differentiable rule learning, reinforcement-learning path search), compared with embedding models in result tables.</span>
+  </div>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Path-based reasoning</dd>
+   <dd>Rule-based models</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#KGEFamily" target="_blank" title="https://w3id.org/ns4kge/kge#KGEFamily">K G E Family</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Path-based reasoning"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Rule-based models"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Link prediction by learned logical rules or by reasoning over relation paths (rule mining, differentiable rule learning, reinforcement-learning path search), compared with embedding models in result tables."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#example" target="_blank" title="http://www.w3.org/2004/02/skos/core#example">example</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"AnyBURL, Neural LP, MINERVA"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/kge-family" target="_blank" title="https://w3id.org/ns4kge/id/scheme/kge-family">kge family</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Rule- and path-based models"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/kge-family" target="_blank" title="https://w3id.org/ns4kge/id/scheme/kge-family">kge family</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/ns-category/self-adversarial">
+  <h3>Self-Adversarial NS<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/ns-category/self-adversarial</p>
+  <div class="comment">
+   <span class="markdown">Negatives weighted or selected using the scores of the model being trained, without a separate generator.</span>
+  </div>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Self Adversarial NS</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#NSCategory" target="_blank" title="https://w3id.org/ns4kge/kge#NSCategory">N S Category</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Self Adversarial NS"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Negatives weighted or selected using the scores of the model being trained, without a separate generator."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Self-Adversarial NS"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/sem-10">
+  <h3>Sem@10<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/sem-10</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>S@10</dd>
+  </dl>
+  <dl>
+   <dt>scope note</dt>
+   <dd>Share of the top-10 predictions that respect the domain and range of the relation.</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"S@10"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Sem@10"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#scopeNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#scopeNote">scope Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Share of the top-10 predictions that respect the domain and range of the relation."@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/metric/specificity">
+  <h3>Specificity<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/metric/specificity</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Spe</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Metric" target="_blank" title="https://w3id.org/ns4kge/core#Metric">Metric</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Spe"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/metric" target="_blank" title="https://w3id.org/ns4kge/id/scheme/metric">metric</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Specificity"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/ns-category/static">
+  <h3>Static NS<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/ns-category/static</p>
+  <div class="comment">
+   <span class="markdown">Negatives drawn from a fixed distribution that does not change during training.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#NSCategory" target="_blank" title="https://w3id.org/ns4kge/kge#NSCategory">N S Category</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Negatives drawn from a fixed distribution that does not change during training."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Static NS"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/kge-family/tensor-decomposition">
+  <h3>Tensor decomposition models<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/kge-family/tensor-decomposition</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Bilinear models</dd>
+   <dd>Semantic matching models</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#KGEFamily" target="_blank" title="https://w3id.org/ns4kge/kge#KGEFamily">K G E Family</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Bilinear models"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Semantic matching models"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#example" target="_blank" title="http://www.w3.org/2004/02/skos/core#example">example</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"RESCAL, DistMult, ComplEx, TuckER"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/kge-family" target="_blank" title="https://w3id.org/ns4kge/id/scheme/kge-family">kge family</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Tensor decomposition models"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/kge-family" target="_blank" title="https://w3id.org/ns4kge/id/scheme/kge-family">kge family</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/ns-category/text-based">
+  <h3>Text-based NS<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/ns-category/text-based</p>
+  <div class="comment">
+   <span class="markdown">Negatives generated or selected using textual information or language models.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#NSCategory" target="_blank" title="https://w3id.org/ns4kge/kge#NSCategory">N S Category</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Negatives generated or selected using textual information or language models."@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Text-based NS"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/ns-category" target="_blank" title="https://w3id.org/ns4kge/id/scheme/ns-category">ns category</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/task/triple-classification">
+  <h3>Triple Classification<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/task/triple-classification</p>
+  <dl>
+   <dt>Alternative label</dt>
+   <dd>Triplet Classification</dd>
+   <dd>Triplets Classification</dd>
+  </dl>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/core#Task" target="_blank" title="https://w3id.org/ns4kge/core#Task">Task</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Triplet Classification"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Triplets Classification"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/ns4kge/id/scheme/task" target="_blank" title="https://w3id.org/ns4kge/id/scheme/task">task</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Triple Classification"@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/dataset/wn18">
+  <h3>WN18<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/dataset/wn18</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#KGDataset" target="_blank" title="https://w3id.org/ns4kge/kge#KGDataset">K G Dataset</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/dataset/wn18rr">
+  <h3>WN18RR<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/dataset/wn18rr</p>
+  <div class="comment">
+   <span class="markdown">WN18 with inverse-relation test leakage removed.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#KGDataset" target="_blank" title="https://w3id.org/ns4kge/kge#KGDataset">K G Dataset</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#wasDerivedFrom" target="_blank" title="http://www.w3.org/ns/prov#wasDerivedFrom">was Derived From</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#https://w3id.org/ns4kge/id/dataset/wn18" title="https://w3id.org/ns4kge/id/dataset/wn18">WN18</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/id/dataset/yago3-10">
+  <h3>YAGO3-10<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/id/dataset/yago3-10</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="https://w3id.org/ns4kge/kge#KGDataset" target="_blank" title="https://w3id.org/ns4kge/kge#KGDataset">K G Dataset</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+<sup class="type-ep" title="External Properties">ep</sup>: External Properties
+</div>
+</div>
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>

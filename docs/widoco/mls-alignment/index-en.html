@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>NS4KGE alignment with ML-Schema</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ns4kge/mls-alignment#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ns4kge/mls-alignment#","name":"NS4KGE alignment with ML-Schema", "headline":"Document describing the ontology https://w3id.org/ns4kge/mls-alignment#", "datePublished":"2026-12-17", "version":"3.0.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Fatiha Sais"},{"@type":"Person","name":"Ilyes Tebourski"},{"@type":"Person","name":"Nicoleta Preda"},{"@type":"Person","name":"Pierre-Henri Paris"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.14.0/+esm';mermaid.initialize({startOnLoad:false});window.mermaid=mermaid;</script> 
+    <script> 
+function scrollToHash() {
+  var h = location.hash;
+  if (!h || h.length < 2) return;
+  var id;
+  try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView();
+}
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+  if (typeof window.mermaid !== 'undefined') { window.mermaid.run({ querySelector: 'pre code.language-mermaid' }); }
+  loadTOC();
+  scrollToHash();
+  if (document.readyState === 'complete') { setTimeout(scrollToHash, 300); }
+  else { window.addEventListener('load', function(){ setTimeout(scrollToHash, 300); }); }
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>NS4KGE alignment with ML-Schema</h1>
+<h2>Release: 2026-12-15</h2>
+
+
+<dl>
+<dt>This version:</dt>
+<dd><a href="https://w3id.org/ns4kge/mls-alignment/3.0.0">https://w3id.org/ns4kge/mls-alignment/3.0.0</a></dd>
+<dt>Latest version:</dt>
+<dd><a href="https://w3id.org/ns4kge/mls-alignment#">https://w3id.org/ns4kge/mls-alignment#</a></dd>
+<dt>Revision:</dt>
+<dd>3.0.0</dd>
+<dt>Issued on:</dt>
+<dd>2026-12-17</dd>
+<dt>Authors:</dt>
+<dd>Fatiha Sais</dd><dd>Ilyes Tebourski</dd><dd>Nicoleta Preda</dd><dd>Pierre-Henri Paris</dd>
+
+<dt>Publisher:</dt>
+<dd>Université Paris-Saclay, LISN, CNRS</dd>
+<dt>Imported Ontologies:</dt>
+<dd><a href="http://www.w3.org/ns/mls#">mls#</a></dd>
+
+<dt>Source:</dt>
+<dd><a href="https://github.com/IlyesTebourski/ns4kge-ontology">https://github.com/IlyesTebourski/ns4kge-ontology</a></dd>
+
+<dt>See also:</dt>
+<dd><a href="https://github.com/IlyesTebourski/ns4kge-ontology">https://github.com/IlyesTebourski/ns4kge-ontology</a></dd><dd><a href="https://ml-schema.github.io/documentation/ML%20Schema.html">https://ml-schema.github.io/documentation/ML%20Schema.html</a></dd>
+
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE alignment with ML-Schema, version 3.0.0 (2026). https://w3id.org/ns4kge/mls-alignment</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>published</span>
+</div>
+</div><div id="toc"></div>  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">NS4KGE alignment with ML-Schema: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#https://w3id.org/ns4kge/core#Configuration" title="https://w3id.org/ns4kge/core#Configuration">
+         <span>Configuration</span>
+      </a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/core#Dataset" title="https://w3id.org/ns4kge/core#Dataset">
+         <span>Dataset</span>
+      </a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/kge#KGEModel" title="https://w3id.org/ns4kge/kge#KGEModel">
+         <span>K G E Model</span>
+      </a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/core#Metric" title="https://w3id.org/ns4kge/core#Metric">
+         <span>Metric</span>
+      </a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/kge#NSMethod" title="https://w3id.org/ns4kge/kge#NSMethod">
+         <span>N S Method</span>
+      </a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/ns4kge/core#Optimizer" title="https://w3id.org/ns4kge/core#Optimizer">
+         <span>Optimizer</span>
+      </a>
+   </li>
+</ul>
+<h4>Object Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#https://w3id.org/ns4kge/core#hasMetric" title="https://w3id.org/ns4kge/core#hasMetric">
+         <span>has Metric</span>
+      </a>
+   </li>
+</ul>
+<h4>Data Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#https://w3id.org/ns4kge/core#result" title="https://w3id.org/ns4kge/core#result">
+         <span>result</span>
+      </a>
+   </li>
+</ul>
+<iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">NS4KGE alignment with ML-Schema: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">Subclass and subproperty axioms from NS4KGE (core and KGE module)
+to ML-Schema. A configuration is an mls:ModelEvaluation: the value of an evaluation
+measure (its metric) obtained by a model, as reported in an article.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for NS4KGE alignment with ML-Schema classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by NS4KGE alignment with ML-Schema.
+<div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#https://w3id.org/ns4kge/core#Configuration" title="https://w3id.org/ns4kge/core#Configuration"> <span>Configuration</span> </a></li>
+  <li><a href="#https://w3id.org/ns4kge/core#Dataset" title="https://w3id.org/ns4kge/core#Dataset"> <span>Dataset</span> </a></li>
+  <li><a href="#https://w3id.org/ns4kge/kge#KGEModel" title="https://w3id.org/ns4kge/kge#KGEModel"> <span>K G E Model</span> </a></li>
+  <li><a href="#https://w3id.org/ns4kge/core#Metric" title="https://w3id.org/ns4kge/core#Metric"> <span>Metric</span> </a></li>
+  <li><a href="#https://w3id.org/ns4kge/kge#NSMethod" title="https://w3id.org/ns4kge/kge#NSMethod"> <span>N S Method</span> </a></li>
+  <li><a href="#https://w3id.org/ns4kge/core#Optimizer" title="https://w3id.org/ns4kge/core#Optimizer"> <span>Optimizer</span> </a></li>
+ </ul>
+ <div class="entity" id="https://w3id.org/ns4kge/core#Configuration">
+  <h3>Configuration<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#Configuration</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/mls#ModelEvaluation" target="_blank" title="http://www.w3.org/ns/mls#ModelEvaluation">Model Evaluation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/core#Dataset">
+  <h3>Dataset<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#Dataset</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/mls#Dataset" target="_blank" title="http://www.w3.org/ns/mls#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/kge#KGEModel">
+  <h3>K G E Model<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#KGEModel</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/mls#Algorithm" target="_blank" title="http://www.w3.org/ns/mls#Algorithm">Algorithm</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/core#Metric">
+  <h3>Metric<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#Metric</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/mls#EvaluationMeasure" target="_blank" title="http://www.w3.org/ns/mls#EvaluationMeasure">Evaluation Measure</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/kge#NSMethod">
+  <h3>N S Method<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/kge#NSMethod</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/mls#Algorithm" target="_blank" title="http://www.w3.org/ns/mls#Algorithm">Algorithm</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/ns4kge/core#Optimizer">
+  <h3>Optimizer<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#Optimizer</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/mls#Algorithm" target="_blank" title="http://www.w3.org/ns/mls#Algorithm">Algorithm</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#https://w3id.org/ns4kge/core#hasMetric" title="https://w3id.org/ns4kge/core#hasMetric"> <span>has Metric</span> </a></li>
+ </ul>
+ <div class="entity" id="https://w3id.org/ns4kge/core#hasMetric">
+  <h3>has Metric<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#hasMetric</p>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/mls#specifiedBy" target="_blank" title="http://www.w3.org/ns/mls#specifiedBy">specified By</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#https://w3id.org/ns4kge/core#result" title="https://w3id.org/ns4kge/core#result"> <span>result</span> </a></li>
+ </ul>
+ <div class="entity" id="https://w3id.org/ns4kge/core#result">
+  <h3>result<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ns4kge/core#result</p>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/mls#hasValue" target="_blank" title="http://www.w3.org/ns/mls#hasValue">has Value</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+</div>
+</div>
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>
