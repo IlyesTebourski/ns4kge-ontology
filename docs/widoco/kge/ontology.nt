@@ -14,6 +14,7 @@
 <https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/publisher> "Université Paris-Saclay, LISN, CNRS" .
 <https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/source> <https://github.com/IlyesTebourski/ns4kge-ontology> .
 <https://w3id.org/ns4kge/kge> <http://purl.org/dc/terms/title> "NS4KGE KGE Module"@en .
+<https://w3id.org/ns4kge/kge> <http://purl.org/ontology/bibo/doi> "10.5281/zenodo.25319185" .
 <https://w3id.org/ns4kge/kge> <http://purl.org/ontology/bibo/status> <http://purl.org/ontology/bibo/status/published> .
 <https://w3id.org/ns4kge/kge> <http://purl.org/vocab/vann/preferredNamespacePrefix> "ns4kge-kge" .
 <https://w3id.org/ns4kge/kge> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/ns4kge/kge#" .
@@ -57,6 +58,9 @@
 # 
 # http://purl.org/dc/terms/title
 <http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/ontology/bibo/doi
+<http://purl.org/ontology/bibo/doi> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
 # 
 # http://purl.org/ontology/bibo/status
 <http://purl.org/ontology/bibo/status> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .

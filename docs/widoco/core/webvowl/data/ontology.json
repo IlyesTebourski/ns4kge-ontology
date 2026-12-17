@@ -41,17 +41,17 @@
       }, {
         "identifier" : "creator",
         "language" : "undefined",
-        "value" : "Pierre-Henri Paris",
-        "type" : "label"
-      }, {
-        "identifier" : "creator",
-        "language" : "undefined",
         "value" : "Ilyes Tebourski",
         "type" : "label"
       }, {
         "identifier" : "creator",
         "language" : "undefined",
         "value" : "Fatiha Sais",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Pierre-Henri Paris",
         "type" : "label"
       } ],
       "created" : [ {
@@ -60,17 +60,17 @@
         "value" : "2026-05-06",
         "type" : "label"
       } ],
-      "source" : [ {
-        "identifier" : "source",
-        "language" : "undefined",
-        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
-        "type" : "iri"
-      } ],
       "versionInfo" : [ {
         "identifier" : "versionInfo",
         "language" : "undefined",
         "value" : "3.0.0",
         "type" : "label"
+      } ],
+      "source" : [ {
+        "identifier" : "source",
+        "language" : "undefined",
+        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
+        "type" : "iri"
       } ],
       "title" : [ {
         "identifier" : "title",
@@ -96,22 +96,16 @@
         "value" : "ns4kge",
         "type" : "label"
       } ],
-      "modified" : [ {
-        "identifier" : "modified",
-        "language" : "undefined",
-        "value" : "2026-12-09",
-        "type" : "label"
-      } ],
       "publisher" : [ {
         "identifier" : "publisher",
         "language" : "undefined",
         "value" : "Université Paris-Saclay, LISN, CNRS",
         "type" : "label"
       } ],
-      "bibliographicCitation" : [ {
-        "identifier" : "bibliographicCitation",
+      "modified" : [ {
+        "identifier" : "modified",
         "language" : "undefined",
-        "value" : "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE Core Ontology, version 3.0.0 (2026). https://w3id.org/ns4kge/core",
+        "value" : "2026-12-09",
         "type" : "label"
       } ],
       "preferredNamespaceUri" : [ {
@@ -120,10 +114,22 @@
         "value" : "https://w3id.org/ns4kge/core#",
         "type" : "label"
       } ],
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
+        "language" : "undefined",
+        "value" : "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE Core Ontology, version 3.0.0 (2026). https://w3id.org/ns4kge/core",
+        "type" : "label"
+      } ],
       "issued" : [ {
         "identifier" : "issued",
         "language" : "undefined",
         "value" : "2026-12-17",
+        "type" : "label"
+      } ],
+      "doi" : [ {
+        "identifier" : "doi",
+        "language" : "undefined",
+        "value" : "10.5281/zenodo.25319185",
         "type" : "label"
       } ],
       "status" : [ {
@@ -157,7 +163,7 @@
     "id" : "6",
     "type" : "owl:Class"
   }, {
-    "id" : "50",
+    "id" : "52",
     "type" : "owl:Class"
   }, {
     "id" : "9",
@@ -178,10 +184,10 @@
     "id" : "7",
     "type" : "rdfs:Datatype"
   }, {
-    "id" : "52",
+    "id" : "51",
     "type" : "rdfs:Datatype"
   }, {
-    "id" : "38",
+    "id" : "41",
     "type" : "rdfs:Datatype"
   }, {
     "id" : "67",
@@ -199,7 +205,7 @@
     "id" : "30",
     "type" : "owl:Class"
   }, {
-    "id" : "40",
+    "id" : "38",
     "type" : "owl:Class"
   }, {
     "id" : "19",
@@ -223,7 +229,7 @@
     "id" : "70",
     "type" : "rdfs:Datatype"
   }, {
-    "id" : "41",
+    "id" : "39",
     "type" : "rdfs:Datatype"
   }, {
     "id" : "14",
@@ -232,7 +238,7 @@
     "id" : "20",
     "type" : "owl:Class"
   }, {
-    "id" : "83",
+    "id" : "84",
     "type" : "owl:Class"
   }, {
     "id" : "3",
@@ -336,9 +342,9 @@
     "label" : {
       "IRI-based" : "SoftwareAgent"
     },
-    "subClasses" : [ "40" ],
+    "subClasses" : [ "38" ],
     "attributes" : [ "external" ],
-    "id" : "50"
+    "id" : "52"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#ValidationActivity",
     "baseIri" : "https://w3id.org/ns4kge/core",
@@ -391,14 +397,14 @@
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "52",
+    "id" : "51",
     "label" : {
       "IRI-based" : "decimal"
     }
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#integer",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "38",
+    "id" : "41",
     "label" : {
       "IRI-based" : "integer"
     }
@@ -489,8 +495,8 @@
     "comment" : {
       "en" : "Large language model used for extraction or as a judge, identified by its exact model identifier."
     },
-    "id" : "40",
-    "superClasses" : [ "50" ]
+    "id" : "38",
+    "superClasses" : [ "52" ]
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#integer",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
@@ -543,7 +549,7 @@
   }, {
     "iri" : "http://www.w3.org/2001/XMLSchema#string",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
-    "id" : "41",
+    "id" : "39",
     "label" : {
       "IRI-based" : "string"
     }
@@ -638,7 +644,7 @@
       }
     } ],
     "attributes" : [ "external" ],
-    "id" : "83"
+    "id" : "84"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#Optimizer",
     "baseIri" : "https://w3id.org/ns4kge/core",
@@ -756,7 +762,7 @@
     "id" : "37",
     "type" : "owl:datatypeProperty"
   }, {
-    "id" : "39",
+    "id" : "40",
     "type" : "owl:datatypeProperty"
   }, {
     "id" : "42",
@@ -783,7 +789,7 @@
     "id" : "49",
     "type" : "owl:disjointWith"
   }, {
-    "id" : "51",
+    "id" : "50",
     "type" : "owl:datatypeProperty"
   }, {
     "id" : "53",
@@ -840,7 +846,7 @@
     "id" : "82",
     "type" : "rdfs:SubClassOf"
   }, {
-    "id" : "84",
+    "id" : "83",
     "type" : "owl:datatypeProperty"
   }, {
     "id" : "85",
@@ -853,10 +859,10 @@
     "type" : "owl:objectProperty"
   }, {
     "id" : "88",
-    "type" : "owl:objectProperty"
+    "type" : "owl:datatypeProperty"
   }, {
     "id" : "89",
-    "type" : "owl:datatypeProperty"
+    "type" : "owl:objectProperty"
   }, {
     "id" : "90",
     "type" : "owl:objectProperty"
@@ -930,7 +936,7 @@
   "propertyAttribute" : [ {
     "range" : "4",
     "domain" : "3",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "2"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#inputStream",
@@ -991,7 +997,7 @@
   }, {
     "range" : "4",
     "domain" : "14",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "21"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#hasFamily",
@@ -1010,22 +1016,22 @@
   }, {
     "range" : "3",
     "domain" : "14",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "24"
   }, {
     "range" : "15",
     "domain" : "14",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "25"
   }, {
     "range" : "4",
     "domain" : "16",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "26"
   }, {
     "range" : "4",
     "domain" : "15",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "27"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#usesDataset",
@@ -1044,32 +1050,46 @@
   }, {
     "range" : "3",
     "domain" : "15",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "31"
   }, {
     "range" : "16",
     "domain" : "15",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "32"
   }, {
     "range" : "20",
     "domain" : "0",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "33"
   }, {
     "range" : "16",
     "domain" : "3",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "34"
   }, {
     "range" : "16",
     "domain" : "14",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "35"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#modelId",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "39",
+    "label" : {
+      "IRI-based" : "modelId",
+      "en" : "model identifier"
+    },
+    "domain" : "38",
+    "comment" : {
+      "en" : "Exact model identifier returned by the LLM provider (dated snapshot, not an alias)."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "37"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#epochs",
     "baseIri" : "https://w3id.org/ns4kge/core",
-    "range" : "38",
+    "range" : "41",
     "label" : {
       "IRI-based" : "epochs",
       "en" : "epochs"
@@ -1079,65 +1099,51 @@
       "en" : "Number of training epochs reported in the article."
     },
     "attributes" : [ "datatype" ],
-    "id" : "37"
-  }, {
-    "iri" : "https://w3id.org/ns4kge/core#modelId",
-    "baseIri" : "https://w3id.org/ns4kge/core",
-    "range" : "41",
-    "label" : {
-      "IRI-based" : "modelId",
-      "en" : "model identifier"
-    },
-    "domain" : "40",
-    "comment" : {
-      "en" : "Exact model identifier returned by the LLM provider (dated snapshot, not an alias)."
-    },
-    "attributes" : [ "datatype" ],
-    "id" : "39"
+    "id" : "40"
   }, {
     "range" : "20",
     "domain" : "30",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "42"
   }, {
     "range" : "11",
     "domain" : "0",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "43"
   }, {
     "range" : "0",
     "domain" : "30",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "44"
   }, {
     "range" : "23",
     "domain" : "0",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "45"
   }, {
     "range" : "23",
     "domain" : "20",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "46"
   }, {
     "range" : "20",
     "domain" : "11",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "47"
   }, {
     "range" : "11",
     "domain" : "30",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "48"
   }, {
     "range" : "29",
     "domain" : "0",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "49"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#learningRate",
     "baseIri" : "https://w3id.org/ns4kge/core",
-    "range" : "52",
+    "range" : "51",
     "label" : {
       "IRI-based" : "learningRate",
       "en" : "learning rate"
@@ -1147,31 +1153,31 @@
       "en" : "Learning rate reported in the article."
     },
     "attributes" : [ "datatype" ],
-    "id" : "51"
+    "id" : "50"
   }, {
     "range" : "23",
     "domain" : "30",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "53"
   }, {
     "range" : "23",
     "domain" : "11",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "54"
   }, {
     "range" : "13",
     "domain" : "4",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "55"
   }, {
     "range" : "13",
     "domain" : "15",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "56"
   }, {
     "range" : "13",
     "domain" : "14",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "57"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#validationMethod",
@@ -1188,20 +1194,6 @@
     "attributes" : [ "datatype" ],
     "id" : "58"
   }, {
-    "iri" : "https://w3id.org/ns4kge/core#hasLossFunction",
-    "baseIri" : "https://w3id.org/ns4kge/core",
-    "range" : "15",
-    "label" : {
-      "IRI-based" : "hasLossFunction",
-      "en" : "has loss function"
-    },
-    "domain" : "0",
-    "comment" : {
-      "en" : "Links reported training settings to a loss function."
-    },
-    "attributes" : [ "object" ],
-    "id" : "60"
-  }, {
     "iri" : "https://w3id.org/ns4kge/core#hasDataset",
     "baseIri" : "https://w3id.org/ns4kge/core",
     "range" : "30",
@@ -1214,16 +1206,30 @@
       "en" : "Links a configuration to the dataset it is evaluated on."
     },
     "attributes" : [ "object" ],
+    "id" : "60"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasLossFunction",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "15",
+    "label" : {
+      "IRI-based" : "hasLossFunction",
+      "en" : "has loss function"
+    },
+    "domain" : "0",
+    "comment" : {
+      "en" : "Links reported training settings to a loss function."
+    },
+    "attributes" : [ "object" ],
     "id" : "61"
   }, {
     "range" : "8",
     "domain" : "6",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "64"
   }, {
     "range" : "8",
     "domain" : "9",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "65"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#temperature",
@@ -1284,7 +1290,7 @@
   }, {
     "range" : "6",
     "domain" : "9",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "79"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#batchSize",
@@ -1317,7 +1323,7 @@
   }, {
     "range" : "71",
     "domain" : "30",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "82"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#result",
@@ -1332,7 +1338,7 @@
       "en" : "Numeric result of a configuration. Bounded metrics (MRR, Hits@k, accuracy...) are stored as proportions in [0,1]; unbounded metrics (MR) as reported."
     },
     "attributes" : [ "datatype" ],
-    "id" : "84"
+    "id" : "83"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#promptVersion",
     "baseIri" : "https://w3id.org/ns4kge/core",
@@ -1376,20 +1382,6 @@
     "attributes" : [ "object" ],
     "id" : "87"
   }, {
-    "iri" : "https://w3id.org/ns4kge/core#hasTask",
-    "baseIri" : "https://w3id.org/ns4kge/core",
-    "range" : "4",
-    "label" : {
-      "IRI-based" : "hasTask",
-      "en" : "has task"
-    },
-    "domain" : "11",
-    "comment" : {
-      "en" : "Links a configuration to its evaluation task."
-    },
-    "attributes" : [ "object" ],
-    "id" : "88"
-  }, {
     "iri" : "https://w3id.org/ns4kge/core#parser",
     "baseIri" : "https://w3id.org/ns4kge/core",
     "range" : "76",
@@ -1402,6 +1394,20 @@
       "en" : "Name and version of the PDF parser that produced the document."
     },
     "attributes" : [ "datatype" ],
+    "id" : "88"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/core#hasTask",
+    "baseIri" : "https://w3id.org/ns4kge/core",
+    "range" : "4",
+    "label" : {
+      "IRI-based" : "hasTask",
+      "en" : "has task"
+    },
+    "domain" : "11",
+    "comment" : {
+      "en" : "Links a configuration to its evaluation task."
+    },
+    "attributes" : [ "object" ],
     "id" : "89"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#hasConfiguration",
@@ -1420,12 +1426,12 @@
   }, {
     "range" : "36",
     "domain" : "29",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "91"
   }, {
     "range" : "1",
     "domain" : "20",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "92"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#hasComponent",
@@ -1442,19 +1448,19 @@
     "attributes" : [ "object" ],
     "id" : "93"
   }, {
-    "range" : "50",
-    "domain" : "40",
-    "attributes" : [ "anonymous", "object" ],
+    "range" : "52",
+    "domain" : "38",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "94"
   }, {
     "range" : "13",
     "domain" : "16",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "95"
   }, {
     "range" : "13",
     "domain" : "3",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "96"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#proposesComponent",
@@ -1473,22 +1479,22 @@
   }, {
     "range" : "1",
     "domain" : "11",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "98"
   }, {
     "range" : "1",
     "domain" : "0",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "99"
   }, {
     "range" : "13",
     "domain" : "11",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "100"
   }, {
     "range" : "13",
     "domain" : "30",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "101"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#pipelineVersion",
@@ -1507,22 +1513,22 @@
   }, {
     "range" : "20",
     "domain" : "13",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "103"
   }, {
     "range" : "13",
     "domain" : "0",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "104"
   }, {
     "range" : "23",
     "domain" : "29",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "105"
   }, {
     "range" : "29",
     "domain" : "11",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "106"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#hardware",
@@ -1541,12 +1547,12 @@
   }, {
     "range" : "29",
     "domain" : "30",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "108"
   }, {
     "range" : "20",
     "domain" : "29",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "109"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#trainingParameter",
@@ -1565,12 +1571,12 @@
   }, {
     "range" : "13",
     "domain" : "29",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "111"
   }, {
     "range" : "23",
     "domain" : "13",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "112"
   } ]
 }

@@ -35,6 +35,7 @@ mentionsComponent and trainingParameter."""@en ;
     dcterms:publisher "Université Paris-Saclay, LISN, CNRS" ;
     dcterms:source <https://github.com/IlyesTebourski/ns4kge-ontology> ;
     bibo:status <http://purl.org/ontology/bibo/status/published> ;
+    bibo:doi "10.5281/zenodo.25319185" ;
     dcterms:bibliographicCitation "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE Core Ontology, version 3.0.0 (2026). https://w3id.org/ns4kge/core" ;
     owl:versionIRI <https://w3id.org/ns4kge/core/3.0.0> ;
     owl:versionInfo "3.0.0" ;

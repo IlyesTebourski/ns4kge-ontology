@@ -1,9 +1,10 @@
 cff-version: 1.2.0
-# TODO(release): add the Zenodo DOI of 3.0.0 and ORCIDs.
+# TODO: add ORCIDs.
 message: "If you use this ontology in scientific work, please cite the associated NO-FaCTS paper and this artifact release."
 title: "NS4KGE Ontology"
 version: "3.0.0"
 date-released: 2026-12-17
+doi: 10.5281/zenodo.25319185
 authors:
   - given-names: "Ilyes"
     family-names: "Tebourski"

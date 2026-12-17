@@ -32,6 +32,7 @@ mentionsComponent and trainingParameter.</terms:description>
         <terms:publisher>Université Paris-Saclay, LISN, CNRS</terms:publisher>
         <terms:source rdf:resource="https://github.com/IlyesTebourski/ns4kge-ontology"/>
         <terms:title xml:lang="en">NS4KGE Core Ontology</terms:title>
+        <bibo:doi>10.5281/zenodo.25319185</bibo:doi>
         <bibo:status rdf:resource="http://purl.org/ontology/bibo/status/published"/>
         <vann:preferredNamespacePrefix>ns4kge</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/ns4kge/core#</vann:preferredNamespaceUri>
@@ -121,6 +122,13 @@ mentionsComponent and trainingParameter.</terms:description>
 
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- http://purl.org/ontology/bibo/doi -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/ontology/bibo/doi"/>
     
 
 

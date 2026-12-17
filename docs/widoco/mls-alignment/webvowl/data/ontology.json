@@ -35,7 +35,7 @@
       }, {
         "identifier" : "creator",
         "language" : "undefined",
-        "value" : "Ilyes Tebourski",
+        "value" : "Nicoleta Preda",
         "type" : "label"
       }, {
         "identifier" : "creator",
@@ -45,7 +45,7 @@
       }, {
         "identifier" : "creator",
         "language" : "undefined",
-        "value" : "Nicoleta Preda",
+        "value" : "Ilyes Tebourski",
         "type" : "label"
       } ],
       "created" : [ {
@@ -75,12 +75,12 @@
       "seeAlso" : [ {
         "identifier" : "seeAlso",
         "language" : "undefined",
-        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
+        "value" : "https://ml-schema.github.io/documentation/ML%20Schema.html",
         "type" : "iri"
       }, {
         "identifier" : "seeAlso",
         "language" : "undefined",
-        "value" : "https://ml-schema.github.io/documentation/ML%20Schema.html",
+        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
         "type" : "iri"
       } ],
       "license" : [ {
@@ -124,6 +124,12 @@
         "language" : "undefined",
         "value" : "http://purl.org/ontology/bibo/status/published",
         "type" : "iri"
+      } ],
+      "doi" : [ {
+        "identifier" : "doi",
+        "language" : "undefined",
+        "value" : "10.5281/zenodo.25319185",
+        "type" : "label"
       } ]
     }
   },
@@ -222,7 +228,7 @@
     "id" : "28",
     "type" : "owl:Class"
   }, {
-    "id" : "91",
+    "id" : "90",
     "type" : "rdfs:Literal"
   }, {
     "id" : "11",
@@ -641,7 +647,7 @@
   }, {
     "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
     "baseIri" : "http://www.w3.org/2000/01/rdf-schema",
-    "id" : "91",
+    "id" : "90",
     "label" : {
       "IRI-based" : "Literal",
       "undefined" : "Literal"
@@ -841,7 +847,7 @@
     "id" : "89",
     "type" : "owl:someValuesFrom"
   }, {
-    "id" : "90",
+    "id" : "91",
     "type" : "owl:someValuesFrom"
   }, {
     "id" : "92",
@@ -905,7 +911,7 @@
     "comment" : {
       "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "18"
   }, {
     "range" : "25",
@@ -927,7 +933,7 @@
     "comment" : {
       "undefined" : "A relation between an entity and the information content entity that specifies it."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "27"
   }, {
     "iri" : "http://www.w3.org/ns/mls#definedOn",
@@ -945,7 +951,7 @@
     "comment" : {
       "undefined" : "A relation between a task and either the data or an evaluation specification pertinent to this task."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "30"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasValue",
@@ -955,7 +961,7 @@
       "IRI-based" : "hasValue"
     },
     "domain" : "28",
-    "attributes" : [ "external", "someValues", "datatype" ],
+    "attributes" : [ "datatype", "someValues", "external" ],
     "id" : "33"
   }, {
     "iri" : "http://www.w3.org/ns/mls#implements",
@@ -972,7 +978,7 @@
     "comment" : {
       "undefined" : "A relation between an information entity and a specification that it conforms to."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "36"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasHyperParameter",
@@ -990,7 +996,7 @@
     "comment" : {
       "undefined" : "A relation between an implementation of a machine learning algorithm and its hyperparameter."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "38"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasQuality",
@@ -1006,7 +1012,7 @@
     "comment" : {
       "undefined" : "A relation between entities and their various characteristics."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "40"
   }, {
     "iri" : "http://www.w3.org/ns/mls#realizes",
@@ -1023,7 +1029,7 @@
     "comment" : {
       "undefined" : "A relation between a run and an algorithm, where the run realizes specifications formulated by the algorithm."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "42"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasInput",
@@ -1041,7 +1047,7 @@
     "comment" : {
       "undefined" : "A relation between a run and data that is taken as input to the run."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "43"
   }, {
     "iri" : "http://www.w3.org/ns/mls#executes",
@@ -1058,7 +1064,7 @@
     "comment" : {
       "undefined" : "A relation between a run and an implemantation that is being executed during the run."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "44"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasOutput",
@@ -1074,7 +1080,7 @@
     "comment" : {
       "undefined" : "A relation between a run and either a model or model evaluation that is produced on it’s output."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "45"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasOutput",
@@ -1090,7 +1096,7 @@
     "comment" : {
       "undefined" : "A relation between a run and either a model or model evaluation that is produced on it’s output."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "47"
   }, {
     "iri" : "http://www.w3.org/ns/mls#achieves",
@@ -1106,7 +1112,7 @@
     "comment" : {
       "undefined" : "A relation between a run and a task, where the run achieves specifications formulated by the task."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "50"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasInput",
@@ -1124,7 +1130,7 @@
     "comment" : {
       "undefined" : "A relation between a run and data that is taken as input to the run."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "51"
   }, {
     "range" : "53",
@@ -1244,7 +1250,7 @@
       "IRI-based" : "result"
     },
     "domain" : "6",
-    "attributes" : [ "external", "datatype" ],
+    "attributes" : [ "datatype", "external" ],
     "id" : "82"
   }, {
     "range" : "35",
@@ -1265,7 +1271,7 @@
       "IRI-based" : "defines"
     },
     "domain" : "66",
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "85"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasPart",
@@ -1282,7 +1288,7 @@
     "comment" : {
       "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "86"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasPart",
@@ -1299,7 +1305,7 @@
     "comment" : {
       "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "87"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasPart",
@@ -1316,8 +1322,18 @@
     "comment" : {
       "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "88"
+  }, {
+    "iri" : "http://www.w3.org/ns/mls#hasValue",
+    "baseIri" : "http://www.w3.org/ns/mls",
+    "range" : "90",
+    "label" : {
+      "IRI-based" : "hasValue"
+    },
+    "domain" : "37",
+    "attributes" : [ "datatype", "someValues", "external" ],
+    "id" : "89"
   }, {
     "iri" : "http://www.w3.org/ns/mls#specifiedBy",
     "baseIri" : "http://www.w3.org/ns/mls",
@@ -1333,18 +1349,8 @@
     "comment" : {
       "undefined" : "A relation between an entity and the information content entity that specifies it."
     },
-    "attributes" : [ "external", "someValues", "object" ],
-    "id" : "89"
-  }, {
-    "iri" : "http://www.w3.org/ns/mls#hasValue",
-    "baseIri" : "http://www.w3.org/ns/mls",
-    "range" : "91",
-    "label" : {
-      "IRI-based" : "hasValue"
-    },
-    "domain" : "37",
-    "attributes" : [ "external", "someValues", "datatype" ],
-    "id" : "90"
+    "attributes" : [ "someValues", "external", "object" ],
+    "id" : "91"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasQuality",
     "baseIri" : "http://www.w3.org/ns/mls",
@@ -1359,7 +1365,7 @@
     "comment" : {
       "undefined" : "A relation between entities and their various characteristics."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "92"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasQuality",
@@ -1375,7 +1381,7 @@
     "comment" : {
       "undefined" : "A relation between entities and their various characteristics."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "93"
   }, {
     "iri" : "http://www.w3.org/ns/mls#hasPart",
@@ -1392,7 +1398,7 @@
     "comment" : {
       "undefined" : "A relation which represents a part-whole relationship holding between an entity and its part."
     },
-    "attributes" : [ "external", "someValues", "object" ],
+    "attributes" : [ "someValues", "external", "object" ],
     "id" : "94"
   } ]
 }

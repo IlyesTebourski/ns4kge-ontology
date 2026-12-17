@@ -25,6 +25,7 @@ benchmarks are datasets. It adds the training parameters specific to KGE."""@en 
                                <http://purl.org/dc/terms/publisher> "Université Paris-Saclay, LISN, CNRS" ;
                                <http://purl.org/dc/terms/source> <https://github.com/IlyesTebourski/ns4kge-ontology> ;
                                <http://purl.org/dc/terms/title> "NS4KGE KGE Module"@en ;
+                               <http://purl.org/ontology/bibo/doi> "10.5281/zenodo.25319185" ;
                                <http://purl.org/ontology/bibo/status> <http://purl.org/ontology/bibo/status/published> ;
                                <http://purl.org/vocab/vann/preferredNamespacePrefix> "ns4kge-kge" ;
                                <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/ns4kge/kge#" ;
@@ -73,6 +74,10 @@ benchmarks are datasets. It adds the training parameters specific to KGE."""@en 
 
 ###  http://purl.org/dc/terms/title
 <http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/doi
+<http://purl.org/ontology/bibo/doi> rdf:type owl:AnnotationProperty .
 
 
 ###  http://purl.org/ontology/bibo/status

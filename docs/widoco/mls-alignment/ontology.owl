@@ -29,6 +29,7 @@ measure (its metric) obtained by a model, as reported in an article.</terms:desc
         <terms:publisher>Université Paris-Saclay, LISN, CNRS</terms:publisher>
         <terms:source rdf:resource="https://github.com/IlyesTebourski/ns4kge-ontology"/>
         <terms:title xml:lang="en">NS4KGE alignment with ML-Schema</terms:title>
+        <bibo:doi>10.5281/zenodo.25319185</bibo:doi>
         <bibo:status rdf:resource="http://purl.org/ontology/bibo/status/published"/>
         <vann:preferredNamespacePrefix>ns4kge-mls</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/ns4kge/mls-alignment#</vann:preferredNamespaceUri>
@@ -83,6 +84,13 @@ measure (its metric) obtained by a model, as reported in an article.</terms:desc
 
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/source"/>
+    
+
+
+    <!-- http://purl.org/ontology/bibo/doi -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/ontology/bibo/doi"/>
     
 
 

@@ -3,7 +3,7 @@
 Modular ontology describing the experimental configurations reported in scientific articles,
 instantiated for negative sampling (NS) in knowledge graph embeddings (KGE).
 
-Version **3.0.0** (ESWC 2027). DOI: *to be assigned by Zenodo on release*. License: CC BY 4.0.
+Version **3.0.0** (ESWC 2027). DOI: [10.5281/zenodo.25319185](https://doi.org/10.5281/zenodo.25319185). License: CC BY 4.0.
 The V2 release used by the ISWC 2026 poster is tag `v1.0.1` (DOI [10.5281/zenodo.20160705](https://doi.org/10.5281/zenodo.20160705)).
 
 ## Contents

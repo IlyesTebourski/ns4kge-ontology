@@ -28,13 +28,12 @@
       "en" : "Tasks, metrics, NS categories, KGE families and reference KG benchmarks used by the NS4KGE KGE module."
     },
     "other" : {
-      "license" : [ {
-        "identifier" : "license",
-        "language" : "undefined",
-        "value" : "https://creativecommons.org/licenses/by/4.0/",
-        "type" : "iri"
-      } ],
       "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Ilyes Tebourski",
+        "type" : "label"
+      }, {
         "identifier" : "creator",
         "language" : "undefined",
         "value" : "Nicoleta Preda",
@@ -43,11 +42,6 @@
         "identifier" : "creator",
         "language" : "undefined",
         "value" : "Fatiha Sais",
-        "type" : "label"
-      }, {
-        "identifier" : "creator",
-        "language" : "undefined",
-        "value" : "Ilyes Tebourski",
         "type" : "label"
       }, {
         "identifier" : "creator",
@@ -61,6 +55,30 @@
         "value" : "2026-12-09",
         "type" : "label"
       } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "3.0.0",
+        "type" : "label"
+      } ],
+      "source" : [ {
+        "identifier" : "source",
+        "language" : "undefined",
+        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
+        "type" : "iri"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "NS4KGE KGE vocabularies",
+        "type" : "label"
+      } ],
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
+      } ],
       "preferredNamespacePrefix" : [ {
         "identifier" : "preferredNamespacePrefix",
         "language" : "undefined",
@@ -73,34 +91,16 @@
         "value" : "Université Paris-Saclay, LISN, CNRS",
         "type" : "label"
       } ],
-      "bibliographicCitation" : [ {
-        "identifier" : "bibliographicCitation",
-        "language" : "undefined",
-        "value" : "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE KGE vocabularies, version 3.0.0 (2026). https://w3id.org/ns4kge/kge-vocab",
-        "type" : "label"
-      } ],
       "preferredNamespaceUri" : [ {
         "identifier" : "preferredNamespaceUri",
         "language" : "undefined",
         "value" : "https://w3id.org/ns4kge/id/",
         "type" : "label"
       } ],
-      "source" : [ {
-        "identifier" : "source",
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
         "language" : "undefined",
-        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
-        "type" : "iri"
-      } ],
-      "versionInfo" : [ {
-        "identifier" : "versionInfo",
-        "language" : "undefined",
-        "value" : "3.0.0",
-        "type" : "label"
-      } ],
-      "title" : [ {
-        "identifier" : "title",
-        "language" : "en",
-        "value" : "NS4KGE KGE vocabularies",
+        "value" : "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE KGE vocabularies, version 3.0.0 (2026). https://w3id.org/ns4kge/kge-vocab",
         "type" : "label"
       } ],
       "issued" : [ {
@@ -114,6 +114,12 @@
         "language" : "undefined",
         "value" : "http://purl.org/ontology/bibo/status/published",
         "type" : "iri"
+      } ],
+      "doi" : [ {
+        "identifier" : "doi",
+        "language" : "undefined",
+        "value" : "10.5281/zenodo.25319185",
+        "type" : "label"
       } ]
     }
   },
@@ -238,21 +244,21 @@
           "value" : "Rule- and path-based models",
           "type" : "label"
         } ],
-        "definition" : [ {
-          "identifier" : "definition",
-          "language" : "en",
-          "value" : "Link prediction by learned logical rules or by reasoning over relation paths (rule mining, differentiable rule learning, reinforcement-learning path search), compared with embedding models in result tables.",
-          "type" : "label"
-        } ],
         "altLabel" : [ {
           "identifier" : "altLabel",
           "language" : "en",
-          "value" : "Path-based reasoning",
+          "value" : "Rule-based models",
           "type" : "label"
         }, {
           "identifier" : "altLabel",
           "language" : "en",
-          "value" : "Rule-based models",
+          "value" : "Path-based reasoning",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Link prediction by learned logical rules or by reasoning over relation paths (rule mining, differentiable rule learning, reinforcement-learning path search), compared with embedding models in result tables.",
           "type" : "label"
         } ],
         "topConceptOf" : [ {
@@ -290,12 +296,12 @@
         "altLabel" : [ {
           "identifier" : "altLabel",
           "language" : "en",
-          "value" : "Translational models",
+          "value" : "Translational distance models",
           "type" : "label"
         }, {
           "identifier" : "altLabel",
           "language" : "en",
-          "value" : "Translational distance models",
+          "value" : "Translational models",
           "type" : "label"
         } ],
         "topConceptOf" : [ {
@@ -355,6 +361,73 @@
     } ],
     "attributes" : [ "external" ],
     "id" : "0"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#KGDataset",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "KGDataset"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/ns4kge/id/dataset/fb15k",
+      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "labels" : {
+        "IRI-based" : "fb15k",
+        "undefined" : "FB15k"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/dataset/fb15k-237",
+      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "annotations" : {
+        "wasDerivedFrom" : [ {
+          "identifier" : "wasDerivedFrom",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/dataset/fb15k",
+          "type" : "iri"
+        } ]
+      },
+      "comment" : {
+        "en" : "FB15k with inverse-relation test leakage removed."
+      },
+      "labels" : {
+        "IRI-based" : "fb15k-237",
+        "undefined" : "FB15k-237"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/dataset/wn18",
+      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "labels" : {
+        "IRI-based" : "wn18",
+        "undefined" : "WN18"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/dataset/wn18rr",
+      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "annotations" : {
+        "wasDerivedFrom" : [ {
+          "identifier" : "wasDerivedFrom",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/dataset/wn18",
+          "type" : "iri"
+        } ]
+      },
+      "comment" : {
+        "en" : "WN18 with inverse-relation test leakage removed."
+      },
+      "labels" : {
+        "IRI-based" : "wn18rr",
+        "undefined" : "WN18RR"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/dataset/yago3-10",
+      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "labels" : {
+        "IRI-based" : "yago3-10",
+        "undefined" : "YAGO3-10"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "1"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#Task",
     "baseIri" : "https://w3id.org/ns4kge/core",
@@ -530,74 +603,259 @@
       }
     } ],
     "attributes" : [ "external" ],
-    "id" : "1"
+    "id" : "2"
   }, {
-    "iri" : "https://w3id.org/ns4kge/kge#KGDataset",
+    "iri" : "https://w3id.org/ns4kge/kge#NSCategory",
     "baseIri" : "https://w3id.org/ns4kge/kge",
     "instances" : 0,
     "label" : {
-      "IRI-based" : "KGDataset"
+      "IRI-based" : "NSCategory"
     },
     "individuals" : [ {
-      "iri" : "https://w3id.org/ns4kge/id/dataset/fb15k",
-      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
-      "labels" : {
-        "IRI-based" : "fb15k",
-        "undefined" : "FB15k"
-      }
-    }, {
-      "iri" : "https://w3id.org/ns4kge/id/dataset/fb15k-237",
-      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/adversarial",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
       "annotations" : {
-        "wasDerivedFrom" : [ {
-          "identifier" : "wasDerivedFrom",
+        "inScheme" : [ {
+          "identifier" : "inScheme",
           "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/dataset/fb15k",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Adversarial NS",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Negatives produced by a separately trained generator (GAN-style).",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
           "type" : "iri"
         } ]
       },
-      "comment" : {
-        "en" : "FB15k with inverse-relation test leakage removed."
-      },
       "labels" : {
-        "IRI-based" : "fb15k-237",
-        "undefined" : "FB15k-237"
+        "IRI-based" : "adversarial"
       }
     }, {
-      "iri" : "https://w3id.org/ns4kge/id/dataset/wn18",
-      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
-      "labels" : {
-        "IRI-based" : "wn18",
-        "undefined" : "WN18"
-      }
-    }, {
-      "iri" : "https://w3id.org/ns4kge/id/dataset/wn18rr",
-      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/static",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
       "annotations" : {
-        "wasDerivedFrom" : [ {
-          "identifier" : "wasDerivedFrom",
+        "inScheme" : [ {
+          "identifier" : "inScheme",
           "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/dataset/wn18",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Static NS",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Negatives drawn from a fixed distribution that does not change during training.",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
           "type" : "iri"
         } ]
       },
-      "comment" : {
-        "en" : "WN18 with inverse-relation test leakage removed."
-      },
       "labels" : {
-        "IRI-based" : "wn18rr",
-        "undefined" : "WN18RR"
+        "IRI-based" : "static"
       }
     }, {
-      "iri" : "https://w3id.org/ns4kge/id/dataset/yago3-10",
-      "baseIri" : "https://w3id.org/ns4kge/id/dataset",
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/non-sampling",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Non-sampling",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Training without sampled negatives: all corrupted triples are scored (1-N scoring, KvsAll) or the loss needs no negatives.",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Sampling-free training",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ]
+      },
       "labels" : {
-        "IRI-based" : "yago3-10",
-        "undefined" : "YAGO3-10"
+        "IRI-based" : "non-sampling"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/mix-up",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Mix-up NS",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Negatives synthesised by interpolating embeddings of existing negatives or positives.",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Mixing NS",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "mix-up"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/text-based",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Text-based NS",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Negatives generated or selected using textual information or language models.",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "text-based"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/self-adversarial",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Self-Adversarial NS",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Self Adversarial NS",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Negatives weighted or selected using the scores of the model being trained, without a separate generator.",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "self-adversarial"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/ns-category/dynamic",
+      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "Dynamic NS",
+          "type" : "label"
+        } ],
+        "definition" : [ {
+          "identifier" : "definition",
+          "language" : "en",
+          "value" : "Negatives selected with a distribution that evolves during training.",
+          "type" : "label"
+        } ],
+        "topConceptOf" : [ {
+          "identifier" : "topConceptOf",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "dynamic"
       }
     } ],
     "attributes" : [ "external" ],
-    "id" : "2"
+    "id" : "3"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#Metric",
     "baseIri" : "https://w3id.org/ns4kge/core",
@@ -644,17 +902,17 @@
         "altLabel" : [ {
           "identifier" : "altLabel",
           "language" : "en",
+          "value" : "Mean Rank",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
           "value" : "FMR",
           "type" : "label"
         }, {
           "identifier" : "altLabel",
           "language" : "en",
           "value" : "Filtered MR",
-          "type" : "label"
-        }, {
-          "identifier" : "altLabel",
-          "language" : "en",
-          "value" : "Mean Rank",
           "type" : "label"
         } ],
         "scopeNote" : [ {
@@ -867,12 +1125,12 @@
         "altLabel" : [ {
           "identifier" : "altLabel",
           "language" : "en",
-          "value" : "AUC-ROC",
+          "value" : "AUROC",
           "type" : "label"
         }, {
           "identifier" : "altLabel",
           "language" : "en",
-          "value" : "AUROC",
+          "value" : "AUC-ROC",
           "type" : "label"
         } ]
       },
@@ -898,12 +1156,12 @@
         "altLabel" : [ {
           "identifier" : "altLabel",
           "language" : "en",
-          "value" : "F1-score",
+          "value" : "F1 score",
           "type" : "label"
         }, {
           "identifier" : "altLabel",
           "language" : "en",
-          "value" : "F1 score",
+          "value" : "F1-score",
           "type" : "label"
         } ]
       },
@@ -974,42 +1232,6 @@
         "IRI-based" : "med"
       }
     }, {
-      "iri" : "https://w3id.org/ns4kge/id/metric/mrr",
-      "baseIri" : "https://w3id.org/ns4kge/id/metric",
-      "annotations" : {
-        "inScheme" : [ {
-          "identifier" : "inScheme",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
-          "type" : "iri"
-        } ],
-        "prefLabel" : [ {
-          "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "MRR",
-          "type" : "label"
-        } ],
-        "altLabel" : [ {
-          "identifier" : "altLabel",
-          "language" : "en",
-          "value" : "FMRR",
-          "type" : "label"
-        }, {
-          "identifier" : "altLabel",
-          "language" : "en",
-          "value" : "Filtered MRR",
-          "type" : "label"
-        }, {
-          "identifier" : "altLabel",
-          "language" : "en",
-          "value" : "Mean Reciprocal Rank",
-          "type" : "label"
-        } ]
-      },
-      "labels" : {
-        "IRI-based" : "mrr"
-      }
-    }, {
       "iri" : "https://w3id.org/ns4kge/id/metric/ap",
       "baseIri" : "https://w3id.org/ns4kge/id/metric",
       "annotations" : {
@@ -1034,6 +1256,42 @@
       },
       "labels" : {
         "IRI-based" : "ap"
+      }
+    }, {
+      "iri" : "https://w3id.org/ns4kge/id/metric/mrr",
+      "baseIri" : "https://w3id.org/ns4kge/id/metric",
+      "annotations" : {
+        "inScheme" : [ {
+          "identifier" : "inScheme",
+          "language" : "undefined",
+          "value" : "https://w3id.org/ns4kge/id/scheme/metric",
+          "type" : "iri"
+        } ],
+        "prefLabel" : [ {
+          "identifier" : "prefLabel",
+          "language" : "en",
+          "value" : "MRR",
+          "type" : "label"
+        } ],
+        "altLabel" : [ {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Mean Reciprocal Rank",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Filtered MRR",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "FMRR",
+          "type" : "label"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "mrr"
       }
     }, {
       "iri" : "https://w3id.org/ns4kge/id/metric/sem-10",
@@ -1157,7 +1415,12 @@
         "altLabel" : [ {
           "identifier" : "altLabel",
           "language" : "en",
-          "value" : "AUPR",
+          "value" : "PR-AUC",
+          "type" : "label"
+        }, {
+          "identifier" : "altLabel",
+          "language" : "en",
+          "value" : "Area Under the Precision-Recall Curve",
           "type" : "label"
         }, {
           "identifier" : "altLabel",
@@ -1167,12 +1430,7 @@
         }, {
           "identifier" : "altLabel",
           "language" : "en",
-          "value" : "PR-AUC",
-          "type" : "label"
-        }, {
-          "identifier" : "altLabel",
-          "language" : "en",
-          "value" : "Area Under the Precision-Recall Curve",
+          "value" : "AUPR",
           "type" : "label"
         } ]
       },
@@ -1261,258 +1519,6 @@
       },
       "labels" : {
         "IRI-based" : "specificity"
-      }
-    } ],
-    "attributes" : [ "external" ],
-    "id" : "3"
-  }, {
-    "iri" : "https://w3id.org/ns4kge/kge#NSCategory",
-    "baseIri" : "https://w3id.org/ns4kge/kge",
-    "instances" : 0,
-    "label" : {
-      "IRI-based" : "NSCategory"
-    },
-    "individuals" : [ {
-      "iri" : "https://w3id.org/ns4kge/id/ns-category/adversarial",
-      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
-      "annotations" : {
-        "inScheme" : [ {
-          "identifier" : "inScheme",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ],
-        "prefLabel" : [ {
-          "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Adversarial NS",
-          "type" : "label"
-        } ],
-        "definition" : [ {
-          "identifier" : "definition",
-          "language" : "en",
-          "value" : "Negatives produced by a separately trained generator (GAN-style).",
-          "type" : "label"
-        } ],
-        "topConceptOf" : [ {
-          "identifier" : "topConceptOf",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ]
-      },
-      "labels" : {
-        "IRI-based" : "adversarial"
-      }
-    }, {
-      "iri" : "https://w3id.org/ns4kge/id/ns-category/static",
-      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
-      "annotations" : {
-        "inScheme" : [ {
-          "identifier" : "inScheme",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ],
-        "prefLabel" : [ {
-          "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Static NS",
-          "type" : "label"
-        } ],
-        "definition" : [ {
-          "identifier" : "definition",
-          "language" : "en",
-          "value" : "Negatives drawn from a fixed distribution that does not change during training.",
-          "type" : "label"
-        } ],
-        "topConceptOf" : [ {
-          "identifier" : "topConceptOf",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ]
-      },
-      "labels" : {
-        "IRI-based" : "static"
-      }
-    }, {
-      "iri" : "https://w3id.org/ns4kge/id/ns-category/non-sampling",
-      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
-      "annotations" : {
-        "inScheme" : [ {
-          "identifier" : "inScheme",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ],
-        "prefLabel" : [ {
-          "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Non-sampling",
-          "type" : "label"
-        } ],
-        "definition" : [ {
-          "identifier" : "definition",
-          "language" : "en",
-          "value" : "Training without sampled negatives: all corrupted triples are scored (1-N scoring, KvsAll) or the loss needs no negatives.",
-          "type" : "label"
-        } ],
-        "altLabel" : [ {
-          "identifier" : "altLabel",
-          "language" : "en",
-          "value" : "Sampling-free training",
-          "type" : "label"
-        } ],
-        "topConceptOf" : [ {
-          "identifier" : "topConceptOf",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ]
-      },
-      "labels" : {
-        "IRI-based" : "non-sampling"
-      }
-    }, {
-      "iri" : "https://w3id.org/ns4kge/id/ns-category/mix-up",
-      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
-      "annotations" : {
-        "inScheme" : [ {
-          "identifier" : "inScheme",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ],
-        "prefLabel" : [ {
-          "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Mix-up NS",
-          "type" : "label"
-        } ],
-        "definition" : [ {
-          "identifier" : "definition",
-          "language" : "en",
-          "value" : "Negatives synthesised by interpolating embeddings of existing negatives or positives.",
-          "type" : "label"
-        } ],
-        "altLabel" : [ {
-          "identifier" : "altLabel",
-          "language" : "en",
-          "value" : "Mixing NS",
-          "type" : "label"
-        } ],
-        "topConceptOf" : [ {
-          "identifier" : "topConceptOf",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ]
-      },
-      "labels" : {
-        "IRI-based" : "mix-up"
-      }
-    }, {
-      "iri" : "https://w3id.org/ns4kge/id/ns-category/text-based",
-      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
-      "annotations" : {
-        "inScheme" : [ {
-          "identifier" : "inScheme",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ],
-        "prefLabel" : [ {
-          "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Text-based NS",
-          "type" : "label"
-        } ],
-        "definition" : [ {
-          "identifier" : "definition",
-          "language" : "en",
-          "value" : "Negatives generated or selected using textual information or language models.",
-          "type" : "label"
-        } ],
-        "topConceptOf" : [ {
-          "identifier" : "topConceptOf",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ]
-      },
-      "labels" : {
-        "IRI-based" : "text-based"
-      }
-    }, {
-      "iri" : "https://w3id.org/ns4kge/id/ns-category/self-adversarial",
-      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
-      "annotations" : {
-        "inScheme" : [ {
-          "identifier" : "inScheme",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ],
-        "prefLabel" : [ {
-          "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Self-Adversarial NS",
-          "type" : "label"
-        } ],
-        "definition" : [ {
-          "identifier" : "definition",
-          "language" : "en",
-          "value" : "Negatives weighted or selected using the scores of the model being trained, without a separate generator.",
-          "type" : "label"
-        } ],
-        "altLabel" : [ {
-          "identifier" : "altLabel",
-          "language" : "en",
-          "value" : "Self Adversarial NS",
-          "type" : "label"
-        } ],
-        "topConceptOf" : [ {
-          "identifier" : "topConceptOf",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ]
-      },
-      "labels" : {
-        "IRI-based" : "self-adversarial"
-      }
-    }, {
-      "iri" : "https://w3id.org/ns4kge/id/ns-category/dynamic",
-      "baseIri" : "https://w3id.org/ns4kge/id/ns-category",
-      "annotations" : {
-        "inScheme" : [ {
-          "identifier" : "inScheme",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ],
-        "prefLabel" : [ {
-          "identifier" : "prefLabel",
-          "language" : "en",
-          "value" : "Dynamic NS",
-          "type" : "label"
-        } ],
-        "definition" : [ {
-          "identifier" : "definition",
-          "language" : "en",
-          "value" : "Negatives selected with a distribution that evolves during training.",
-          "type" : "label"
-        } ],
-        "topConceptOf" : [ {
-          "identifier" : "topConceptOf",
-          "language" : "undefined",
-          "value" : "https://w3id.org/ns4kge/id/scheme/ns-category",
-          "type" : "iri"
-        } ]
-      },
-      "labels" : {
-        "IRI-based" : "dynamic"
       }
     } ],
     "attributes" : [ "external" ],

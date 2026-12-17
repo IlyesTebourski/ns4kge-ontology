@@ -26,12 +26,6 @@
       "en" : "Module showing how the NS4KGE core extends to graph neural network experiments. Tested on ten graph classification articles; not part of the released KG."
     },
     "other" : {
-      "license" : [ {
-        "identifier" : "license",
-        "language" : "undefined",
-        "value" : "https://creativecommons.org/licenses/by/4.0/",
-        "type" : "iri"
-      } ],
       "creator" : [ {
         "identifier" : "creator",
         "language" : "undefined",
@@ -40,7 +34,7 @@
       }, {
         "identifier" : "creator",
         "language" : "undefined",
-        "value" : "Ilyes Tebourski",
+        "value" : "Fatiha Sais",
         "type" : "label"
       }, {
         "identifier" : "creator",
@@ -50,7 +44,7 @@
       }, {
         "identifier" : "creator",
         "language" : "undefined",
-        "value" : "Fatiha Sais",
+        "value" : "Ilyes Tebourski",
         "type" : "label"
       } ],
       "created" : [ {
@@ -58,6 +52,30 @@
         "language" : "undefined",
         "value" : "2026-12-09",
         "type" : "label"
+      } ],
+      "source" : [ {
+        "identifier" : "source",
+        "language" : "undefined",
+        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
+        "type" : "iri"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "3.0.0 (illustrative)",
+        "type" : "label"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "NS4KGE GNN Module (illustrative)",
+        "type" : "label"
+      } ],
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
       } ],
       "preferredNamespacePrefix" : [ {
         "identifier" : "preferredNamespacePrefix",
@@ -71,28 +89,16 @@
         "value" : "Université Paris-Saclay, LISN, CNRS",
         "type" : "label"
       } ],
-      "source" : [ {
-        "identifier" : "source",
-        "language" : "undefined",
-        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
-        "type" : "iri"
-      } ],
-      "bibliographicCitation" : [ {
-        "identifier" : "bibliographicCitation",
-        "language" : "undefined",
-        "value" : "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE GNN Module, version 3.0.0 (2026). https://w3id.org/ns4kge/gnn",
-        "type" : "label"
-      } ],
       "preferredNamespaceUri" : [ {
         "identifier" : "preferredNamespaceUri",
         "language" : "undefined",
         "value" : "https://w3id.org/ns4kge/gnn#",
         "type" : "label"
       } ],
-      "versionInfo" : [ {
-        "identifier" : "versionInfo",
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
         "language" : "undefined",
-        "value" : "3.0.0 (illustrative)",
+        "value" : "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE GNN Module, version 3.0.0 (2026). https://w3id.org/ns4kge/gnn",
         "type" : "label"
       } ],
       "issued" : [ {
@@ -101,17 +107,17 @@
         "value" : "2026-12-17",
         "type" : "label"
       } ],
-      "title" : [ {
-        "identifier" : "title",
-        "language" : "en",
-        "value" : "NS4KGE GNN Module (illustrative)",
-        "type" : "label"
-      } ],
       "status" : [ {
         "identifier" : "status",
         "language" : "undefined",
         "value" : "http://purl.org/ontology/bibo/status/published",
         "type" : "iri"
+      } ],
+      "doi" : [ {
+        "identifier" : "doi",
+        "language" : "undefined",
+        "value" : "10.5281/zenodo.25319185",
+        "type" : "label"
       } ]
     }
   },
@@ -440,17 +446,17 @@
   }, {
     "range" : "8",
     "domain" : "7",
-    "attributes" : [ "object", "anonymous" ],
+    "attributes" : [ "anonymous", "object" ],
     "id" : "17"
   }, {
     "range" : "8",
     "domain" : "15",
-    "attributes" : [ "object", "anonymous" ],
+    "attributes" : [ "anonymous", "object" ],
     "id" : "18"
   }, {
     "range" : "21",
     "domain" : "20",
-    "attributes" : [ "object", "anonymous" ],
+    "attributes" : [ "anonymous", "object" ],
     "id" : "19"
   }, {
     "iri" : "https://w3id.org/ns4kge/gnn#hasGNNModel",
@@ -475,17 +481,17 @@
       "IRI-based" : "trainingParameter"
     },
     "domain" : "14",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "23"
   }, {
     "range" : "3",
     "domain" : "20",
-    "attributes" : [ "object", "anonymous" ],
+    "attributes" : [ "anonymous", "object" ],
     "id" : "24"
   }, {
     "range" : "15",
     "domain" : "7",
-    "attributes" : [ "object", "anonymous" ],
+    "attributes" : [ "anonymous", "object" ],
     "id" : "25"
   }, {
     "iri" : "https://w3id.org/ns4kge/gnn#mentionsPoolingMethod",
@@ -585,7 +591,7 @@
   }, {
     "range" : "21",
     "domain" : "3",
-    "attributes" : [ "object", "anonymous" ],
+    "attributes" : [ "anonymous", "object" ],
     "id" : "33"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#proposesComponent",

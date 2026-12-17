@@ -30,7 +30,7 @@
       "creator" : [ {
         "identifier" : "creator",
         "language" : "undefined",
-        "value" : "Fatiha Sais",
+        "value" : "Nicoleta Preda",
         "type" : "label"
       }, {
         "identifier" : "creator",
@@ -40,12 +40,12 @@
       }, {
         "identifier" : "creator",
         "language" : "undefined",
-        "value" : "Nicoleta Preda",
+        "value" : "Ilyes Tebourski",
         "type" : "label"
       }, {
         "identifier" : "creator",
         "language" : "undefined",
-        "value" : "Ilyes Tebourski",
+        "value" : "Fatiha Sais",
         "type" : "label"
       } ],
       "created" : [ {
@@ -54,17 +54,17 @@
         "value" : "2026-12-09",
         "type" : "label"
       } ],
-      "source" : [ {
-        "identifier" : "source",
-        "language" : "undefined",
-        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
-        "type" : "iri"
-      } ],
       "versionInfo" : [ {
         "identifier" : "versionInfo",
         "language" : "undefined",
         "value" : "3.0.0",
         "type" : "label"
+      } ],
+      "source" : [ {
+        "identifier" : "source",
+        "language" : "undefined",
+        "value" : "https://github.com/IlyesTebourski/ns4kge-ontology",
+        "type" : "iri"
       } ],
       "title" : [ {
         "identifier" : "title",
@@ -90,28 +90,28 @@
         "value" : "ns4kge-kge",
         "type" : "label"
       } ],
-      "publisher" : [ {
-        "identifier" : "publisher",
-        "language" : "undefined",
-        "value" : "Université Paris-Saclay, LISN, CNRS",
-        "type" : "label"
-      } ],
       "modified" : [ {
         "identifier" : "modified",
         "language" : "undefined",
         "value" : "2026-12-09",
         "type" : "label"
       } ],
-      "preferredNamespaceUri" : [ {
-        "identifier" : "preferredNamespaceUri",
+      "publisher" : [ {
+        "identifier" : "publisher",
         "language" : "undefined",
-        "value" : "https://w3id.org/ns4kge/kge#",
+        "value" : "Université Paris-Saclay, LISN, CNRS",
         "type" : "label"
       } ],
       "bibliographicCitation" : [ {
         "identifier" : "bibliographicCitation",
         "language" : "undefined",
         "value" : "Tebourski, I., Paris, P.-H., Preda, N., Saïs, F.: NS4KGE KGE Module, version 3.0.0 (2026). https://w3id.org/ns4kge/kge",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "https://w3id.org/ns4kge/kge#",
         "type" : "label"
       } ],
       "issued" : [ {
@@ -125,6 +125,12 @@
         "language" : "undefined",
         "value" : "http://purl.org/ontology/bibo/status/published",
         "type" : "iri"
+      } ],
+      "doi" : [ {
+        "identifier" : "doi",
+        "language" : "undefined",
+        "value" : "10.5281/zenodo.25319185",
+        "type" : "label"
       } ]
     }
   },
@@ -414,7 +420,7 @@
     "id" : "28",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "29",
+    "id" : "30",
     "type" : "owl:objectProperty"
   }, {
     "id" : "31",
@@ -432,7 +438,7 @@
     "id" : "35",
     "type" : "rdfs:SubClassOf"
   }, {
-    "id" : "30",
+    "id" : "29",
     "type" : "owl:objectProperty"
   }, {
     "id" : "34",
@@ -473,17 +479,17 @@
   }, {
     "range" : "1",
     "domain" : "2",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "14"
   }, {
     "range" : "4",
     "domain" : "16",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "15"
   }, {
     "range" : "4",
     "domain" : "3",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "17"
   }, {
     "iri" : "https://w3id.org/ns4kge/kge#hasNSMethod",
@@ -503,7 +509,7 @@
   }, {
     "range" : "22",
     "domain" : "2",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "21"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#trainingParameter",
@@ -513,18 +519,33 @@
       "IRI-based" : "trainingParameter"
     },
     "domain" : "11",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "23"
   }, {
     "range" : "3",
     "domain" : "16",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "26"
   }, {
     "range" : "7",
     "domain" : "24",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "27"
+  }, {
+    "iri" : "https://w3id.org/ns4kge/kge#proposesKGEModel",
+    "baseIri" : "https://w3id.org/ns4kge/kge",
+    "range" : "24",
+    "label" : {
+      "IRI-based" : "proposesKGEModel",
+      "en" : "proposes KGE model"
+    },
+    "superproperty" : [ "29" ],
+    "domain" : "6",
+    "comment" : {
+      "en" : "Links an article to a KGE model it introduces."
+    },
+    "attributes" : [ "object" ],
+    "id" : "28"
   }, {
     "iri" : "https://w3id.org/ns4kge/kge#mentionsKGEModel",
     "baseIri" : "https://w3id.org/ns4kge/kge",
@@ -539,22 +560,7 @@
       "en" : "Links an article to a KGE model it cites or compares against."
     },
     "attributes" : [ "object" ],
-    "id" : "28"
-  }, {
-    "iri" : "https://w3id.org/ns4kge/kge#proposesKGEModel",
-    "baseIri" : "https://w3id.org/ns4kge/kge",
-    "range" : "24",
-    "label" : {
-      "IRI-based" : "proposesKGEModel",
-      "en" : "proposes KGE model"
-    },
-    "superproperty" : [ "30" ],
-    "domain" : "6",
-    "comment" : {
-      "en" : "Links an article to a KGE model it introduces."
-    },
-    "attributes" : [ "object" ],
-    "id" : "29"
+    "id" : "30"
   }, {
     "iri" : "https://w3id.org/ns4kge/kge#proposesNSMethod",
     "baseIri" : "https://w3id.org/ns4kge/kge",
@@ -563,7 +569,7 @@
       "IRI-based" : "proposesNSMethod",
       "en" : "proposes negative sampling method"
     },
-    "superproperty" : [ "30" ],
+    "superproperty" : [ "29" ],
     "domain" : "6",
     "comment" : {
       "en" : "Links an article to a negative sampling method it introduces."
@@ -592,8 +598,8 @@
       "IRI-based" : "mentionsComponent"
     },
     "domain" : "11",
-    "subproperty" : [ "5", "28" ],
-    "attributes" : [ "object", "external" ],
+    "subproperty" : [ "5", "30" ],
+    "attributes" : [ "external", "object" ],
     "id" : "8"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#hasComponent",
@@ -604,12 +610,12 @@
     },
     "domain" : "11",
     "subproperty" : [ "34", "18" ],
-    "attributes" : [ "object", "external" ],
+    "attributes" : [ "external", "object" ],
     "id" : "20"
   }, {
     "range" : "25",
     "domain" : "24",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "35"
   }, {
     "iri" : "https://w3id.org/ns4kge/core#proposesComponent",
@@ -619,9 +625,9 @@
       "IRI-based" : "proposesComponent"
     },
     "domain" : "11",
-    "subproperty" : [ "31", "29" ],
-    "attributes" : [ "object", "external" ],
-    "id" : "30"
+    "subproperty" : [ "31", "28" ],
+    "attributes" : [ "external", "object" ],
+    "id" : "29"
   }, {
     "iri" : "https://w3id.org/ns4kge/kge#hasKGEModel",
     "baseIri" : "https://w3id.org/ns4kge/kge",
@@ -640,7 +646,7 @@
   }, {
     "range" : "25",
     "domain" : "7",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "36"
   } ]
 }
